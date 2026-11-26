@@ -120,3 +120,10 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 * **Filer berørt:** logbog.md (denne fil), src/lib/extractor.ts (ny), src/app/api/admin/extractor/route.ts (ny), src/app/api/admin/extractor/save/route.ts (ny), src/app/admin/extractor/page.tsx (ny), src/app/admin/page.tsx, src/app/admin/inbox/page.tsx, src/app/admin/signals/new/page.tsx.
 * **Arkitektonisk konsekvens:** Genbruger eksisterende `GOOGLE_API_KEY` (`@google/generative-ai`) og `draft_articles`/`raw_content_inbox`-tabeller uden skemaændringer. Læser `src/lib/weeds-news-extractor-skill.md` som autoritativ regel-instruktion. Invarianter bevaret.
 ---
+
+
+**26. november 2026 - 13:22 - OPRYDNING AF SKILL-OVERLAP OG REGELKONFLIKTER**
+* **Opgave:** Afgrænsning og oprydning af overlappende og modstridende instruktioner fundet via `skill-overlap-auditor.md`: 1) Eksplicit scope på `lov.md` (`public/notesbogen/index.html`) og fjernelse af duplikeret log-disciplin. 2) Grænsesætning i `vogteren.md` mellem kommercielt e-handels-copy og ekstern journalistik (`weeds-news-extractor`). 3) Delegering i `instructions.md` til `vogteren.md`, `governance.skill.md` og `AGENTS.md` (`logbog.md`) uden duplikering.
+* **Filer berørt:** logbog.md (denne fil), lov.md, vogteren.md, instructions.md.
+* **Arkitektonisk konsekvens:** Ingen ændring i applikationskode; klarere ansvarsfordeling mellem projektets skill- og regelfiler. Invarianter bevaret.
+---
