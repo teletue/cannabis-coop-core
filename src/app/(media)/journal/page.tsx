@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { query } from '@/lib/db';
 import JournalDesk from '@/components/journal/JournalDesk';
 import type { JournalArticleItem } from '@/types/journal';
@@ -134,6 +135,16 @@ export default async function JournalIndexPage() {
             Saglig, uafhængig journalistik om cannabinoid-forskning, europæisk regulering,
             det endocannabinoide system og kooperativ erhvervsudvikling.
           </p>
+
+          <div className="mt-8">
+            <Link
+              href="/historie/kriminalisering-1930-1961"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#2D3748] hover:border-[#2D3748] shadow-sm transition font-medium"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#6B8E6B]" />
+              <span>Nyt Historisk Dossier: Kriminaliseringen af Cannabis (1930–1961) →</span>
+            </Link>
+          </div>
         </div>
       </header>
 

@@ -134,3 +134,10 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 * **Filer berørt:** logbog.md (denne fil), src/types/guides.ts (ny), src/types/profiler.ts (ny), src/types/journal.ts (ny), src/components/guides/TitrationLadder.tsx (ny), src/components/guides/DosingTable.tsx (ny), src/components/guides/SafetySection.tsx (ny), src/components/guides/MethodComparisonMatrix.tsx (ny), src/components/guides/BioavailabilityExplainer.tsx (ny), src/components/journal/JournalDesk.tsx (ny), src/components/profiler/ProfilerDirectory.tsx (ny), src/app/(media)/guides/brug/page.tsx (ny), src/app/(media)/guides/indtag/page.tsx (ny), src/app/(media)/journal/page.tsx, src/app/(media)/media/profiler/page.tsx (ny), src/app/(media)/media/profiler/[slug]/page.tsx, src/app/(media)/guides/page.tsx.
 * **Arkitektonisk konsekvens:** Server Components med modulære Client Components til interaktive filtre og titreringsberegninger. Følger `vogteren.md` med striks compliance (ingen kurative påstande, fokus på fysiologi, receptorer og harm reduction). Invarianter bevaret.
 ---
+
+
+**26. november 2026 - 16:07 - HISTORISK & JURIDISK DOSSIER (1930–1961)**
+* **Opgave:** Implementering af det autoritative historiske og juridiske dossier »Cannabis-kriminaliseringens Historie (1930–1961): Fra bureaukrati i USA til global traktatprohibition« på `/historie/kriminalisering-1930-1961`. Omfatter 10 modulære sektioner (HeroBrief, interaktiv 13-punkts tidslinje, FBN-pivot, Gore Files & mediekampagne, Marihuana Tax Act 1937, LaGuardia-rapport & Boggs Act/1956, FN Enkeltkonvention 1961, 6-parts aktørtabel, dansk/europæisk retsvirkning og 9 primærkilder), sticky Table of Contents med Vanilla JS IntersectionObserver og komplet JSON-LD ScholarlyArticle struktureret data for GEO.
+* **Filer berørt:** logbog.md (denne fil), src/app/(media)/historie/kriminalisering-1930-1961/page.tsx (ny), src/app/(media)/journal/page.tsx.
+* **Arkitektonisk konsekvens:** Fuld statisk HTML-prærendering (SSG) sikrer øjeblikkelig læsbarhed for søgemaskiner og AI-crawlere uden klient-JavaScript. Nedarver layout, Lora-typografi og anonyme sessionsstatistikker. Invarianter bevaret.
+---
