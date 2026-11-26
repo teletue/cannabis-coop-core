@@ -18,6 +18,7 @@ async function getStats() {
 }
 
 const NAV = [
+  { href: '/admin/extractor',      label: 'Nyheds-udtrækker',   desc: 'Rens, oversæt og strukturer nyheder (skill)', icon: '🔬' },
   { href: '/admin/media',          label: 'Media Hub',          desc: 'Indsæt links og del fedt eksternt content', icon: '🎬' },
   { href: '/admin/media/profiler', label: 'Blå Bog & Scraper',  desc: 'Personer, virksomheder og web-discovery',  icon: '📘' },
   { href: '/admin/articles',       label: 'Journal Articles',   desc: 'Rediger publiceret indhold direkte',       icon: '📰' },

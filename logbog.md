@@ -113,3 +113,10 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 * **Filer berørt:** logbog.md (denne fil), src/app/api/admin/media/preview/route.ts, src/components/media/MediaFeed.tsx, src/app/admin/media/page.tsx.
 * **Arkitektonisk konsekvens:** Eksisterende `embed_url`-kolonne anvendes direkte. Fallback-link ("Se kilde ↗") bevares i kortets footer. Invarianter bevaret.
 ---
+
+
+**26. november 2026 - 11:45 - WEEDS NEWS EXTRACTOR SKILL I CMS**
+* **Opgave:** Integrering af `src/lib/weeds-news-extractor-skill.md` i weeds.dk's CMS som en dedikeret arbejdsgang på `/admin/extractor` med genveje fra `/admin`, `/admin/inbox` og `/admin/signals/new`. Understøtter URL-hentning samt rå HTML/tekst, kører Gemini 2.5 Flash efter skillens regler (dansk oversættelse som standard med valgmulighed for originalsprog samt link til originalartikel), og kan gemme resultatet som enten Kladde (`draft_articles`) eller Råsignal (`raw_content_inbox`) samt kopieres som Markdown.
+* **Filer berørt:** logbog.md (denne fil), src/lib/extractor.ts (ny), src/app/api/admin/extractor/route.ts (ny), src/app/api/admin/extractor/save/route.ts (ny), src/app/admin/extractor/page.tsx (ny), src/app/admin/page.tsx, src/app/admin/inbox/page.tsx, src/app/admin/signals/new/page.tsx.
+* **Arkitektonisk konsekvens:** Genbruger eksisterende `GOOGLE_API_KEY` (`@google/generative-ai`) og `draft_articles`/`raw_content_inbox`-tabeller uden skemaændringer. Læser `src/lib/weeds-news-extractor-skill.md` som autoritativ regel-instruktion. Invarianter bevaret.
+---

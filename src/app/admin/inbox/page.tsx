@@ -51,6 +51,12 @@ export default async function InboxPage() {
           <div className="flex items-center gap-3">
             <span className="text-xs text-stone-400">{items.length} signaler</span>
             <Link
+              href="/admin/extractor"
+              className="text-xs px-3 py-1.5 bg-white border border-stone-200 text-stone-700 rounded-lg hover:bg-stone-100 transition font-medium"
+            >
+              🔬 Nyheds-udtrækker
+            </Link>
+            <Link
               href="/admin/signals/new"
               className="text-xs px-3 py-1.5 bg-stone-800 text-white rounded-lg hover:bg-stone-700 transition font-medium"
             >
