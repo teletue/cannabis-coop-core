@@ -7,7 +7,7 @@ import type { JournalArticleItem } from '@/types/journal';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Journal — Videnskab, Regulering & Cannabinoid-profiler | weeds.dk',
+  title: 'Journal — Videnskab, regulering & cannabinoid-profiler | weeds.dk',
   description:
     'Det redaktionelle skrivebord for cannabis-videnskab, EU-regulering, det endocannabinoide system og dybdegående analyser til et oplyst publikum.',
 };
@@ -51,7 +51,7 @@ const FALLBACK_ARTICLES: JournalArticleItem[] = [
   },
   {
     slug: 'soevnens-fysiologiske-arkitektur',
-    title: 'Søvnens Fysiologiske Arkitektur: Homøostase og Receptorer',
+    title: 'Søvnens fysiologiske arkitektur: Homøostase og receptorer',
     author: 'Redaktionen',
     excerpt:
       'Hvordan det endocannabinoide system samspiller med melatonin og adenosin i reguleringen af døgnrytmen.',
@@ -142,7 +142,7 @@ export default async function JournalIndexPage() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#2D3748] hover:border-[#2D3748] shadow-sm transition font-medium"
             >
               <span className="w-2 h-2 rounded-full bg-[#6B8E6B]" />
-              <span>Nyt Historisk Dossier: Kriminaliseringen af Cannabis (1930–1961) →</span>
+              <span>Nyt historisk dossier: Kriminaliseringen af cannabis (1930–1961) →</span>
             </Link>
           </div>
         </div>

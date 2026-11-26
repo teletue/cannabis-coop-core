@@ -6,7 +6,7 @@ import type { TitrationStep } from '@/types/guides';
 const STEPS: TitrationStep[] = [
   {
     step: 1,
-    phase: 'Introduktion & Baseline',
+    phase: 'Introduktion og baseline',
     days: 'Dag 1 – 3',
     dosingInstruction: 'Mikrodosis: 5 – 10 mg dagligt (svarende til 1–2 dråber standard 10% olie)',
     focus: 'Individuel receptorfølsomhed og tolerance-etablering',
@@ -15,7 +15,7 @@ const STEPS: TitrationStep[] = [
   },
   {
     step: 2,
-    phase: 'Gradvis Titrering',
+    phase: 'Gradvis titrering',
     days: 'Dag 4 – 7',
     dosingInstruction: 'Juster med +5 mg hver 3. dag ved behov for øget fysiologisk respons',
     focus: 'Monitorering af døgnrytme og cirkadisk balance',
@@ -24,7 +24,7 @@ const STEPS: TitrationStep[] = [
   },
   {
     step: 3,
-    phase: 'Terapeutisk Vindue',
+    phase: 'Terapeutisk vindue',
     days: 'Dag 8 – 14',
     dosingInstruction: 'Mætningspunkt: Typisk 20 – 40 mg dagligt for fuldspektret CBD/CBG',
     focus: 'Identifikation af den laveste effektive dosis',
@@ -33,7 +33,7 @@ const STEPS: TitrationStep[] = [
   },
   {
     step: 4,
-    phase: 'Vedligeholdelse & Receptorgenstart',
+    phase: 'Vedligeholdelse og receptorgenstart',
     days: 'Uge 3+',
     dosingInstruction: 'Stabil vedligeholdelsesdosis med indlagte pause-dage',
     focus: 'Forebyggelse af tolerance-opbygning i CB1/CB2 receptorerne',
@@ -50,10 +50,10 @@ export default function TitrationLadder() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-[#E2E8F0]">
         <div>
           <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-            Titreringstrin &amp; Fremgangsmåde
+            Titreringstrin og fremgangsmåde
           </span>
           <h2 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-            &quot;Start Lavt, Gå Langsomt&quot; Protokollen
+            »Start lavt, gå langsomt«-protokollen
           </h2>
           <p className="text-sm text-[#718096] max-w-xl mt-2 leading-relaxed">
             Kroppens endocannabinoide system er unikt fra person til person. Følg denne 4-trins stige

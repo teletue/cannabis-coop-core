@@ -6,7 +6,7 @@ import type { ConsumptionMethod } from '@/types/guides';
 const METHODS: ConsumptionMethod[] = [
   {
     id: 'sublingual',
-    name: 'Sublingualt (Dråber & Tinkturer)',
+    name: 'Sublingualt (dråber og tinkturer)',
     subtitle: 'Under tungen via slimhindernes kapillærer',
     onsetTime: '15 – 30 minutter',
     bioavailability: '15 – 35 %',
@@ -20,7 +20,7 @@ const METHODS: ConsumptionMethod[] = [
   },
   {
     id: 'oralt',
-    name: 'Oralt (Kapsler, Olie i Mad/Te)',
+    name: 'Oralt (kapsler, olie i mad eller te)',
     subtitle: 'Gennem mavesæk og tyndtarm',
     onsetTime: '60 – 120 minutter',
     bioavailability: '6 – 15 %',
@@ -34,7 +34,7 @@ const METHODS: ConsumptionMethod[] = [
   },
   {
     id: 'topikalt',
-    name: 'Topikalt (Salver, Balms & Olier)',
+    name: 'Topikalt (salver, balms og olier)',
     subtitle: 'Direkte på hud, muskler og led',
     onsetTime: '10 – 20 minutter',
     bioavailability: 'Lokaliseret (≈ 0% systemisk)',
@@ -48,7 +48,7 @@ const METHODS: ConsumptionMethod[] = [
   },
   {
     id: 'inhalation',
-    name: 'Inhalation (Vaporisering af Urt)',
+    name: 'Inhalation (vaporisering af urt)',
     subtitle: 'Via alveoler i lungerne (under 210°C)',
     onsetTime: '1 – 3 minutter',
     bioavailability: '30 – 50 %',
@@ -72,10 +72,10 @@ export default function MethodComparisonMatrix() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-[#E2E8F0]">
         <div>
           <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-            Farmakokinetik &amp; Administrationsveje
+            Farmakokinetik og administrationsveje
           </span>
           <h2 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-            Sammenligning af Indtagelsesmetoder
+            Sammenligning af indtagelsesmetoder
           </h2>
           <p className="text-sm text-[#718096] max-w-xl mt-2 leading-relaxed">
             Måden, du indtager hamp på, bestemmer hvor meget af stoffet der reelt når dit kredsløb
@@ -142,13 +142,13 @@ export default function MethodComparisonMatrix() {
           <div className="space-y-4">
             <div>
               <h4 className="font-semibold text-[#2D3748] uppercase tracking-wide text-[11px] mb-1">
-                Fysiologisk Mekanisme
+                Fysiologisk mekanisme
               </h4>
               <p className="leading-relaxed">{current.physiologicalMechanism}</p>
             </div>
             <div>
               <h4 className="font-semibold text-[#2D3748] uppercase tracking-wide text-[11px] mb-1">
-                Førstepassage i Leveren
+                Førstepassage i leveren
               </h4>
               <p className="leading-relaxed">
                 {current.firstPassMetabolism ? (
@@ -170,13 +170,13 @@ export default function MethodComparisonMatrix() {
           <div className="space-y-4">
             <div>
               <h4 className="font-semibold text-[#2D3748] uppercase tracking-wide text-[11px] mb-1">
-                Primær Anvendelse
+                Primær anvendelse
               </h4>
               <p className="leading-relaxed">{current.idealFor}</p>
             </div>
             <div>
               <h4 className="font-semibold text-[#2D3748] uppercase tracking-wide text-[11px] mb-1">
-                Bærerolier &amp; Formulering
+                Bærerolier og formulering
               </h4>
               <p className="leading-relaxed">{current.carrierRelevance}</p>
             </div>

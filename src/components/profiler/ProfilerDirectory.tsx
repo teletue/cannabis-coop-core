@@ -7,27 +7,27 @@ import type { BlåBogProfile, ProfileRoleCategory, ProfileCategoryDef } from '@/
 const CATEGORIES: ProfileCategoryDef[] = [
   {
     id: 'alle',
-    label: 'Alle Profiler',
+    label: 'Alle profiler',
     description: 'Samlet fortegnelse over centrale stemmer i den danske og nordiske cannabis-samtale.',
   },
   {
     id: 'forskning',
-    label: 'Forskning & Videnskab',
+    label: 'Forskning & videnskab',
     description: 'Forskere, biologer og akademikere med fokus på fytokemi og det endocannabinoide system.',
   },
   {
     id: 'klinisk',
-    label: 'Klinisk Praksis',
+    label: 'Klinisk praksis',
     description: 'Læger, specialister og sundhedsfaglige aktører i den medicinske forsøgsordning.',
   },
   {
     id: 'politik',
-    label: 'Politik & Jura',
+    label: 'Politik & jura',
     description: 'Debattører, politikere, jurister og aktivister for afkriminalisering og frihed.',
   },
   {
     id: 'industri',
-    label: 'Industri & Kultur',
+    label: 'Industri & kultur',
     description: 'Bæredygtige iværksættere, forfattere, foreninger og pionerer inden for industrihamp.',
   },
 ];
@@ -139,7 +139,7 @@ export default function ProfilerDirectory({ initialProfiles }: ProfilerDirectory
       <section>
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-lg font-medium text-[#2D3748] font-serif">
-            Registrerede Profiler ({filteredProfiles.length})
+            Registrerede profiler ({filteredProfiles.length})
           </h3>
           {searchQuery && (
             <button

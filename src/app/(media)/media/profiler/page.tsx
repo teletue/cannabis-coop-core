@@ -7,7 +7,7 @@ import type { BlåBogProfile } from '@/types/profiler';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Blå Bog — Personer, Forskere & Organisationer | weeds.dk',
+  title: 'Blå Bog — personer, forskere & organisationer | weeds.dk',
   description:
     'Det autoritative katalog over forskere, læger, debattører, aktivister og virksomheder, der præger den danske og nordiske cannabis-samtale.',
 };
@@ -53,15 +53,15 @@ export default async function ProfilerDirectoryPage() {
               Media Hub
             </Link>
             <span>/</span>
-            <span className="text-[#6B8E6B] font-medium">Blå Bog Profiler</span>
+            <span className="text-[#6B8E6B] font-medium">Blå Bog-profiler</span>
           </nav>
 
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-xs uppercase tracking-[0.25em] text-[#6B8E6B] font-semibold block mb-3">
-              Fortegnelse over Stemmer &amp; Aktører
+              Fortegnelse over stemmer og aktører
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-[#2D3748] tracking-tight font-serif mb-4 leading-tight">
-              Blå Bog: Personer &amp; Organisationer
+              Blå Bog: Personer og organisationer
             </h1>
             <p className="text-[#718096] text-base md:text-lg font-light leading-relaxed">
               En kurateret biografisk oversigt over forskere, læger, debattører, forfattere og

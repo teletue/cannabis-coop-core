@@ -10,7 +10,7 @@ const CARRIERS: BioavailabilityComparison[] = [
     useCase: 'Den gyldne industristandard til sublinguale dråber og kapsler.',
   },
   {
-    carrier: 'Koldpresset Hampefrøolie',
+    carrier: 'Koldpresset hampefrøolie',
     lipidType: 'Langkædede flerumættede fedtsyrer (Omega-3 & 6)',
     absorptionRate: 'Middel absorption; kræver galdesalte for enzymatisk nedbrydning',
     stability: 'Følsom over for ilt, lys og varme (skal opbevares køligt)',
@@ -30,10 +30,10 @@ export default function BioavailabilityExplainer() {
     <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 md:p-8 shadow-sm space-y-8">
       <div>
         <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-          Molekylær Biologi &amp; Kemi
+          Molekylær biologi og kemi
         </span>
         <h2 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-          Hvorfor Fedtstoffer Er Afgørende for Cannabinoid-optagelse
+          Hvorfor fedtstoffer er afgørende for cannabinoid-optagelse
         </h2>
         <p className="text-sm text-[#718096] max-w-2xl mt-2 leading-relaxed">
           Cannabinoider er hydrofobe (vandskyende) og lipofile (fedtelskende) molekyler. Uden lipider
@@ -47,7 +47,7 @@ export default function BioavailabilityExplainer() {
           <div className="w-8 h-8 rounded-lg bg-[#2D3748] text-white flex items-center justify-center text-xs font-bold mb-3">
             01
           </div>
-          <h3 className="text-sm font-semibold text-[#2D3748] mb-2">Lipidabsorption &amp; Miceller</h3>
+          <h3 className="text-sm font-semibold text-[#2D3748] mb-2">Lipidabsorption og miceller</h3>
           <p className="text-xs text-[#4A5568] leading-relaxed">
             I fordøjelsen binder fedtstoffer til galdesalte og danner mikroskopiske miceller. Disse
             miceller transporterer de fedtopløselige cannabinoider gennem tarmvæggens vandige
@@ -83,7 +83,7 @@ export default function BioavailabilityExplainer() {
       {/* Carrier Oils Comparison */}
       <div>
         <h3 className="text-base font-semibold text-[#2D3748] mb-4">
-          Bæreroliers Betydning for Opløselighed og Stabilitet
+          Bæreroliers betydning for opløselighed og stabilitet
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {CARRIERS.map((c) => (
@@ -114,13 +114,13 @@ export default function BioavailabilityExplainer() {
             href="/guides/brug"
             className="text-xs px-4 py-2 bg-[#2D3748] text-white rounded-lg hover:bg-[#4A5568] transition font-medium"
           >
-            Se Dosering &amp; Sikkerhed (/guides/brug) →
+            Se dosering og sikkerhed (/guides/brug) →
           </Link>
           <Link
             href="/journal"
             className="text-xs px-4 py-2 bg-white border border-[#E2E8F0] text-[#2D3748] rounded-lg hover:bg-[#FAF9F6] transition font-medium"
           >
-            Gå til Videnskabsjournalen →
+            Gå til videnskabsjournalen →
           </Link>
         </div>
       </div>

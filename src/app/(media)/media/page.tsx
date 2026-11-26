@@ -104,7 +104,7 @@ export default async function MediaPage() {
               Hvem er hvem
             </p>
             <h2 className="text-3xl font-light text-[#2D3748] tracking-tight font-serif mb-3">
-              Blå Bog — Personer &amp; Virksomheder
+              Blå Bog — personer &amp; virksomheder
             </h2>
             <p className="text-sm text-[#718096] max-w-xl mx-auto font-light mb-4">
               Portrætter, biografier og samlede mediearkiver for forfattere, forskere, organisationer og pionerer.

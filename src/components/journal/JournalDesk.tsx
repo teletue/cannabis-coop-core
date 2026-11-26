@@ -17,12 +17,12 @@ const CATEGORIES: JournalCategoryPill[] = [
   },
   {
     id: 'ecs',
-    label: 'Det Endocannabinoide System',
+    label: 'Det endocannabinoide system',
     description: 'Fysiologi, CB1/CB2 receptorer, cellulær homøostase og cirkadisk balance.',
   },
   {
     id: 'forskning',
-    label: 'Klinisk Forskning',
+    label: 'Klinisk forskning',
     description: 'Peer-reviewed studier, meta-analyser og evidensbaseret fytokemi.',
   },
   {
@@ -100,10 +100,10 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E2E8F0]">
           <div>
             <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-              Redaktionel Sortering
+              Redaktionel sortering
             </span>
             <h2 className="text-xl font-light text-[#2D3748] font-serif mt-0.5">
-              Udforsk efter Fagområde
+              Udforsk efter fagområde
             </h2>
           </div>
 
@@ -163,7 +163,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
               )}
               <div className="absolute top-4 left-4">
                 <span className="text-[11px] uppercase tracking-widest font-semibold px-3 py-1 rounded bg-[#121312]/80 backdrop-blur text-white shadow">
-                  Fremhævet Baggrundsartikel
+                  Fremhævet baggrundsartikel
                 </span>
               </div>
             </div>
@@ -172,7 +172,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xs text-[#6B8E6B] font-medium bg-[#E8EFE8] px-2.5 py-0.5 rounded-full">
-                    {featuredArticle.category || 'Videnskab & Lov'}
+                    {featuredArticle.category || 'Videnskab og lov'}
                   </span>
                   <span className="text-xs text-[#718096]">
                     {featuredArticle.reading_time_minutes || 6} min læsetid
@@ -219,7 +219,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
       <section>
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-lg font-medium text-[#2D3748] font-serif">
-            Artikler &amp; Kilder ({filteredArticles.length})
+            Artikler og kilder ({filteredArticles.length})
           </h3>
           {searchQuery && (
             <button

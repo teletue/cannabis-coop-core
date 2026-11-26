@@ -127,7 +127,7 @@ export function buildFullMarkdown(item: Omit<ExtractedArticle, 'fullMarkdown'>):
     `- **Language:** ${item.language}`,
     sourceLinkLine,
     '',
-    '## Redaktionelt Resumé',
+    '## Redaktionelt resumé',
     item.executiveSummary,
     '',
     '## Artikeltekst',

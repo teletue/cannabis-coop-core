@@ -4,14 +4,14 @@ import Link from 'next/link';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Kriminaliseringen af Cannabis (1930–1961) — Historisk & Juridisk Dossier | weeds.dk',
+  title: 'Kriminaliseringen af cannabis (1930–1961) — historisk og juridisk dossier | weeds.dk',
   description:
     'Dokumentarisk og statutær analyse af forbudspolitikkens oprindelse: Fra det føderale bureaukrati under Harry Anslinger i USA til FN\'s Enkeltkonvention af 1961 og Danmarks ratificering.',
   alternates: {
     canonical: 'https://weeds.dk/historie/kriminalisering-1930-1961',
   },
   openGraph: {
-    title: 'Kriminaliseringen af Cannabis (1930–1961) — weeds.dk Dossier',
+    title: 'Kriminaliseringen af cannabis (1930–1961) — weeds.dk dossier',
     description:
       'Fra forbudstidens bureaukrati i USA til global traktatprohibition under FN. En statutær og institutionel gennemgang.',
     url: 'https://weeds.dk/historie/kriminalisering-1930-1961',
@@ -34,7 +34,7 @@ const jsonLd = {
         url: 'https://weeds.dk',
       },
       headline:
-        'Historisk & Juridisk Dossier: Kriminaliseringen af Cannabis (1930–1961)',
+        'Historisk og juridisk dossier: Kriminaliseringen af cannabis (1930–1961)',
       alternativeHeadline:
         'Fra det post-prohibitionelle føderale bureaukrati i USA til global traktatprohibition',
       inLanguage: 'da-DK',
@@ -43,7 +43,7 @@ const jsonLd = {
       dateModified: '2026-11-26T16:00:00+01:00',
       author: {
         '@type': 'Organization',
-        name: 'weeds.dk Historisk & Juridisk Redaktion',
+        name: 'weeds.dk historisk og juridisk redaktion',
         url: 'https://weeds.dk/journal',
       },
       publisher: {
@@ -73,7 +73,7 @@ const jsonLd = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Journal & Historie',
+          name: 'Journal og historie',
           item: 'https://weeds.dk/journal',
         },
         {
@@ -88,16 +88,16 @@ const jsonLd = {
 };
 
 const TOC_SECTIONS = [
-  { id: 'section-00-overview', title: '00. Eksekutivt Overblik' },
-  { id: 'section-01-timeline', title: '01. Kronologisk Tidslinje (13 Milepæle)' },
-  { id: 'section-02-fbn-pivot', title: '02. FBN\'s Kursændring (1930–1934)' },
-  { id: 'section-03-media-campaign', title: '03. »Gore Files« & Pressekampagnen' },
+  { id: 'section-00-overview', title: '00. Eksekutivt overblik' },
+  { id: 'section-01-timeline', title: '01. Kronologisk tidslinje (13 milepæle)' },
+  { id: 'section-02-fbn-pivot', title: '02. FBN\'s kursændring (1930–1934)' },
+  { id: 'section-03-media-campaign', title: '03. »Gore Files« og pressekampagnen' },
   { id: 'section-04-tax-act-1937', title: '04. The Marihuana Tax Act of 1937' },
-  { id: 'section-05-escalation', title: '05. LaGuardia-rapporten & Straffeeskalering' },
+  { id: 'section-05-escalation', title: '05. LaGuardia-rapporten og straffeeskalering' },
   { id: 'section-06-un-1961', title: '06. FN\'s Enkeltkonvention af 1961' },
-  { id: 'section-07-actors', title: '07. Institutionelle Aktører & Motiver' },
-  { id: 'section-08-europe-denmark', title: '08. Retsvirkning i Danmark & Europa' },
-  { id: 'section-09-citations', title: '09. Primære Retskilder & Arkivalier' },
+  { id: 'section-07-actors', title: '07. Institutionelle aktører og motiver' },
+  { id: 'section-08-europe-denmark', title: '08. Retsvirkning i Danmark og Europa' },
+  { id: 'section-09-citations', title: '09. Primære retskilder og arkivalier' },
 ];
 
 export default function HistoricalDossierPage() {
@@ -121,7 +121,7 @@ export default function HistoricalDossierPage() {
               Journal
             </Link>
             <span>/</span>
-            <span className="text-[#6B8E6B] font-medium">Historisk Dossier</span>
+            <span className="text-[#6B8E6B] font-medium">Historisk dossier</span>
           </nav>
           <span className="hidden sm:inline-block font-mono text-[11px] text-[#A0AEC0]">
             Dossier-ID: cannabis-criminalization-1930-1961
@@ -160,7 +160,7 @@ export default function HistoricalDossierPage() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Dokumenttype:</span>
-                  <span className="font-medium text-[#2D3748]">Statutært Dossier</span>
+                  <span className="font-medium text-[#2D3748]">Statutært dossier</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>Peer-reviewed kilder:</span>
@@ -172,7 +172,7 @@ export default function HistoricalDossierPage() {
             {/* Quick Actions */}
             <div className="bg-[#FAF9F6] border border-[#E2E8F0] rounded-xl p-4 text-xs text-[#718096] space-y-3">
               <span className="block font-semibold text-[#2D3748] uppercase tracking-wider text-[10px]">
-                Redaktionel Standard
+                Redaktionel standard
               </span>
               <p className="text-[11px] leading-relaxed">
                 Teksten baserer sig udelukkende på primære lovtekster, kommissionsrapporter og
@@ -182,7 +182,7 @@ export default function HistoricalDossierPage() {
                 href="/journal"
                 className="inline-block text-[#6B8E6B] hover:text-[#2D3748] font-medium"
               >
-                ← Tilbage til Videnskabsjournalen
+                ← Tilbage til videnskabsjournalen
               </Link>
             </div>
           </aside>
@@ -193,7 +193,7 @@ export default function HistoricalDossierPage() {
             <div className="lg:hidden bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-sm mb-6">
               <details className="group">
                 <summary className="text-xs font-semibold uppercase tracking-wider text-[#2D3748] cursor-pointer flex items-center justify-between">
-                  <span>Vis Indholdsfortegnelse (10 Sektioner)</span>
+                  <span>Vis indholdsfortegnelse (10 sektioner)</span>
                   <span className="group-open:rotate-180 transition-transform">▼</span>
                 </summary>
                 <nav className="mt-3 pt-3 border-t border-[#E2E8F0] space-y-1.5 text-xs text-[#718096]">
@@ -214,7 +214,7 @@ export default function HistoricalDossierPage() {
             <section id="section-00-overview" className="scroll-mt-24 space-y-6">
               <div>
                 <span className="text-xs uppercase tracking-[0.25em] text-[#6B8E6B] font-semibold block mb-3">
-                  Statutær &amp; Institutionel Analyse
+                  Statutær og institutionel analyse
                 </span>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[#2D3748] tracking-tight font-serif leading-tight mb-4">
                   Kriminaliseringen af Cannabis (1930–1961)
@@ -232,17 +232,17 @@ export default function HistoricalDossierPage() {
                   <span className="text-[#E2E8F0]">|</span>
                   <span><strong>Geografi:</strong> USA, FN &amp; Danmark</span>
                   <span className="text-[#E2E8F0]">|</span>
-                  <span><strong>Emne:</strong> Retsvidenskab &amp; Narkotikapolitik</span>
+                  <span><strong>Emne:</strong> Retsvidenskab og narkotikapolitik</span>
                 </div>
                 <span className="bg-[#E8EFE8] text-[#2A3426] px-2.5 py-0.5 rounded-full font-medium">
-                  Dokumentarisk Tone
+                  Dokumentarisk tone
                 </span>
               </div>
 
               {/* Executive Summary */}
               <div className="bg-white border-l-4 border-[#2D3748] p-6 sm:p-8 rounded-r-2xl border-y border-r border-[#E2E8F0] shadow-sm">
                 <h2 className="text-xs uppercase tracking-widest font-semibold text-[#718096] mb-3">
-                  Eksekutivt Resumé
+                  Eksekutivt resumé
                 </h2>
                 <p className="text-base sm:text-lg text-[#2D3748] font-serif font-light leading-relaxed">
                   Mellem 1930 og 1961 gennemgik cannabis en transformation fra at være en perifert
@@ -292,10 +292,10 @@ export default function HistoricalDossierPage() {
             <section id="section-01-timeline" className="scroll-mt-24 space-y-6">
               <div className="border-b border-[#E2E8F0] pb-4">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Historisk Tidslinje
+                  Historisk tidslinje
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-                  13 Retslige &amp; Institutionelle Milepæle (1930–1964)
+                  13 retslige og institutionelle milepæle (1930–1964)
                 </h2>
                 <p className="text-sm text-[#718096] mt-1 font-light">
                   Fra oprettelsen af FBN til den danske ratificering af FN&apos;s Enkeltkonvention.
@@ -323,7 +323,7 @@ export default function HistoricalDossierPage() {
                   data-timeline-filter="un"
                   className="timeline-filter-btn px-3 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-[#718096] hover:text-[#2D3748] transition"
                 >
-                  FN &amp; Globalt (3)
+                  FN og globalt (3)
                 </button>
                 <button
                   type="button"
@@ -368,7 +368,7 @@ export default function HistoricalDossierPage() {
                         Oktober 1932
                       </span>
                       <span className="text-[10px] font-mono bg-[#FAF9F6] px-2 py-0.5 rounded border border-[#E2E8F0] text-[#718096]">
-                        Model State Law
+                        Model-delstatslov
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-[#2D3748] mb-1">
@@ -415,7 +415,7 @@ export default function HistoricalDossierPage() {
                         1936
                       </span>
                       <span className="text-[10px] font-mono bg-[#FAF9F6] px-2 py-0.5 rounded border border-[#E2E8F0] text-[#718096]">
-                        NBC Radio Campaign
+                        NBC-radiokampagnen
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-[#2D3748] mb-1">
@@ -537,7 +537,7 @@ export default function HistoricalDossierPage() {
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-[#2D3748] mb-1">
-                      The Boggs Act indfører obligatoriske minimumsstraffe
+                      Boggs Act indfører obligatoriske minimumsstraffe
                     </h3>
                     <p className="text-xs text-[#4A5568] leading-relaxed">
                       Pub. L. 82-255 sidestiller cannabis med opiater og kokain og indfører obligatoriske
@@ -559,7 +559,7 @@ export default function HistoricalDossierPage() {
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-[#2D3748] mb-1">
-                      Danmark vedtager Lov om euforiserende stoffer
+                      Danmark vedtager lov om euforiserende stoffer
                     </h3>
                     <p className="text-xs text-[#4A5568] leading-relaxed">
                       Folketinget vedtager Lov nr. 169 af 24. maj 1955 om euforiserende stoffer.
@@ -582,7 +582,7 @@ export default function HistoricalDossierPage() {
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-[#2D3748] mb-1">
-                      The Narcotic Control Act of 1956
+                      The Narcotic Control Act of 1956: Straffe op til 40 år
                     </h3>
                     <p className="text-xs text-[#4A5568] leading-relaxed">
                       Pub. L. 84-728 forhøjer strafferammerne for cannabis dramatisk: 10 til 40 års fængsel
@@ -605,7 +605,7 @@ export default function HistoricalDossierPage() {
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-[#2D3748] mb-1">
-                      Underskrivelse af FN&apos;s Enkeltkonvention (Single Convention)
+                      Underskrivelse af FN&apos;s enkeltkonvention (Single Convention)
                     </h3>
                     <p className="text-xs text-[#4A5568] leading-relaxed">
                       Vedtaget på plenipotentiær-konferencen i New York konsoliderer traktaten tidligere
@@ -628,10 +628,10 @@ export default function HistoricalDossierPage() {
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-[#2D3748] mb-1">
-                      Dansk ratificering &amp; global ikrafttræden
+                      Dansk ratificering og global ikrafttræden
                     </h3>
                     <p className="text-xs text-[#4A5568] leading-relaxed">
-                      Efter Kongelig Resolution af 9. maj 1964 deponerer Danmark sit ratifikationsinstrument
+                      Efter kgl. resolution af 9. maj 1964 deponerer Danmark sit ratifikationsinstrument
                       hos FN den 15. september 1964. Enkeltkonventionen træder internationalt i kraft den
                       13. december 1964 og fastlåser dansk retspolitik under Lægemiddelstyrelsens lister.
                     </p>
@@ -644,10 +644,10 @@ export default function HistoricalDossierPage() {
             <section id="section-02-fbn-pivot" className="scroll-mt-24 space-y-5">
               <div className="border-b border-[#E2E8F0] pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Sektion 02 — Institutionel Analyse
+                  Sektion 02 — Institutionel analyse
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-                  Fra Alkoholforbuddets Ophør til Bureaukratisk Ekspansion (1930–1934)
+                  Fra alkoholforbuddets ophør til bureaukratisk ekspansion (1930–1934)
                 </h2>
               </div>
 
@@ -670,7 +670,7 @@ export default function HistoricalDossierPage() {
                 </p>
 
                 <h3 className="text-lg font-medium text-[#2D3748] font-serif pt-4">
-                  Mandatproblemet &amp; Delstatslige Forbud
+                  Mandatproblemet og delstatslige forbud
                 </h3>
                 <p>
                   I populærhistoriske gengivelser hævdes det ofte, at Anslingers fokus på cannabis var en
@@ -711,10 +711,10 @@ export default function HistoricalDossierPage() {
             <section id="section-03-media-campaign" className="scroll-mt-24 space-y-5">
               <div className="border-b border-[#E2E8F0] pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Sektion 03 — Massemedier &amp; Propaganda
+                  Sektion 03 — Massemedier og propaganda
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-                  »Gore Files« og den Offentlige Kampagne (1934–1937)
+                  »Gore Files« og den offentlige kampagne (1934–1937)
                 </h2>
               </div>
 
@@ -740,7 +740,7 @@ export default function HistoricalDossierPage() {
                 {/* Historiographical Callout Note */}
                 <aside className="bg-white border-l-4 border-[#6B8E6B] p-6 rounded-r-xl border-y border-r border-[#E2E8F0] shadow-sm my-6">
                   <span className="text-xs uppercase font-bold tracking-wider text-[#6B8E6B] block mb-1.5">
-                    Historiografisk Vurdering: Konspirationsteori vs. Arkivfakta
+                    Historiografisk vurdering: Konspirationsteori vs. arkivfakta
                   </span>
                   <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed font-light">
                     I modkulturel litteratur fra 1970&apos;erne og frem (f.eks. Jack Herers <em>The Emperor
@@ -766,7 +766,7 @@ export default function HistoricalDossierPage() {
             <section id="section-04-tax-act-1937" className="scroll-mt-24 space-y-5">
               <div className="border-b border-[#E2E8F0] pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Sektion 04 — Forfatningsretlig Analyse
+                  Sektion 04 — Forfatningsretlig analyse
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
                   The Marihuana Tax Act of 1937 (Pub. L. 75-238)
@@ -775,7 +775,7 @@ export default function HistoricalDossierPage() {
 
               <div className="space-y-4 text-sm sm:text-base text-[#4A5568] leading-relaxed font-light">
                 <h3 className="text-lg font-medium text-[#2D3748] font-serif pt-2">
-                  Forfatningsmæssig omgåelse via Skattebeføjelsen
+                  Forfatningsmæssig omgåelse via skattebeføjelsen
                 </h3>
                 <p>
                   I foråret 1937 var den amerikanske Højesterets praksis stadig bundet af en restriktiv
@@ -803,7 +803,7 @@ export default function HistoricalDossierPage() {
                   </div>
                   <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 text-xs">
                     <span className="font-semibold text-[#2D3748] block mb-1">
-                      2. Prohibitive Overdragelsesstempler
+                      2. Prohibitive overdragelsesstempler
                     </span>
                     <p className="text-[#718096]">
                       En afgift på $1 pr. ounce for registrerede medicinske overdragelser, men en
@@ -821,7 +821,7 @@ export default function HistoricalDossierPage() {
                 </p>
 
                 <h3 className="text-lg font-medium text-[#2D3748] font-serif pt-4">
-                  AMA&apos;s Modstand: Dr. William C. Woodward (4. maj 1937)
+                  AMA&apos;s modstand: Dr. William C. Woodward (4. maj 1937)
                 </h3>
                 <p>
                   Den eneste substantielle institutionelle opposition under kongreshøringerne i House
@@ -863,7 +863,7 @@ export default function HistoricalDossierPage() {
             <section id="section-05-escalation" className="scroll-mt-24 space-y-5">
               <div className="border-b border-[#E2E8F0] pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Sektion 05 — Videnskabelig Modstand &amp; Straffeeskalering
+                  Sektion 05 — Videnskabelig modstand og straffeeskalering
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
                   LaGuardia-rapporten (1944) og Minimumsstraffene i 1950&apos;erne
@@ -940,10 +940,10 @@ export default function HistoricalDossierPage() {
             <section id="section-06-un-1961" className="scroll-mt-24 space-y-5">
               <div className="border-b border-[#E2E8F0] pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Sektion 06 — Multilateral Traktatret
+                  Sektion 06 — Multilateral traktatret
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-                  Internationaliseringen &amp; FN&apos;s Enkeltkonvention af 1961
+                  Internationaliseringen og FN&apos;s Enkeltkonvention af 1961
                 </h2>
               </div>
 
@@ -963,13 +963,13 @@ export default function HistoricalDossierPage() {
                 </p>
 
                 <h3 className="text-lg font-medium text-[#2D3748] font-serif pt-2">
-                  Traktatens Retslige Arkitektur
+                  Traktatens retslige arkitektur
                 </h3>
 
                 <div className="space-y-3 my-4">
                   <div className="bg-white border border-[#E2E8F0] rounded-xl p-5">
                     <span className="text-xs font-semibold text-[#2D3748] block mb-1">
-                      Artikel 4: Begrænsning til Medicinske &amp; Videnskabelige Formål
+                      Artikel 4: Begrænsning til medicinske og videnskabelige formål
                     </span>
                     <p className="text-xs text-[#718096] leading-relaxed">
                       Forpligter alle underskrivende stater til udelukkende at tillade produktion, fremstilling,
@@ -980,7 +980,7 @@ export default function HistoricalDossierPage() {
 
                   <div className="bg-white border border-[#E2E8F0] rounded-xl p-5">
                     <span className="text-xs font-semibold text-[#2D3748] block mb-1">
-                      Dobbelt-klassificering i Schedule I &amp; Schedule IV
+                      Dobbeltklassificering i Schedule I og Schedule IV
                     </span>
                     <p className="text-xs text-[#718096] leading-relaxed">
                       Cannabis og cannabisharpiks blev indplaceret i Schedule I og samtidig i Schedule IV — den
@@ -991,7 +991,7 @@ export default function HistoricalDossierPage() {
 
                   <div className="bg-white border border-[#E2E8F0] rounded-xl p-5">
                     <span className="text-xs font-semibold text-[#2D3748] block mb-1">
-                      Artikel 28 &amp; 2(9): Industrihamp og Definitionsproblemet
+                      Artikel 28 og 2(9): Industrihamp og definitionsproblemet
                     </span>
                     <p className="text-xs text-[#718096] leading-relaxed">
                       Traktaten undtager eksplicit dyrkning til industrielle formål (fibre og frø) eller
@@ -1002,7 +1002,7 @@ export default function HistoricalDossierPage() {
 
                   <div className="bg-white border border-[#E2E8F0] rounded-xl p-5">
                     <span className="text-xs font-semibold text-[#2D3748] block mb-1">
-                      Artikel 49: Tvangsnedlæggelse af Botanisk Tradition
+                      Artikel 49: Tvangsnedlæggelse af botanisk tradition
                     </span>
                     <p className="text-xs text-[#718096] leading-relaxed">
                       For at overvinde modstand fra lande med århundredgamle traditioner (f.eks. Indien) gav
@@ -1021,7 +1021,7 @@ export default function HistoricalDossierPage() {
                   Sektion 07 — Aktøranalyse
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-                  Institutionelle Aktører og Dokumenterede Motiver
+                  Institutionelle aktører og dokumenterede motiver
                 </h2>
               </div>
 
@@ -1030,10 +1030,10 @@ export default function HistoricalDossierPage() {
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#FAF9F6] border-b border-[#E2E8F0] text-[#2D3748] font-serif">
-                      <th className="py-3.5 px-4 font-semibold w-1/4">Institution / Aktør</th>
-                      <th className="py-3.5 px-3 font-semibold w-1/6">Aktiv Periode</th>
-                      <th className="py-3.5 px-4 font-semibold w-1/3">Dokumenteret Institutionelt Formål</th>
-                      <th className="py-3.5 px-4 font-semibold">Primær Mekanisme &amp; Indflydelse</th>
+                      <th className="py-3.5 px-4 font-semibold w-1/4">Institution / aktør</th>
+                      <th className="py-3.5 px-3 font-semibold w-1/6">Aktiv periode</th>
+                      <th className="py-3.5 px-4 font-semibold w-1/3">Dokumenteret institutionelt formål</th>
+                      <th className="py-3.5 px-4 font-semibold">Primær mekanisme og indflydelse</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E2E8F0] text-[#4A5568]">
@@ -1129,7 +1129,7 @@ export default function HistoricalDossierPage() {
             <section id="section-08-europe-denmark" className="scroll-mt-24 space-y-5">
               <div className="border-b border-[#E2E8F0] pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Sektion 08 — Nordisk Retsstilling
+                  Sektion 08 — Nordisk retsstilling
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
                   Retsvirkning i Danmark og Vesteuropa
@@ -1188,7 +1188,7 @@ export default function HistoricalDossierPage() {
             <section id="section-09-citations" className="scroll-mt-24 space-y-5">
               <div className="border-b border-[#E2E8F0] pb-3">
                 <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-                  Sektion 09 — Bibliografi &amp; Kildeapparat
+                  Sektion 09 — Bibliografi og kildeapparat
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
                   Primære Retskilder og Arkivalier
@@ -1258,7 +1258,7 @@ export default function HistoricalDossierPage() {
                   </li>
                   <li className="pt-3">
                     <strong className="text-[#2D3748] font-sans block mb-0.5 text-xs">
-                      9. Danske Statutære &amp; Traktatpromulgeringsakter
+                      9. Danske statutære og traktatpromulgeringsakter
                     </strong>
                     Lov nr. 169 af 24. maj 1955 om euforiserende stoffer; Bekendtgørelse nr. 73 af 1965 (LTC) om
                     Danmarks ratifikation af Enkeltkonventionen af 1961 (deponeringsdato: 15. september 1964);

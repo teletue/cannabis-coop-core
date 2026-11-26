@@ -77,10 +77,10 @@ export default function DosingTable() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
-            Reference &amp; Doseringstrin
+            Reference og doseringstrin
           </span>
           <h2 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mt-1">
-            Milligram (mg) Referencetabel for Fytocannabinoider
+            Milligram-referencetabel for fytocannabinoider
           </h2>
           <p className="text-sm text-[#718096] max-w-xl mt-2 leading-relaxed">
             Sammenlign standarddoseringsspænd for sekundære og primære cannabinoider. Dosis beregnes
@@ -180,7 +180,7 @@ export default function DosingTable() {
       {/* Interactive Micro-Calculator */}
       <div className="bg-[#FAF9F6] border border-[#E2E8F0] rounded-xl p-6">
         <h3 className="text-sm font-semibold text-[#2D3748] mb-1 flex items-center gap-2">
-          <span>Olie-beregner: Fra milligram (mg) til dråber</span>
+          <span>Olieberegner: fra milligram (mg) til dråber</span>
         </h3>
         <p className="text-xs text-[#718096] mb-4">
           Vælg styrken på din olie (% CBD/CBG) og dit ønskede mg-mål for at estimere antallet af dråber.

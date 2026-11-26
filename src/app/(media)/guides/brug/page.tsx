@@ -5,7 +5,7 @@ import DosingTable from '@/components/guides/DosingTable';
 import SafetySection from '@/components/guides/SafetySection';
 
 export const metadata: Metadata = {
-  title: 'Ansvarlig Anvendelse: Dosering, Sikkerhed og Egenomsorg — weeds.dk',
+  title: 'Ansvarlig anvendelse: dosering, sikkerhed og egenomsorg — weeds.dk',
   description:
     'Omfattende guide til doseringsprotokoller, titrering, cytochrom P450 interaktioner og sikker anvendelse af lovlige hampe- og cannabinoidprodukter.',
 };
@@ -26,15 +26,15 @@ export default function GuidesBrugPage() {
               Guides
             </Link>
             <span>/</span>
-            <span className="text-[#6B8E6B] font-medium">Brug &amp; Sikkerhed</span>
+            <span className="text-[#6B8E6B] font-medium">Brug og sikkerhed</span>
           </nav>
 
           <span className="text-xs uppercase tracking-[0.25em] text-[#6B8E6B] font-semibold block mb-3">
-            Klinisk Præcision &amp; Ansvarlighed
+            Klinisk præcision og ansvarlighed
           </span>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-[#2D3748] tracking-tight font-serif mb-6 leading-tight">
-            Ansvarlig Anvendelse: Dosering, Sikkerhed og Egenomsorg
+            Ansvarlig anvendelse: dosering, sikkerhed og egenomsorg
           </h1>
 
           <p className="text-lg md:text-xl text-[#4A5568] max-w-3xl font-light leading-relaxed">
@@ -44,7 +44,7 @@ export default function GuidesBrugPage() {
           </p>
 
           <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center gap-6 text-xs text-[#718096]">
-            <span><strong>Fagligt fokus:</strong> Homøostase &amp; Harm Reduction</span>
+            <span><strong>Fagligt fokus:</strong> Homøostase og harm reduction</span>
             <span><strong>Målgruppe:</strong> Modent sundhedsorienteret publikum (30–65 år)</span>
             <span><strong>Opdateret:</strong> November 2026</span>
           </div>

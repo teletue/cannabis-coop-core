@@ -17,7 +17,7 @@ export default function NewSignalPage() {
             href="/admin/extractor"
             className="text-xs px-3 py-1.5 bg-stone-100 text-stone-700 rounded-lg hover:bg-stone-200 transition font-medium"
           >
-            🔬 Brug Nyheds-udtrækker (AI) →
+            🔬 Brug nyhedsudtrækker (AI) →
           </Link>
         </div>
       </header>

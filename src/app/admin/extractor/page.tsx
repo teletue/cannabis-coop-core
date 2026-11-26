@@ -67,8 +67,8 @@ export default function AdminExtractorPage() {
       setSaveSuccess({
         label:
           target === 'draft'
-            ? 'Gemt som Kladde i /admin/drafts!'
-            : 'Gemt som Råsignal i /admin/inbox!',
+            ? 'Gemt som kladde i /admin/drafts!'
+            : 'Gemt som råsignal i /admin/inbox!',
         redirectUrl: data.redirectUrl,
       });
     } catch (err) {
@@ -95,7 +95,7 @@ export default function AdminExtractorPage() {
             </Link>
             <span className="text-stone-300">|</span>
             <span className="text-sm font-semibold text-stone-800">
-              Nyheds-udtrækker (weeds-news-extractor)
+              Nyhedsudtrækker (weeds-news-extractor)
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -118,7 +118,7 @@ export default function AdminExtractorPage() {
       <main className="max-w-5xl mx-auto px-6 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-stone-800 mb-2">
-            Nyheds-udtrækker &amp; Redaktionel Normalisering
+            Nyhedsudtrækker og redaktionel normalisering
           </h1>
           <p className="text-sm text-stone-500">
             Indsæt et link til en nyhedsartikel, forskningspublikation eller myndighedsopdatering — eller paste rå tekst/HTML ved paywall. Skillen renser støj, sikrer cannabinoid- og lovgivningspræcision, bevarer link til originalartiklen og klargør teksten til CMS.
@@ -221,7 +221,7 @@ export default function AdminExtractorPage() {
                   disabled={savingTarget !== null}
                   className="px-4 py-2 bg-emerald-700 text-white rounded-lg text-xs font-medium hover:bg-emerald-600 disabled:opacity-50 transition"
                 >
-                  {savingTarget === 'draft' ? 'Gemmer...' : 'Gem som Kladde (/admin/drafts)'}
+                  {savingTarget === 'draft' ? 'Gemmer...' : 'Gem som kladde (/admin/drafts)'}
                 </button>
                 <button
                   type="button"
@@ -229,7 +229,7 @@ export default function AdminExtractorPage() {
                   disabled={savingTarget !== null}
                   className="px-4 py-2 bg-stone-800 text-white rounded-lg text-xs font-medium hover:bg-stone-700 disabled:opacity-50 transition"
                 >
-                  {savingTarget === 'inbox' ? 'Gemmer...' : 'Gem som Råsignal (/admin/inbox)'}
+                  {savingTarget === 'inbox' ? 'Gemmer...' : 'Gem som råsignal (/admin/inbox)'}
                 </button>
                 <button
                   type="button"
@@ -244,12 +244,12 @@ export default function AdminExtractorPage() {
             {/* Metadata Card */}
             <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm">
               <h2 className="text-xs font-semibold text-stone-400 uppercase tracking-wider mb-4">
-                1. Standardiseret Metadata
+                1. Standardiserede metadata
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div>
                   <label className="block text-[11px] font-semibold text-stone-500 uppercase mb-1">
-                    Foreslået Dansk Rubrik (redigerbar)
+                    Foreslået dansk rubrik (redigerbar)
                   </label>
                   <input
                     type="text"
@@ -262,7 +262,7 @@ export default function AdminExtractorPage() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold text-stone-500 uppercase mb-1">
-                    Original Overskrift
+                    Original overskrift
                   </label>
                   <p className="text-stone-700 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-sm">
                     {result.originalHeadline}
@@ -270,7 +270,7 @@ export default function AdminExtractorPage() {
                 </div>
                 <div>
                   <span className="block text-[11px] font-semibold text-stone-500 uppercase mb-1">
-                    Kilde &amp; Forfatter
+                    Kilde og forfatter
                   </span>
                   <p className="text-stone-800">{result.sourceAndAuthor}</p>
                 </div>
@@ -317,7 +317,7 @@ export default function AdminExtractorPage() {
             {/* Executive Summary */}
             <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm">
               <h2 className="text-xs font-semibold text-stone-400 uppercase tracking-wider mb-3">
-                2. Redaktionelt Resumé (Dansk)
+                2. Redaktionelt resumé (dansk)
               </h2>
               <textarea
                 rows={4}
@@ -330,7 +330,7 @@ export default function AdminExtractorPage() {
             {/* Clean Body Markdown */}
             <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm">
               <h2 className="text-xs font-semibold text-stone-400 uppercase tracking-wider mb-3">
-                3. Renset Brødtekst (Markdown)
+                3. Renset brødtekst (Markdown)
               </h2>
               <textarea
                 rows={16}

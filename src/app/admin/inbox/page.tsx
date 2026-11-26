@@ -54,7 +54,7 @@ export default async function InboxPage() {
               href="/admin/extractor"
               className="text-xs px-3 py-1.5 bg-white border border-stone-200 text-stone-700 rounded-lg hover:bg-stone-100 transition font-medium"
             >
-              🔬 Nyheds-udtrækker
+              🔬 Nyhedsudtrækker
             </Link>
             <Link
               href="/admin/signals/new"

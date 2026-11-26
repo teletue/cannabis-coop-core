@@ -31,7 +31,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/historie/kriminalisering-1930-1961" className="text-[#718096] hover:text-[#2D3748] transition-colors">
-                  Historisk Dossier (1930–1961)
+                  Historisk dossier (1930–1961)
                 </Link>
               </li>
               <li>

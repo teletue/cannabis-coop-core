@@ -76,13 +76,13 @@ export default async function GuidesPage() {
             href="/guides/brug"
             className="text-[#6B8E6B] font-medium hover:text-[#2D3748] transition-colors"
           >
-            Dosering &amp; Sikkerhed (/guides/brug) →
+            Dosering og sikkerhed (/guides/brug) →
           </Link>
           <Link
             href="/guides/indtag"
             className="text-[#6B8E6B] font-medium hover:text-[#2D3748] transition-colors"
           >
-            Indtagelsesformer &amp; Biotilgængelighed (/guides/indtag) →
+            Indtagelsesformer og biotilgængelighed (/guides/indtag) →
           </Link>
         </nav>
       </header>
@@ -96,10 +96,10 @@ export default async function GuidesPage() {
           >
             <div>
               <span className="text-[10px] uppercase tracking-widest text-[#6B8E6B] font-semibold bg-[#E8EFE8] px-2.5 py-0.5 rounded-full inline-block mb-3">
-                Hovedguide — Brug
+                Hovedguide — brug
               </span>
               <h2 className="text-2xl font-light text-[#2D3748] font-serif mb-2 group-hover:text-[#6B8E6B] transition-colors">
-                Ansvarlig Anvendelse &amp; Titrering
+                Ansvarlig anvendelse og titrering
               </h2>
               <p className="text-xs text-[#718096] leading-relaxed">
                 4-trins titreringsstige, interaktiv milligram-referencetabel for CBD/CBG/CBN og
@@ -118,10 +118,10 @@ export default async function GuidesPage() {
           >
             <div>
               <span className="text-[10px] uppercase tracking-widest text-[#6B8E6B] font-semibold bg-[#E8EFE8] px-2.5 py-0.5 rounded-full inline-block mb-3">
-                Hovedguide — Indtag
+                Hovedguide — indtag
               </span>
               <h2 className="text-2xl font-light text-[#2D3748] font-serif mb-2 group-hover:text-[#6B8E6B] transition-colors">
-                Indtagelsesformer &amp; Farmakokinetik
+                Indtagelsesformer og farmakokinetik
               </h2>
               <p className="text-xs text-[#718096] leading-relaxed">
                 Sammenligningsmatrix over sublingual, oral, topikal og inhaleret indtagelse samt den

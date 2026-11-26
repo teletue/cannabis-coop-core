@@ -103,7 +103,7 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2 flex-wrap">
               <span className="text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#F7F5F0] text-[#6B8E6B] font-medium">
-                {profile.entity_type === 'company' ? 'Virksomhed & Organisation' : 'Blå Bog — Person'}
+                {profile.entity_type === 'company' ? 'Virksomhed & organisation' : 'Blå Bog — person'}
               </span>
               {profile.tags?.map(tag => (
                 <span key={tag} className="text-xs text-[#718096] bg-[#FAF9F6] px-2 py-0.5 rounded border border-[#E2E8F0]">
@@ -135,7 +135,7 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
                   rel="noopener noreferrer"
                   className="text-xs px-3.5 py-1.5 rounded-full bg-[#2D3748] text-white hover:bg-[#4A5568] transition"
                 >
-                  Officiel Hjemmeside ↗
+                  Officiel hjemmeside ↗
                 </a>
               )}
               {social.youtube && (
@@ -178,7 +178,7 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
         <div className="mb-8 border-b border-[#E2E8F0] pb-4 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-light text-[#2D3748] font-serif">
-              Medier &amp; Kilder med {profile.name}
+              Medier og kilder med {profile.name}
             </h2>
             <p className="text-xs text-[#718096] mt-1">
               Videoer, interviews og artikler kurateret i weeds.dk Media Hub.

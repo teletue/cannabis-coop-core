@@ -4,7 +4,7 @@ import MethodComparisonMatrix from '@/components/guides/MethodComparisonMatrix';
 import BioavailabilityExplainer from '@/components/guides/BioavailabilityExplainer';
 
 export const metadata: Metadata = {
-  title: 'Indtagelsesformer, Farmakokinetik & Biotilgængelighed — weeds.dk',
+  title: 'Indtagelsesformer, farmakokinetik og biotilgængelighed — weeds.dk',
   description:
     'Lær hvordan sublingual, oral, topikal og inhaleret indtagelse adskiller sig i optagelseshastighed, leverpassage og biotilgængelighed.',
 };
@@ -29,11 +29,11 @@ export default function GuidesIndtagPage() {
           </nav>
 
           <span className="text-xs uppercase tracking-[0.25em] text-[#6B8E6B] font-semibold block mb-3">
-            Molekylær Farmakokinetik
+            Molekylær farmakokinetik
           </span>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-[#2D3748] tracking-tight font-serif mb-6 leading-tight">
-            Indtagelsesformer, Farmakokinetik og Biotilgængelighed
+            Indtagelsesformer, farmakokinetik og biotilgængelighed
           </h1>
 
           <p className="text-lg md:text-xl text-[#4A5568] max-w-3xl font-light leading-relaxed">
@@ -43,7 +43,7 @@ export default function GuidesIndtagPage() {
           </p>
 
           <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center gap-6 text-xs text-[#718096]">
-            <span><strong>Fokus:</strong> Administrationsveje &amp; Lipidbærere</span>
+            <span><strong>Fokus:</strong> Administrationsveje og lipidbærere</span>
             <span><strong>Compliance:</strong> Evidensbaseret uden anprisninger</span>
             <span><strong>Videnskabeligt grundlag:</strong> Farmakokinetisk litteratur</span>
           </div>

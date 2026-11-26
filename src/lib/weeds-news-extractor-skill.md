@@ -44,8 +44,8 @@ Preserve exact compounds, legal classifications, and dosages from the source wit
 Present the result in three clear parts in Danish:
 
 1. Metadata Block: Standardized fields from Step 2.
-2. Redaktionel Resume: 3 to 4 sentences in Danish summarizing the news value, key points, and relevance for a Nordic botanical wellness readership.
-3. Renset Brodtekst (pa dansk): The full cleaned article translated naturally into Danish, using clear ### subheadings and > blockquotes for direct quotes.
+2. Redaktionelt resumé: 3 to 4 sentences in Danish summarizing the news value, key points, and relevance for a Nordic botanical wellness readership.
+3. Renset brødtekst (på dansk): The full cleaned article translated naturally into Danish, using clear ### subheadings and > blockquotes for direct quotes.
 
 ## Gotchas
 

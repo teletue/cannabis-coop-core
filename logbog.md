@@ -141,3 +141,10 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 * **Filer berørt:** logbog.md (denne fil), src/app/(media)/historie/kriminalisering-1930-1961/page.tsx (ny), src/app/(media)/journal/page.tsx.
 * **Arkitektonisk konsekvens:** Fuld statisk HTML-prærendering (SSG) sikrer øjeblikkelig læsbarhed for søgemaskiner og AI-crawlere uden klient-JavaScript. Nedarver layout, Lora-typografi og anonyme sessionsstatistikker. Invarianter bevaret.
 ---
+
+
+**26. november 2026 - 16:30 - SPROGLIG HYGIEJNE: RETTELSE AF ENGELSK TITLE CASE / CAMEL CASE TIL KORREKT DANSK**
+* **Opgave:** Normalisering af overskrifter, knapper, navigation, filtre, metablokke og tabeltekster til korrekt dansk retskrivning. Fjernelse af utilsigtet engelsk Title Case/Camel Case (hvor alle ord starter med stort) til dansk sætningskapitalisering (kun stort begyndelsesbogstav for første ord og egennavne).
+* **Filer berørt:** logbog.md (denne fil), src/components/layout/Footer.tsx, src/app/(media)/historie/kriminalisering-1930-1961/page.tsx, src/app/(media)/journal/page.tsx, src/components/journal/JournalDesk.tsx, src/app/(media)/guides/brug/page.tsx, src/app/(media)/guides/indtag/page.tsx, src/app/(media)/guides/page.tsx, src/components/guides/TitrationLadder.tsx, src/components/guides/DosingTable.tsx, src/components/guides/SafetySection.tsx, src/components/guides/MethodComparisonMatrix.tsx, src/components/guides/BioavailabilityExplainer.tsx, src/app/(media)/media/page.tsx, src/app/(media)/media/profiler/page.tsx, src/app/(media)/media/profiler/[slug]/page.tsx, src/components/profiler/ProfilerDirectory.tsx, src/app/admin/page.tsx, src/app/admin/inbox/page.tsx, src/app/admin/signals/new/page.tsx, src/app/admin/extractor/page.tsx, src/lib/extractor.ts, src/lib/weeds-news-extractor-skill.md.
+* **Arkitektonisk konsekvens:** Rent sproglig og typografisk tilretning; ingen ændringer i logik, dataskema eller ruter. Invarianter bevaret.
+---
