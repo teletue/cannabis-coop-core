@@ -1,0 +1,320 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import Link from 'next/link';
+import type { JournalArticleItem, JournalCategorySlug, JournalCategoryPill } from '@/types/journal';
+
+const CATEGORIES: JournalCategoryPill[] = [
+  {
+    id: 'alle',
+    label: 'Alle Artikler',
+    description: 'Samlet oversigt over publicerede videnskabs- og lovgivningsartikler.',
+  },
+  {
+    id: 'lovgivning',
+    label: 'Lovgivning & EU',
+    description: 'Regulatorisk status, EU Novel Food, dansk forsøgsordning og europæisk politik.',
+  },
+  {
+    id: 'ecs',
+    label: 'Det Endocannabinoide System',
+    description: 'Fysiologi, CB1/CB2 receptorer, cellulær homøostase og cirkadisk balance.',
+  },
+  {
+    id: 'forskning',
+    label: 'Klinisk Forskning',
+    description: 'Peer-reviewed studier, meta-analyser og evidensbaseret fytokemi.',
+  },
+  {
+    id: 'cannabinoider',
+    label: 'Cannabinoid-profiler',
+    description: 'Dybdegående analyser af CBD, CBG, CBN, THCA og terpener.',
+  },
+];
+
+interface JournalDeskProps {
+  initialArticles: JournalArticleItem[];
+}
+
+export default function JournalDesk({ initialArticles }: JournalDeskProps) {
+  const [activeCategory, setActiveCategory] = useState<JournalCategorySlug>('alle');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  // Filtered articles
+  const filteredArticles = useMemo(() => {
+    return initialArticles.filter((article) => {
+      // 1. Category match
+      if (activeCategory !== 'alle') {
+        const textToSearch = [
+          article.category || '',
+          ...(article.tags || []),
+          article.title,
+          article.excerpt || '',
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        if (activeCategory === 'lovgivning') {
+          const match = /lovgivning|politik|policy|regulatory|eu|tyskland|germany|novel food|forsøgsordning/i.test(
+            textToSearch
+          );
+          if (!match) return false;
+        } else if (activeCategory === 'ecs') {
+          const match = /ecs|endocannabinoid|receptor|homøostase|fysiologisk|fytokemisk|restitution|sleep|søvn/i.test(
+            textToSearch
+          );
+          if (!match) return false;
+        } else if (activeCategory === 'forskning') {
+          const match = /forskning|studie|trial|meta-analysis|academic|analysis|clinical/i.test(
+            textToSearch
+          );
+          if (!match) return false;
+        } else if (activeCategory === 'cannabinoider') {
+          const match = /cbd|cbg|cbn|thca|terpen|cannabinoid|decarboxylering/i.test(textToSearch);
+          if (!match) return false;
+        }
+      }
+
+      // 2. Search query match
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        const inTitle = article.title.toLowerCase().includes(q);
+        const inExcerpt = (article.excerpt || '').toLowerCase().includes(q);
+        const inAuthor = (article.author || '').toLowerCase().includes(q);
+        const inTags = (article.tags || []).some((t) => t.toLowerCase().includes(q));
+        if (!inTitle && !inExcerpt && !inAuthor && !inTags) return false;
+      }
+
+      return true;
+    });
+  }, [initialArticles, activeCategory, searchQuery]);
+
+  // Featured anchor article (pick first item or regulatory/anchor)
+  const featuredArticle = initialArticles[0] || null;
+  const standardArticles = filteredArticles.filter((a) => a.slug !== featuredArticle?.slug);
+
+  return (
+    <div className="space-y-12">
+      {/* Category Pills & Search Bar */}
+      <div className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E2E8F0]">
+          <div>
+            <span className="text-[11px] uppercase tracking-widest text-[#6B8E6B] font-semibold">
+              Redaktionel Sortering
+            </span>
+            <h2 className="text-xl font-light text-[#2D3748] font-serif mt-0.5">
+              Udforsk efter Fagområde
+            </h2>
+          </div>
+
+          {/* Search Input */}
+          <div className="w-full md:w-72">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Søg i artikler, forskning..."
+              className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#FAF9F6] text-[#2D3748] placeholder-[#A0AEC0] focus:outline-none focus:border-[#2D3748]"
+            />
+          </div>
+        </div>
+
+        {/* Category Pills */}
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
+                className={`text-xs px-4 py-2 rounded-full transition-all duration-200 font-medium ${
+                  isActive
+                    ? 'bg-[#2D3748] text-white shadow-sm'
+                    : 'bg-[#FAF9F6] text-[#718096] border border-[#E2E8F0] hover:text-[#2D3748] hover:border-[#CBD5E0]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="text-xs text-[#718096] mt-4">
+          {CATEGORIES.find((c) => c.id === activeCategory)?.description}
+        </p>
+      </div>
+
+      {/* Featured Editorial Anchor Spot (show when filter is 'alle' and no search query) */}
+      {featuredArticle && activeCategory === 'alle' && !searchQuery.trim() && (
+        <section className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-7 aspect-[16/10] bg-[#F7F5F0] overflow-hidden relative">
+              {featuredArticle.hero_image_url ? (
+                <img
+                  src={featuredArticle.hero_image_url}
+                  alt={featuredArticle.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-[#9CAF88]">
+                  <span className="text-xs uppercase tracking-widest">weeds.dk Journal</span>
+                </div>
+              )}
+              <div className="absolute top-4 left-4">
+                <span className="text-[11px] uppercase tracking-widest font-semibold px-3 py-1 rounded bg-[#121312]/80 backdrop-blur text-white shadow">
+                  Fremhævet Baggrundsartikel
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 p-8 md:p-10 flex flex-col justify-between h-full">
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xs text-[#6B8E6B] font-medium bg-[#E8EFE8] px-2.5 py-0.5 rounded-full">
+                    {featuredArticle.category || 'Videnskab & Lov'}
+                  </span>
+                  <span className="text-xs text-[#718096]">
+                    {featuredArticle.reading_time_minutes || 6} min læsetid
+                  </span>
+                </div>
+
+                <h3 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mb-4 leading-snug">
+                  <Link
+                    href={`/journal/${featuredArticle.slug}`}
+                    className="hover:text-[#6B8E6B] transition-colors"
+                  >
+                    {featuredArticle.title}
+                  </Link>
+                </h3>
+
+                <p className="text-sm text-[#4A5568] leading-relaxed font-light mb-6">
+                  {featuredArticle.excerpt ||
+                    'Dybdegående journalistisk analyse af den regulatoriske og biokemiske udvikling i Norden og Europa.'}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#718096]">
+                <span>
+                  Af {featuredArticle.author || 'Redaktionen'} ·{' '}
+                  {new Date(featuredArticle.published_at).toLocaleDateString('da-DK', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </span>
+                <Link
+                  href={`/journal/${featuredArticle.slug}`}
+                  className="font-medium text-[#2D3748] hover:text-[#6B8E6B] transition flex items-center gap-1"
+                >
+                  Læs artiklen →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Articles Grid */}
+      <section>
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-lg font-medium text-[#2D3748] font-serif">
+            Artikler &amp; Kilder ({filteredArticles.length})
+          </h3>
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="text-xs text-[#718096] hover:text-[#2D3748] underline"
+            >
+              Nulstil søgning
+            </button>
+          )}
+        </div>
+
+        {filteredArticles.length === 0 ? (
+          <div className="text-center py-16 bg-white rounded-2xl border border-[#E2E8F0] p-8">
+            <p className="text-[#718096] text-base mb-2">Ingen artikler matcher din filtrering.</p>
+            <p className="text-xs text-[#A0AEC0]">
+              Prøv at vælge en anden kategori eller rydde søgefeltet.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(activeCategory === 'alle' && !searchQuery.trim()
+              ? standardArticles
+              : filteredArticles
+            ).map((article) => (
+              <article
+                key={article.slug}
+                className="group bg-white rounded-xl border border-[#E2E8F0] overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between"
+              >
+                <div>
+                  <div className="aspect-video bg-[#F7F5F0] overflow-hidden relative">
+                    {article.hero_image_url ? (
+                      <img
+                        src={article.hero_image_url}
+                        alt={article.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-xs tracking-widest text-[#9CAF88] uppercase">
+                        weeds.dk
+                      </div>
+                    )}
+                    {article.category && (
+                      <div className="absolute top-3 left-3">
+                        <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded bg-white/90 backdrop-blur text-[#2D3748] shadow-sm">
+                          {article.category}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
+                      {(article.tags || []).slice(0, 2).map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[10px] text-[#718096] bg-[#FAF9F6] px-2 py-0.5 rounded border border-[#E2E8F0]"
+                        >
+                          #{tag.replace(/^#/, '')}
+                        </span>
+                      ))}
+                      <span className="text-[11px] text-[#A0AEC0] ml-auto">
+                        {article.reading_time_minutes || 5} min
+                      </span>
+                    </div>
+
+                    <h4 className="text-base font-medium text-[#2D3748] mb-2 leading-snug group-hover:text-[#6B8E6B] transition-colors">
+                      <Link href={`/journal/${article.slug}`}>{article.title}</Link>
+                    </h4>
+
+                    {article.excerpt && (
+                      <p className="text-xs text-[#718096] line-clamp-2 leading-relaxed">
+                        {article.excerpt}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="px-5 py-3 bg-[#FAF9F6] border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#718096]">
+                  <span className="truncate max-w-[160px]">
+                    {article.author || 'weeds.dk desk'}
+                  </span>
+                  <Link
+                    href={`/journal/${article.slug}`}
+                    className="font-medium text-[#2D3748] hover:text-[#6B8E6B] transition"
+                  >
+                    Læs →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

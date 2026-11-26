@@ -106,9 +106,15 @@ export default async function MediaPage() {
             <h2 className="text-3xl font-light text-[#2D3748] tracking-tight font-serif mb-3">
               Blå Bog — Personer &amp; Virksomheder
             </h2>
-            <p className="text-sm text-[#718096] max-w-xl mx-auto font-light">
+            <p className="text-sm text-[#718096] max-w-xl mx-auto font-light mb-4">
               Portrætter, biografier og samlede mediearkiver for forfattere, forskere, organisationer og pionerer.
             </p>
+            <Link
+              href="/media/profiler"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2D3748] hover:text-[#6B8E6B] bg-white px-3.5 py-1.5 rounded-full border border-[#E2E8F0] shadow-sm transition"
+            >
+              Åbn fuldt Blå Bog-katalog med kategorifiltre →
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

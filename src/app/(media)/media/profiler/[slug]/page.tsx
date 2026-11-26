@@ -77,7 +77,7 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
             Media Hub
           </Link>
           <span>/</span>
-          <Link href="/media#blaa-bog" className="hover:text-[#2D3748] transition-colors">
+          <Link href="/media/profiler" className="hover:text-[#2D3748] transition-colors">
             Blå Bog
           </Link>
           <span>/</span>

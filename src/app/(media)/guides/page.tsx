@@ -72,17 +72,69 @@ export default async function GuidesPage() {
           Rolige, faktabaserede guides til lovlige hampeprodukter. Uden anprisninger, uden genveje.
         </p>
         <nav className="mt-8 flex justify-center gap-6 text-sm">
-          {SECTIONS.map((section) => (
-            <a
-              key={section.tag}
-              href={`#${section.tag}`}
-              className="text-[#718096] hover:text-[#2D3748] transition-colors"
-            >
-              {section.label}
-            </a>
-          ))}
+          <Link
+            href="/guides/brug"
+            className="text-[#6B8E6B] font-medium hover:text-[#2D3748] transition-colors"
+          >
+            Dosering &amp; Sikkerhed (/guides/brug) →
+          </Link>
+          <Link
+            href="/guides/indtag"
+            className="text-[#6B8E6B] font-medium hover:text-[#2D3748] transition-colors"
+          >
+            Indtagelsesformer &amp; Biotilgængelighed (/guides/indtag) →
+          </Link>
         </nav>
       </header>
+
+      {/* Featured Core Pillars Banner */}
+      <section className="max-w-6xl mx-auto px-6 pt-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Link
+            href="/guides/brug"
+            className="group bg-white rounded-2xl border border-[#E2E8F0] p-6 hover:shadow-md transition flex flex-col justify-between"
+          >
+            <div>
+              <span className="text-[10px] uppercase tracking-widest text-[#6B8E6B] font-semibold bg-[#E8EFE8] px-2.5 py-0.5 rounded-full inline-block mb-3">
+                Hovedguide — Brug
+              </span>
+              <h2 className="text-2xl font-light text-[#2D3748] font-serif mb-2 group-hover:text-[#6B8E6B] transition-colors">
+                Ansvarlig Anvendelse &amp; Titrering
+              </h2>
+              <p className="text-xs text-[#718096] leading-relaxed">
+                4-trins titreringsstige, interaktiv milligram-referencetabel for CBD/CBG/CBN og
+                vejledning om cytochrom P450 interaktioner.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-[#E2E8F0] text-xs font-medium text-[#2D3748] group-hover:text-[#6B8E6B] flex items-center justify-between">
+              <span>Læs doserings- &amp; sikkerhedsprotokollen</span>
+              <span>→</span>
+            </div>
+          </Link>
+
+          <Link
+            href="/guides/indtag"
+            className="group bg-white rounded-2xl border border-[#E2E8F0] p-6 hover:shadow-md transition flex flex-col justify-between"
+          >
+            <div>
+              <span className="text-[10px] uppercase tracking-widest text-[#6B8E6B] font-semibold bg-[#E8EFE8] px-2.5 py-0.5 rounded-full inline-block mb-3">
+                Hovedguide — Indtag
+              </span>
+              <h2 className="text-2xl font-light text-[#2D3748] font-serif mb-2 group-hover:text-[#6B8E6B] transition-colors">
+                Indtagelsesformer &amp; Farmakokinetik
+              </h2>
+              <p className="text-xs text-[#718096] leading-relaxed">
+                Sammenligningsmatrix over sublingual, oral, topikal og inhaleret indtagelse samt den
+                molekylære forklaring på lipidabsorption og bærerolier.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-[#E2E8F0] text-xs font-medium text-[#2D3748] group-hover:text-[#6B8E6B] flex items-center justify-between">
+              <span>Udforsk administrationsveje</span>
+              <span>→</span>
+            </div>
+          </Link>
+        </div>
+      </section>
 
       {sections.map((section) => (
         <section

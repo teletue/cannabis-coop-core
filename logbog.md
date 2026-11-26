@@ -127,3 +127,10 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 * **Filer berørt:** logbog.md (denne fil), lov.md, vogteren.md, instructions.md.
 * **Arkitektonisk konsekvens:** Ingen ændring i applikationskode; klarere ansvarsfordeling mellem projektets skill- og regelfiler. Invarianter bevaret.
 ---
+
+
+**26. november 2026 - 14:00 - CONTENT PILLAR ROUTES: GUIDES, JOURNAL & BLÅ BOG PROFILER**
+* **Opgave:** Implementering af centrale indholdssøjler for weeds.dk jf. opgavespecifikation: 1) `/guides/brug` (doseringsstige, interaktiv doseringstabel, sikkerhed & CYP450). 2) `/guides/indtag` (indtagelsesformer, biotilgængelighed, lipidabsorption). 3) `/journal` (videnskabs- og lovgivningsdesk med kategorifiltre, søgning og featured editorial). 4) `/media/profiler` & `/media/profiler/[slug]` (Blå Bog katalog med rolleinndeling, søgning og opdateret dynamisk profilvisning med brødkrummer).
+* **Filer berørt:** logbog.md (denne fil), src/types/guides.ts (ny), src/types/profiler.ts (ny), src/types/journal.ts (ny), src/components/guides/TitrationLadder.tsx (ny), src/components/guides/DosingTable.tsx (ny), src/components/guides/SafetySection.tsx (ny), src/components/guides/MethodComparisonMatrix.tsx (ny), src/components/guides/BioavailabilityExplainer.tsx (ny), src/components/journal/JournalDesk.tsx (ny), src/components/profiler/ProfilerDirectory.tsx (ny), src/app/(media)/guides/brug/page.tsx (ny), src/app/(media)/guides/indtag/page.tsx (ny), src/app/(media)/journal/page.tsx, src/app/(media)/media/profiler/page.tsx (ny), src/app/(media)/media/profiler/[slug]/page.tsx, src/app/(media)/guides/page.tsx.
+* **Arkitektonisk konsekvens:** Server Components med modulære Client Components til interaktive filtre og titreringsberegninger. Følger `vogteren.md` med striks compliance (ingen kurative påstande, fokus på fysiologi, receptorer og harm reduction). Invarianter bevaret.
+---
