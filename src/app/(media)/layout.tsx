@@ -13,6 +13,15 @@ const lora = Lora({
 export const metadata: Metadata = {
   title: "weeds.dk — Nordic Botanical Journal",
   description: "Scientific insights and wellness perspectives on Nordic hemp cultivation and cooperative commerce.",
+  icons: {
+    icon: [
+      { url: "/favicon.gif", type: "image/gif" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.png", sizes: "128x128", type: "image/png" },
+    ],
+    shortcut: "/favicon.gif",
+    apple: "/favicon.png",
+  },
 };
 
 export default function MediaLayout({
