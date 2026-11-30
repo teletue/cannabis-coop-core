@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import { FAVICON_FRAMES } from './favicon-frames';
 
 /**
  * RotatingFavicon component
  * Dynamically rotates the browser tab favicon using the bud graphic.
- * Pre-computes 36 rotated frames in memory once on mount so runtime
- * CPU and memory overhead is practically zero (no canvas redraws per tick).
+ * Uses 24 pre-rendered base64 frames (zero canvas calls, zero network lag, zero race conditions).
+ * Removes competing static icon tags in Chromium to ensure the active tab updates immediately.
  * Automatically stops when tab is backgrounded (Page Visibility API).
  * Respects prefers-reduced-motion media query.
  */
@@ -22,43 +23,47 @@ export default function RotatingFavicon() {
       return;
     }
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = '/favicon-32x32.png';
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 32;
-    canvas.height = 32;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let frames: string[] = [];
     let frameIdx = 0;
     let timer: ReturnType<typeof setInterval> | null = null;
     let isDisposed = false;
 
-    // Get or create favicon link tag
-    let link: HTMLLinkElement | null =
-      document.querySelector("link[rel*='icon'][data-rotating='true']") ||
-      document.querySelector("link[rel*='icon']");
+    // Remove any static or competing icon links that prevent Chrome from updating the tab icon
+    const existingIcons = document.querySelectorAll<HTMLLinkElement>(
+      "link[rel*='icon']:not([data-rotating='true'])"
+    );
+    existingIcons.forEach((el) => el.remove());
 
+    // Create or find our designated dynamic rotating icon link
+    let link = document.querySelector<HTMLLinkElement>("link[data-rotating='true']");
     if (!link) {
       link = document.createElement('link');
       link.rel = 'icon';
       link.type = 'image/png';
       link.setAttribute('data-rotating', 'true');
+      link.href = FAVICON_FRAMES[0];
       document.head.appendChild(link);
-    } else {
-      link.setAttribute('data-rotating', 'true');
     }
 
+    const step = () => {
+      if (isDisposed) return;
+      frameIdx = (frameIdx + 1) % FAVICON_FRAMES.length;
+      const nextUri = FAVICON_FRAMES[frameIdx];
+
+      // In Chromium browsers, replacing the link node or updating href guarantees immediate tab strip repaint
+      const current = document.querySelector<HTMLLinkElement>("link[data-rotating='true']");
+      if (current && current.parentNode) {
+        const freshLink = document.createElement('link');
+        freshLink.rel = 'icon';
+        freshLink.type = 'image/png';
+        freshLink.setAttribute('data-rotating', 'true');
+        freshLink.href = nextUri;
+        current.parentNode.replaceChild(freshLink, current);
+      }
+    };
+
     const startLoop = () => {
-      if (timer !== null || frames.length === 0 || isDisposed) return;
-      timer = setInterval(() => {
-        if (!link || frames.length === 0) return;
-        frameIdx = (frameIdx + 1) % frames.length;
-        link.href = frames[frameIdx];
-      }, 50); // 50ms = 20 fps (1.8s per complete 360-degree rotation)
+      if (timer !== null || isDisposed) return;
+      timer = setInterval(step, 65); // 65ms * 24 frames ≈ 1.56s per 360-degree rotation
     };
 
     const stopLoop = () => {
@@ -76,25 +81,10 @@ export default function RotatingFavicon() {
       }
     };
 
-    img.onload = () => {
-      if (isDisposed) return;
-      const TOTAL_FRAMES = 36;
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
-        const angle = (i * 2 * Math.PI) / TOTAL_FRAMES;
-        ctx.clearRect(0, 0, 32, 32);
-        ctx.save();
-        ctx.translate(16, 16);
-        ctx.rotate(angle);
-        ctx.drawImage(img, -14, -14, 28, 28);
-        ctx.restore();
-        frames.push(canvas.toDataURL('image/png'));
-      }
-
-      document.addEventListener('visibilitychange', onVisibilityChange);
-      if (!document.hidden) {
-        startLoop();
-      }
-    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    if (!document.hidden) {
+      startLoop();
+    }
 
     return () => {
       isDisposed = true;

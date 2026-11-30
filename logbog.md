@@ -155,3 +155,11 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 * **Filer berørt:** logbog.md (denne fil), public/favicon.gif (ny), public/favicon.png (ny), public/favicon-32x32.png (ny), src/components/layout/RotatingFavicon.tsx (ny), src/app/layout.tsx.
 * **Arkitektonisk konsekvens:** Nul forringelse af SSR eller ydeevne. Assetstørrelse under 50 KB. Ingen ændring i datamodeller eller ruter. Invarianter bevaret.
 ---
+
+
+**30. november 2026 - 17:59 - FORCERET BROWSER-CACHE-BUSTING & FORUDBEREGNEDE FRAMES TIL ROTERENDE FAVICON**
+* **Opgave:** Løsning af aggressiv browser-caching af favicons (Chromium/Safari cache i SQLite) og sikring af øjeblikkelig live-synlighed: 1) Forudberegning af 24 transparente rotationsframes direkte i en statisk frame-tabel (`src/components/layout/favicon-frames.ts`), så der er nul afhængighed af asynkron `new Image().onload` og nul race conditions. 2) Opdatering af `RotatingFavicon.tsx` til at rydde statiske modstridende favicon-links i DOM'en og tvinge Chromium til at genoptegne faneikonet via `replaceChild`. 3) Cache-busting versionsparameter (`?v=bud2026`) på metadata-ikoner i `src/app/layout.tsx` og `src/app/(media)/layout.tsx`.
+* **Filer berørt:** logbog.md (denne fil), src/components/layout/favicon-frames.ts (ny), src/components/layout/RotatingFavicon.tsx, src/app/layout.tsx, src/app/(media)/layout.tsx, scripts/generate-favicon.js.
+* **Arkitektonisk konsekvens:** Garanterer øjeblikkelig eksekvering og opdatering i alle browsere uanset tidligere cached `.ico`. Nul runtime canvas-beregning. Invarianter bevaret.
+---
+
