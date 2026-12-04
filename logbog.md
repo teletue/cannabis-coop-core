@@ -163,3 +163,11 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 * **Arkitektonisk konsekvens:** Garanterer øjeblikkelig eksekvering og opdatering i alle browsere uanset tidligere cached `.ico`. Nul runtime canvas-beregning. Invarianter bevaret.
 ---
 
+
+**4. december 2026 - 18:15 - NULSTILLING AF SIDESTATISTIK (SIDEFUNKTION FOR TÆLLEREN)**
+* **Opgave:** Tilføjelse af en administrationsbeskyttet nulstillingsfunktion for sidestatistikken (`page_session_counts` og `page_daily_counts`), så både sidevisninger (`view_count`) og samlede tællere (sessioner + sidevisninger) kan nulstilles — enten samlet for hele sitet eller enkeltvis pr. side, med valgmulighed for også at rydde den daglige historik (CSV-dagbog). Integreres direkte i `PageStats`-komponenten på både `/admin` og `/admin/dashboard`.
+* **Filer berørt:** logbog.md (denne fil), src/app/api/admin/page-stats/reset/route.ts (ny), src/components/PageStatsClient.tsx (ny), src/components/PageStats.tsx.
+* **Arkitektonisk konsekvens:** Beskyttet bag eksisterende `ADMIN_SECRET`-cookie (`weeds_admin_token`), identisk med `/api/admin/page-stats/export`. Ingen skemaændringer og ingen ændringer i den offentlige anonyme tælling (`SessionCounter`, `/api/session-count`, `/api/page-view`) eller `/notesbogen`. Invarianter bevaret.
+---
+
+
