@@ -71,6 +71,12 @@ export default function MediaFeed({ initialItems }: MediaFeedProps) {
             const isYoutube = item.platform === 'youtube';
             const isInstagram = item.platform === 'instagram';
             const isFacebook = item.platform === 'facebook';
+            const isPdf = item.platform === 'pdf';
+            const hasExternalLink =
+              Boolean(item.url) &&
+              (item.url.startsWith('http://') ||
+                item.url.startsWith('https://') ||
+                item.url.startsWith('/'));
             const isSocialEmbed = (isInstagram || isFacebook) && Boolean(item.embed_url);
             const isPlaying = playingVideoId === item.id;
 
@@ -132,6 +138,15 @@ export default function MediaFeed({ initialItems }: MediaFeedProps) {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
+                    ) : isPdf ? (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F4F1EA] to-[#E9E4D8] text-[#2D3748]">
+                        <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/90 border border-[#D8D1C3] text-xs font-mono font-bold tracking-wider mb-2 shadow-sm">
+                          PDF
+                        </span>
+                        <span className="text-xs text-[#5A6577] line-clamp-1 max-w-[220px]">
+                          {item.author_name || 'Dokumentanalyse'}
+                        </span>
+                      </div>
                     ) : (
                       <div className="w-full h-full flex items-center justify-center p-6 text-center text-[#718096]">
                         <span className="text-xs uppercase tracking-wider">{item.platform}</span>
@@ -151,9 +166,13 @@ export default function MediaFeed({ initialItems }: MediaFeedProps) {
                   {/* Body Content */}
                   <div className="p-6">
                     <h3 className="text-lg font-medium text-[#2D3748] mb-2 leading-snug group-hover:text-[#6B8E6B] transition-colors">
-                      <a href={item.url} target="_blank" rel="noopener noreferrer">
-                        {item.title}
-                      </a>
+                      {hasExternalLink ? (
+                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                          {item.title}
+                        </a>
+                      ) : (
+                        <span>{item.title}</span>
+                      )}
                     </h3>
 
                     {item.curator_note && (
@@ -188,15 +207,21 @@ export default function MediaFeed({ initialItems }: MediaFeedProps) {
                       </Link>
                     )}
                   </div>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 font-medium text-[#2D3748] hover:text-[#6B8E6B] transition-colors flex items-center gap-1"
-                  >
-                    Se kilde
-                    <span aria-hidden="true">↗</span>
-                  </a>
+                  {hasExternalLink ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 font-medium text-[#2D3748] hover:text-[#6B8E6B] transition-colors flex items-center gap-1"
+                    >
+                      Se kilde
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span className="shrink-0 text-[11px] uppercase tracking-wider text-[#A0AEC0]">
+                      PDF-kilde
+                    </span>
+                  )}
                 </div>
               </article>
             );

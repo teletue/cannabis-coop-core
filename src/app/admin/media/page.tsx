@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useTransition } from 'react';
 import Link from 'next/link';
+import PdfContentGenerator from '@/components/admin/PdfContentGenerator';
 
 interface MediaItem {
   id: string;
@@ -39,6 +40,7 @@ interface PreviewData {
 }
 
 export default function AdminMediaPage() {
+  const [activeTab, setActiveTab] = useState<'url' | 'pdf'>('url');
   const [url, setUrl] = useState('');
   const [curatorNote, setCuratorNote] = useState('');
   const [profileId, setProfileId] = useState('');
@@ -243,17 +245,47 @@ export default function AdminMediaPage() {
 
       <main className="max-w-5xl mx-auto px-6 py-8">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-stone-800 mb-2">Tilføj Media & Kurateret Indhold</h1>
+          <h1 className="text-2xl font-bold text-stone-800 mb-2">Tilføj medier, kurateret indhold og PDF</h1>
           <p className="text-sm text-stone-500">
-            Paste et link fra YouTube, Instagram, Facebook, TikTok eller en webartikel. Siden henter automatisk preview og video.
+            Indsæt et link fra YouTube, Instagram, Facebook, TikTok eller en webartikel — eller upload en PDF og generér artikel, blogindlæg eller medieopslag.
           </p>
         </div>
 
-        {/* Form Card */}
-        <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm mb-10">
+        {/* Form Card with URL / PDF tabs */}
+        <div className="bg-white border border-stone-200 rounded-xl shadow-sm mb-10 overflow-hidden">
+          <div className="flex border-b border-stone-200 bg-stone-50/70">
+            <button
+              type="button"
+              onClick={() => setActiveTab('url')}
+              className={`flex-1 sm:flex-none px-5 py-3.5 text-sm font-medium transition border-b-2 ${
+                activeTab === 'url'
+                  ? 'border-stone-800 text-stone-900 bg-white'
+                  : 'border-transparent text-stone-500 hover:text-stone-800'
+              }`}
+            >
+              Indsæt link (URL)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('pdf')}
+              className={`flex-1 sm:flex-none px-5 py-3.5 text-sm font-medium transition border-b-2 ${
+                activeTab === 'pdf'
+                  ? 'border-stone-800 text-stone-900 bg-white'
+                  : 'border-transparent text-stone-500 hover:text-stone-800'
+              }`}
+            >
+              Upload PDF → artikel / blog / media
+            </button>
+          </div>
+
+          <div className="p-6">
+          {activeTab === 'pdf' ? (
+            <PdfContentGenerator profiles={profiles} onMediaCreated={fetchItems} />
+          ) : (
+          <>
           <div className="mb-4">
             <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wide mb-2">
-              Indsæt Link (URL)
+              Indsæt link (URL)
             </label>
             <div className="flex gap-2">
               <input
@@ -363,10 +395,13 @@ export default function AdminMediaPage() {
                 disabled={isPending}
                 className="px-5 py-2.5 bg-emerald-700 text-white rounded-lg text-sm font-medium hover:bg-emerald-600 disabled:opacity-50 transition"
               >
-                {isPending ? 'Gemmer...' : 'Gem & Publicer på weeds.dk/media'}
+                {isPending ? 'Gemmer...' : 'Gem & publicér på weeds.dk/media'}
               </button>
             </div>
           )}
+          </>
+          )}
+          </div>
         </div>
 
         {/* Existing Items */}
@@ -519,18 +554,26 @@ export default function AdminMediaPage() {
                             <p className="text-xs text-stone-400 italic mb-2">Ingen redaktørnote tilføjet.</p>
                           )}
 
-                          <p className="text-xs text-stone-400 truncate mb-3">{item.url}</p>
+                          <p className="text-xs text-stone-400 truncate mb-3">
+                            {item.url?.startsWith('pdf://')
+                              ? `PDF-dokument: ${item.url.slice(6)}`
+                              : item.url}
+                          </p>
                         </div>
 
                         <div className="flex items-center justify-between pt-3 border-t border-stone-100">
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs text-stone-500 hover:text-stone-800 underline"
-                          >
-                            Åbn link ↗
-                          </a>
+                          {item.url && (item.url.startsWith('http://') || item.url.startsWith('https://') || item.url.startsWith('/')) ? (
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs text-stone-500 hover:text-stone-800 underline"
+                            >
+                              Åbn link ↗
+                            </a>
+                          ) : (
+                            <span className="text-xs text-stone-400">PDF-kilde</span>
+                          )}
                           <div className="flex items-center gap-3">
                             <button
                               type="button"

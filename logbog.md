@@ -171,3 +171,11 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 ---
 
 
+**6. december 2026 - 13:02 - PDF-UPLOAD TIL ARTIKEL, BLOG OG MEDIA PÅ /ADMIN/MEDIA**
+* **Opgave:** Tilføjelse af PDF-upload og redaktionel generering på `/admin/media`, så en uploadet PDF-fil kan omdannes til enten en journal-artikel (`draft_articles` eller direkte `journal_articles`), et blogindlæg (`feltnoter`, som samtidig kobles live på `/blog` og `/blog/[slug]`) eller et medieopslag (`media_items` på `/media`). Bruger Gemini 2.5 Flash's indbyggede PDF-læsning (`inlineData`) under hensyntagen til `vogteren.md` (ingen ugodkendte medicinske anprisninger) og dansk retskrivning.
+* **Filer berørt:** logbog.md (denne fil), src/lib/pdfContentGenerator.ts (ny), src/app/api/admin/media/pdf/route.ts (ny), src/app/api/admin/media/pdf/save/route.ts (ny), src/components/admin/PdfContentGenerator.tsx (ny), src/app/admin/media/page.tsx, src/components/media/MediaFeed.tsx, src/app/(media)/blog/page.tsx, src/app/(media)/blog/[slug]/page.tsx.
+* **Arkitektonisk konsekvens:** Genbruger eksisterende tabeller (`draft_articles`, `journal_articles`, `feltnoter`, `media_items`) og `GOOGLE_API_KEY` uden databasemigrering. Begge nye API-ruter beskyttes bag eksisterende `weeds_admin_token`/`ADMIN_SECRET`-cookie, og filstørrelsen begrænses til 4 MB for kompatibilitet med Vercels serverless-grænse. Ingen ændring i tællersystem eller `/notesbogen`. Invarianter bevaret.
+---
+
+
+
