@@ -15,12 +15,11 @@ export const metadata: Metadata = {
   description: "Scientific insights and wellness perspectives on Nordic hemp cultivation and cooperative commerce.",
   icons: {
     icon: [
-      { url: "/favicon.gif?v=bud2026", type: "image/gif" },
-      { url: "/favicon-32x32.png?v=bud2026", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.png?v=bud2026", sizes: "128x128", type: "image/png" },
+      { url: "/favicon-32x32.png?v=bud2026static", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.png?v=bud2026static", sizes: "128x128", type: "image/png" },
     ],
-    shortcut: "/favicon.gif?v=bud2026",
-    apple: "/favicon.png?v=bud2026",
+    shortcut: "/favicon-32x32.png?v=bud2026static",
+    apple: "/favicon.png?v=bud2026static",
   },
 };
 

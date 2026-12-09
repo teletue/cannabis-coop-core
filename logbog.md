@@ -178,4 +178,12 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 ---
 
 
+**9. december 2026 - 09:22 - SKIFT FAVICON TIL STATISK BILLEDE (FJERN ROTATION)**
+* **Opgave:** Fjernelse af favicon-rotation og skift til rent statisk topskud-favicon (`public/favicon-32x32.png`, `public/favicon.png` og `src/app/favicon.ico`) på hele weeds.dk. Fjerner klient-komponenten `RotatingFavicon.tsx`, den forudberegnede base64-frame-tabel (`favicon-frames.ts`) og den animerede GIF (`public/favicon.gif`) samt opdaterer metadata-ikoner med frisk cache-busting (`?v=bud2026static`).
+* **Filer berørt:** logbog.md (denne fil), src/app/layout.tsx, src/app/(media)/layout.tsx, src/components/layout/RotatingFavicon.tsx (slettet), src/components/layout/favicon-frames.ts (slettet), public/favicon.gif (slettet).
+* **Arkitektonisk konsekvens:** Reducerer klient-bundle med ~50 KB og fjerner enhver klient-side timer/DOM-mutation i `<head>`. Ingen ændringer i ruter, datamodeller, tælling eller `/notesbogen`. Invarianter bevaret.
+---
+
+
+
 
