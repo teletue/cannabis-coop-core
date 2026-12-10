@@ -19,6 +19,7 @@ async function getStats() {
 
 const NAV = [
   { href: '/admin/extractor',      label: 'Nyhedsudtrækker',   desc: 'Rens, oversæt og strukturer nyheder (skill)', icon: '🔬' },
+  { href: '/admin/youtube',        label: 'YouTube-research',   desc: 'Godkend kanaler, video-referater & entities', icon: '📺' },
   { href: '/admin/media',          label: 'Media Hub',          desc: 'Indsæt links og del fedt eksternt content', icon: '🎬' },
   { href: '/admin/media/profiler', label: 'Blå Bog & scraper',  desc: 'Personer, virksomheder og web-discovery',  icon: '📘' },
   { href: '/admin/articles',       label: 'Journal-artikler',   desc: 'Rediger publiceret indhold direkte',       icon: '📰' },

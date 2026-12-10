@@ -185,5 +185,37 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 ---
 
 
+**10. december 2026 - 10:26 - LOKAL YOUTUBE-OVERVÅGNING & GEMINI-ANALYSE (`scripts/monitor-youtube.js`)**
+* **Opgave:** Oprettelse af et lokalt Node.js-script (`scripts/monitor-youtube.js`) og npm-kommandoen `monitor:yt` til at overvåge godkendte YouTube-kanaler lokalt (for at undgå datacenter-blokering), hente de seneste 3 videoer pr. kanal via YouTube RSS, hente transskriptioner (`youtube-transcript`), analysere op til 15.000 tegn med Gemini (`@google/generative-ai`) til dansk referat (maks 4 linjer) og entity-ekstraktion (`person`, `club`, `brand`, `festival`), samt oprette/opdatere tabellerne `channels`, `videos` og `entities` i PostgreSQL.
+* **Filer berørt:** logbog.md (denne fil), package.json, package-lock.json, migration_v2.11_youtube_monitor.sql (ny), scripts/monitor-youtube.js (ny).
+* **Arkitektonisk konsekvens:** Køres udelukkende manuelt lokalt via `npm run monitor:yt` med projektets `.env`/`.env.local` (`DATABASE_URL` og `GOOGLE_API_KEY`). Opretter idempotent tabellerne `channels`, `videos` og `entities` hvis de ikke findes, uden at berøre eksisterende tabeller, tællere eller `/notesbogen`. Invarianter bevaret.
+---
+
+
+**10. december 2026 - 10:40 - LOKAL YOUTUBE-KANALOPDAGELSE (`scripts/discover-youtube.js`)**
+* **Opgave:** Oprettelse af et lokalt Node.js-script (`scripts/discover-youtube.js`) og npm-kommandoen `discover:yt`, som søger efter europæiske cannabis-YouTube-kanaler (kultur, festivaler, klubber og community) på engelsk, tysk og spansk via `youtube-sr`, deduplicerer og tjekker mod eksisterende rækker i `channels`, vurderer relevans med Gemini (`{ "relevant": true|false, "reason": "..." }`) og indsætter godkendte kandidater med `status = 'pending'`. Fælles env-, pool-, tabel- og Gemini-hjælpere udtrækkes samtidig til `scripts/youtube-shared.js`, så `monitor-youtube.js` og `discover-youtube.js` deler samme opsætning uden duplikering.
+* **Filer berørt:** logbog.md (denne fil), package.json, package-lock.json, scripts/youtube-shared.js (ny), scripts/monitor-youtube.js, scripts/discover-youtube.js (ny).
+* **Arkitektonisk konsekvens:** Køres manuelt lokalt via `npm run discover:yt`. Respekterer den eksisterende `channels`-tabel og indsætter udelukkende nye kandidater med `status = 'pending'`. Ingen ændringer i web-appens ruter, tællere eller `/notesbogen`. Invarianter bevaret.
+---
+
+
+**10. december 2026 - 11:14 - RSS-BERIGELSE MED SENESTE 5 VIDEOTITLER I `scripts/discover-youtube.js`**
+* **Opgave:** Udvidelse af `scripts/discover-youtube.js`, så hver ny kanalkandidat (efter deduplicering og databasetjek) får hentet sine seneste 5 videoer (titel og udgivelsesdato) via kanalens YouTube RSS-feed med `rss-parser` før Geminis relevansvurdering. Hvis RSS-feedet fejler eller er tomt, fortsætter scriptet stille med en tom titel-liste uden at crashe.
+* **Filer berørt:** logbog.md (denne fil), scripts/discover-youtube.js.
+* **Arkitektonisk konsekvens:** Giver Gemini kanalspecifikt indholds- og sproggrundlag (i tillæg til søgeord og kanalnavn) uden ændringer i databaseskema, web-ruter eller `/notesbogen`. Invarianter bevaret.
+---
+
+
+**10. december 2026 - 11:45 - ADMIN-PANEL TIL YOUTUBE-RESEARCH (`/admin/youtube`)**
+* **Opgave:** Oprettelse af en ny administrationssektion på `/admin/youtube` (med genvej fra `/admin`) til at administrere YouTube-research fra tabellerne `channels`, `videos` og `entities` i tre enkle faner: 1) `Kanaler` (opdelt i "Afventer godkendelse" med Godkend/Afvis og "Godkendte kanaler" med Fjern/Afvis, opdateret straks uden fuld genindlæsning), 2) `Video-referater` (seneste 30 videoer med videotitel-link, kanalnavn, formateret dato og dansk `summary_da`), og 3) `Entities (Netværk)` (sorteret efter `mentions_count` med filtrene `Alle`, `person`, `club`, `brand`, `festival`).
+* **Filer berørt:** logbog.md (denne fil), src/lib/adminAuth.ts (ny), src/lib/youtubeAdmin.ts (ny), src/app/api/admin/youtube/route.ts (ny), src/app/api/admin/youtube/channels/route.ts (ny), src/components/admin/YouTubeResearchClient.tsx (ny), src/app/admin/youtube/page.tsx (ny), src/app/admin/page.tsx.
+* **Arkitektonisk konsekvens:** Beskyttet bag samme `ADMIN_SECRET`-cookie (`weeds_admin_token`) i både `src/app/admin/layout.tsx` og API-ruterne. Genbruger `@/lib/db` og projektets eksisterende Next.js/Tailwind-opsætning uden nye afhængigheder eller ændringer i offentlige ruter, tællere eller `/notesbogen`. Invarianter bevaret.
+---
+
+
+
+
+
+
 
 
