@@ -2,27 +2,27 @@ import Link from 'next/link';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  
+
   return (
     <footer className="border-t border-[#E2E8F0] bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
-            <h3 className="text-lg font-light text-[#2D3748] mb-2">
+            <p className="text-lg font-light text-[#2D3748] mb-2">
               weeds<span className="font-medium">.dk</span>
-            </h3>
+            </p>
             <p className="text-sm text-[#718096] leading-relaxed">
-              Democratic cooperative dedicated to Nordic botanical wellness. 
-              Member-governed, transparently sourced.
+              Demokratisk andelskooperativ med fokus på nordisk fytokemi, evidensbaseret viden og
+              fuld sporbarhed.
             </p>
           </div>
-          
+
           {/* Navigation */}
           <div>
-            <h4 className="text-xs font-medium text-[#4A5568] uppercase tracking-wider mb-4">
-              Explore
-            </h4>
+            <p className="text-xs font-medium text-[#4A5568] uppercase tracking-wider mb-4">
+              Udforsk
+            </p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/journal" className="text-[#718096] hover:text-[#2D3748] transition-colors">
@@ -40,13 +40,33 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guides/brug" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Dosering og sikkerhed
+                </Link>
+              </li>
+              <li>
+                <Link href="/guides/indtag" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Indtagelsesformer
+                </Link>
+              </li>
+              <li>
                 <Link href="/media" className="text-[#718096] hover:text-[#2D3748] transition-colors">
                   Media
                 </Link>
               </li>
               <li>
+                <Link href="/media/profiler" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Blå Bog-profiler
+                </Link>
+              </li>
+              <li>
                 <Link href="/redaktoeren" className="text-[#718096] hover:text-[#2D3748] transition-colors">
                   Redaktøren
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Blog
                 </Link>
               </li>
               <li>
@@ -56,17 +76,17 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/dashboard" className="text-[#718096] hover:text-[#2D3748] transition-colors">
-                  Member Dashboard
+                  Medlemsdashboard
                 </Link>
               </li>
             </ul>
           </div>
-          
+
           {/* Legal */}
           <div>
-            <h4 className="text-xs font-medium text-[#4A5568] uppercase tracking-wider mb-4">
-              Compliance
-            </h4>
+            <p className="text-xs font-medium text-[#4A5568] uppercase tracking-wider mb-4">
+              Compliance &amp; privatliv
+            </p>
             <ul className="space-y-2 text-sm mb-4">
               <li>
                 <Link href="/privatlivspolitik" className="text-[#718096] hover:text-[#2D3748] transition-colors">
@@ -75,19 +95,20 @@ export default function Footer() {
               </li>
             </ul>
             <p className="text-xs text-[#718096] leading-relaxed">
-              All products comply with EU regulations. THC content below 0.3%. 
-              Not intended to diagnose, treat, cure, or prevent any disease.
+              Alle produkter overholder gældende danske og europæiske regler med THC-indhold under
+              den tilladte grænseværdi. Produkterne er ikke beregnet til at diagnosticere,
+              behandle, helbrede eller forebygge sygdomme.
             </p>
           </div>
         </div>
-        
+
         {/* Bottom bar */}
         <div className="pt-8 border-t border-[#E2E8F0] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#718096]">
-            © {currentYear} weeds.dk — A Digital Cooperative
+            © {currentYear} weeds.dk — Et digitalt andelskooperativ
           </p>
           <p className="text-xs text-[#718096]">
-            Democratically verified suppliers • Transparent governance
+            Demokratisk verificerede leverandører • Gennemsigtig styring
           </p>
         </div>
       </div>

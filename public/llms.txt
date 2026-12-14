@@ -1,0 +1,21 @@
+# weeds.dk — Dansk Vidensplatform & Andelskooperativ for Hampeforskning og Lovlige Hampeprodukter
+
+> weeds.dk er en uafhængig dansk platform, der formidler objektiv, evidensbaseret viden om cannabinoider (CBD, CBG, CBN, THCA), det endocannabinoide system, dansk og europæisk regulering (EU Novel Food, 0,2–0,3 % THC-tærskler) samt laboratorietestede, EU-lovlige hampeprodukter i et medlemsstyret andelskooperativ.
+
+## Redaktionelle og regulatoriske principper
+- Alle guides og produkttekster følger dansk og europæisk lovgivning uden ugodkendte medicinske eller kurative anprisninger.
+- Formidlingen skelner konsekvent mellem euforiserende THC-produkter og ikke-euforiserende hampeekstrakter samt mellem forskellige jurisdiktioner (Danmark, Tyskland, EU).
+
+## Centrale videnssøjler
+- [Forside](https://weeds.dk/): Oversigt over nyeste forskning, guides og kooperativets udvalg.
+- [Ansvarlig anvendelse: dosering, sikkerhed og egenomsorg](https://weeds.dk/guides/brug): 4-trins titreringsstige ("start lavt, gå langsomt"), milligram-referencetabel for CBD, CBG, CBN og THCA, interaktiv dråbeberegner samt gennemgang af cytochrom P450-lægemiddelinteraktioner.
+- [Indtagelsesformer, farmakokinetik og biotilgængelighed](https://weeds.dk/guides/indtag): Sammenligning af sublingual, oral, topikal og vaporiseret indtagelse, hepatisk førstepassage, decarboxylering og bærerolier (MCT vs. hampefrøolie).
+- [Guides-oversigt](https://weeds.dk/guides): Samling af praktiske grundguides om opbevaring, decarboxylering, vaporisering og røgfri alternativer.
+- [Videnskabs- og lovgivningsjournal](https://weeds.dk/journal): Analyser og artikler om EU Novel Food, nordisk lovgivning og cannabinoid-videnskab.
+- [Historisk & juridisk dossier (1930–1961)](https://weeds.dk/historie/kriminalisering-1930-1961): Primærkildebaseret rets- og institutionsanalyse fra USA's Marihuana Tax Act (1937) til FN's Enkeltkonvention af 1961 og dansk ratificering.
+- [Blå Bog: Personer & organisationer](https://weeds.dk/media/profiler): Fortegnelse over forskere, læger, forfattere og aktører i den danske og europæiske samtale.
+- [Media Hub](https://weeds.dk/media): Kuraterede videoer, podcasts, kilder og redaktørnoter.
+- [Redaktørens Side](https://weeds.dk/redaktoeren): Essays og portrætter om dansk cannabishistorie og samfundsdebat.
+- [Blog & debat](https://weeds.dk/blog): Lederartikler og kommentarer om andelsmodellen og europæisk regulering.
+- [Shop](https://weeds.dk/shop): EU-lovlige, laboratorietestede hampeprodukter (THC inden for gældende dansk/EU-grænse) med individuelle produktsider under `/shop/[slug]`.
+- [Privatlivspolitik](https://weeds.dk/privatlivspolitik): GDPR-dokumentation og cookiepolitik.

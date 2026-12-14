@@ -23,16 +23,6 @@ function readConsentCookie(): ConsentState {
   return 'undecided';
 }
 
-/**
- * Cookie consent banner.
- *
- * - No consent decision yet → banner is shown, attribution tracking stays off
- * - Accepted               → banner hidden, attribution cookies may be set
- * - Declined               → banner hidden, tracking cookies cleared server-side
- *
- * State is read after mount to avoid hydration mismatch.
- */
-// Cookies never change externally during a session, so no subscription needed
 const subscribe = () => () => {};
 const getServerSnapshot = (): ConsentState => 'loading';
 
@@ -42,7 +32,6 @@ export default function CookieConsent() {
     readConsentCookie,
     getServerSnapshot
   );
-  // Local override after the user clicks Accept/Decline in this session
   const [override, setOverride] = useState<ConsentState | null>(null);
   const state = override ?? cookieState;
 
@@ -62,25 +51,27 @@ export default function CookieConsent() {
         <div className="fixed bottom-0 inset-x-0 z-50 border-t border-[#E2E8F0] bg-[#FAF9F6]/95 backdrop-blur-sm">
           <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <p className="text-sm font-light text-[#2D3748] max-w-2xl">
-              We use cookies for attribution to understand how weeds.dk is used.
-              Accept to help us improve, or decline to continue with necessary
-              cookies only.{' '}
+              Vi bruger cookies til henvisningsmåling (attribution) for at forstå, hvordan
+              weeds.dk anvendes. Acceptér for at hjælpe os, eller afvis for kun at fortsætte med
+              nødvendige cookies.{' '}
               <Link href="/privatlivspolitik" className="underline underline-offset-2 hover:text-[#1A202C]">
                 Læs vores privatlivspolitik
               </Link>
             </p>
             <div className="flex items-center gap-3 shrink-0">
               <button
+                type="button"
                 onClick={handleReject}
                 className="px-4 py-2 text-sm text-[#718096] hover:text-[#2D3748] border border-[#E2E8F0] rounded transition-colors"
               >
-                Decline
+                Afvis
               </button>
               <button
+                type="button"
                 onClick={handleAccept}
                 className="px-4 py-2 text-sm bg-[#2D3748] text-[#FAF9F6] rounded hover:bg-[#4A5568] transition-colors"
               >
-                Accept
+                Acceptér
               </button>
             </div>
           </div>

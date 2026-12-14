@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Privatlivspolitik — weeds.dk",
   description:
     "Privatlivspolitik for weeds.dk: hvilke personoplysninger vi indsamler, formål, behandlingsgrundlag, cookies og dine rettigheder efter GDPR.",
+  alternates: {
+    canonical: canonicalUrl("/privatlivspolitik"),
+  },
 };
 
 const controllerName = "weeds.dk";

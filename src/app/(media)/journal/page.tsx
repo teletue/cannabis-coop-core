@@ -2,14 +2,27 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { query } from '@/lib/db';
 import JournalDesk from '@/components/journal/JournalDesk';
+import { canonicalUrl } from '@/lib/seo';
 import type { JournalArticleItem } from '@/types/journal';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Journal — Videnskab, regulering & cannabinoid-profiler | weeds.dk',
+  title: 'Journal — Dansk & europæisk cannabis-videnskab, regulering & fytokemi | weeds.dk',
   description:
-    'Det redaktionelle skrivebord for cannabis-videnskab, EU-regulering, det endocannabinoide system og dybdegående analyser til et oplyst publikum.',
+    'Det redaktionelle skrivebord for cannabis-videnskab, EU Novel Food-regulering, det endocannabinoide system og dybdegående lovgivningsanalyser.',
+  alternates: {
+    canonical: canonicalUrl('/journal'),
+  },
+  openGraph: {
+    title: 'Journal — Videnskab & regulering | weeds.dk',
+    description:
+      'Analyser om dansk og europæisk cannabisregulering, fytokemi og cannabinoidforskning.',
+    url: canonicalUrl('/journal'),
+    siteName: 'weeds.dk',
+    locale: 'da_DK',
+    type: 'website',
+  },
 };
 
 const FALLBACK_ARTICLES: JournalArticleItem[] = [
@@ -19,44 +32,44 @@ const FALLBACK_ARTICLES: JournalArticleItem[] = [
     author: 'Redaktionen',
     excerpt:
       'En analyse af de regulatoriske forskelle og harmoniseringsudfordringer mellem Danmark, Tyskland og EU Novel Food.',
-    hero_image_url: '/images/articles/regulatory_landscape_nordics.jpg',
+    hero_image_url: '/images/articles/the-regulatory-landscape-for-cannabis-in-the-nordics.jpg',
     tags: ['lovgivning', 'politik', 'eu'],
     category: 'Lovgivning',
     published_at: '2026-06-22T18:36:05.084Z',
     reading_time_minutes: 7,
   },
   {
-    slug: 'fytokemisk-restitution-og-vaevspleje',
-    title: 'Fytokemisk restitution: Lokal genopbygning af muskelvæv',
-    author: 'Dr. Emil Brandt',
+    slug: 'ofte-stillede-spoergsmaal-om-cbd-produkter',
+    title: 'Ofte stillede spørgsmål om CBD-produkter i Danmark',
+    author: 'Redaktionen',
     excerpt:
-      'Gennemgang af fytocannabinoidernes interaktion med perifere CB2-receptorer i bindevæv og hudbarrieren.',
-    hero_image_url: '/images/articles/fytokemisk_restitution.jpg',
-    tags: ['ecs', 'restitution', 'fytokemi'],
-    category: 'Det Endocannabinoide System',
-    published_at: '2026-06-14T19:16:14.880Z',
+      'Gennemgang af lovkrav, THC-grænser, batch-analyser (COA) og praktiske spørgsmål om ikke-euforiserende hampeekstrakter.',
+    hero_image_url: '/images/articles/ofte-stillede-spoergsmaal-om-cbd-produkter.jpg',
+    tags: ['lovgivning', 'cbd', 'faq'],
+    category: 'Lovgivning & EU',
+    published_at: '2026-11-09T12:14:52.615Z',
     reading_time_minutes: 5,
   },
   {
-    slug: 'tysklands-store-cannabis-eksperiment-efter-to-aar-hvad-virkede-og-hvad-gik-galt',
-    title: 'Tysklands store cannabis-eksperiment: Status på CanG-søjle 1 og klubber',
+    slug: 'germany-s-cannabis-legalization-and-eu-pressure-what-s-next-for-2025',
+    title: 'Tysklands cannabisregulering og presset på EU-retten',
     author: 'weeds.dk desk',
     excerpt:
-      'To år efter Tysklands historiske afkriminalisering evaluerer vi de sociale klubber, domstolene og det europæiske pres.',
-    hero_image_url: '/images/articles/germany_legalization_eu.jpg',
+      'Status på Tysklands CanG-søjle 1, sociale klubber (Anbauvereinigungen) og de juridiske grænser i Schengen- og EU-retten.',
+    hero_image_url: '/images/articles/germany-s-cannabis-legalization-and-eu-pressure-what-s-next-for-2025.jpg',
     tags: ['lovgivning', 'politik', 'tyskland'],
     category: 'Lovgivning & EU',
     published_at: '2026-08-08T08:22:47.230Z',
     reading_time_minutes: 8,
   },
   {
-    slug: 'soevnens-fysiologiske-arkitektur',
-    title: 'Søvnens fysiologiske arkitektur: Homøostase og receptorer',
+    slug: 'roegfri-maader-at-bruge-hamp',
+    title: 'Røgfri måder at bruge hamp på: sublingualt, oralt og topikalt',
     author: 'Redaktionen',
     excerpt:
-      'Hvordan det endocannabinoide system samspiller med melatonin og adenosin i reguleringen af døgnrytmen.',
-    hero_image_url: '/images/articles/soevn_fysiologi.jpg',
-    tags: ['ecs', 'sleep', 'homøostase'],
+      'Hvordan forskellige administrationsveje påvirker optagelseshastighed, førstepassage og skånsom anvendelse uden forbrænding.',
+    hero_image_url: '/images/articles/roegfri-maader-at-bruge-hamp.jpg',
+    tags: ['ecs', 'indtag', 'homøostase'],
     category: 'Det Endocannabinoide System',
     published_at: '2026-06-14T19:16:14.880Z',
     reading_time_minutes: 6,
@@ -67,7 +80,7 @@ const FALLBACK_ARTICLES: JournalArticleItem[] = [
     author: 'EU Compliance Desk',
     excerpt:
       'Gennemgang af EFSA-sikkerhedsdata, isolater vs. fuldspektrum og tidslinjen for godkendelse i det indre marked.',
-    hero_image_url: '/images/articles/eu_novel_food_cbd_header.jpg',
+    hero_image_url: '/images/articles/cbd-novel-food-approval-in-the-eu-the-road-ahead-for-2025.jpg',
     tags: ['lovgivning', 'forskning', 'eu'],
     category: 'Lovgivning & EU',
     published_at: '2026-11-09T12:00:00.803Z',
@@ -79,7 +92,7 @@ const FALLBACK_ARTICLES: JournalArticleItem[] = [
     author: 'Botanisk Laboratorium',
     excerpt:
       'En molekylær forklaring på hvordan inaktive syreformer som THCA og CBDA omdannes til aktive forbindelser.',
-    hero_image_url: '/images/articles/hvad_er_decarboxylering.jpg',
+    hero_image_url: '/images/articles/hvad-er-decarboxylering.jpg',
     tags: ['cannabinoider', 'videnskab', 'decarboxylering'],
     category: 'Cannabinoid-profiler',
     published_at: '2026-11-09T12:14:52.615Z',
@@ -126,10 +139,10 @@ export default async function JournalIndexPage() {
       <header className="py-16 md:py-20 px-6 border-b border-[#E2E8F0] bg-[#FAF9F6]">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-[#6B8E6B] text-xs tracking-[0.3em] uppercase mb-3 font-semibold">
-            weeds.dk — Videnskabs- &amp; Lovgivningsdesk
+            weeds.dk — Videnskabs- &amp; lovgivningsdesk
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-[#2D3748] tracking-tight font-serif mb-4 leading-tight">
-            Nordic Botanical Perspectives
+            Cannabis-videnskab, EU-lovgivning og det endocannabinoide system
           </h1>
           <p className="text-[#718096] text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
             Saglig, uafhængig journalistik om cannabinoid-forskning, europæisk regulering,
@@ -148,10 +161,10 @@ export default async function JournalIndexPage() {
         </div>
       </header>
 
-      {/* Main Journal Desk Section */}
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      {/* Main Journal Desk Section (single <main> comes from (media)/layout.tsx per SR-01) */}
+      <div className="max-w-6xl mx-auto px-6 py-12">
         <JournalDesk initialArticles={articles} />
-      </main>
+      </div>
     </div>
   );
 }

@@ -2,12 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { query } from '@/lib/db';
 import MediaFeed, { type MediaItem } from '@/components/media/MediaFeed';
+import { canonicalUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Media & Blå Bog — weeds.dk',
-  description: 'Kurateret viden, videoer, podcasts samt vores Blå Bog over markante personer og virksomheder.',
+  title: 'Media & Blå Bog — kuraterede videoer, podcasts & profiler | weeds.dk',
+  description:
+    'Kurateret viden, videoer, podcasts samt vores Blå Bog over markante forskere, debattører og virksomheder.',
+  alternates: {
+    canonical: canonicalUrl('/media'),
+  },
 };
 
 interface PublicProfile {
@@ -91,10 +96,10 @@ export default async function MediaPage() {
         )}
       </header>
 
-      {/* Main Grid Feed */}
-      <main id="medier" className="max-w-7xl mx-auto px-6 scroll-mt-24">
+      {/* Main Grid Feed (single <main> comes from (media)/layout.tsx per SR-01) */}
+      <div id="medier" className="max-w-7xl mx-auto px-6 scroll-mt-24">
         <MediaFeed initialItems={items} />
-      </main>
+      </div>
 
       {/* Blå Bog Directory Section */}
       {profiles.length > 0 && (
@@ -119,10 +124,9 @@ export default async function MediaPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {profiles.map(profile => (
-              <Link
+              <article
                 key={profile.id}
-                href={`/media/profiler/${profile.slug}`}
-                className="group bg-white rounded-xl border border-[#E2E8F0] p-6 hover:shadow-md hover:border-[#9CAF88] transition-all flex flex-col justify-between"
+                className="group bg-white rounded-xl border border-[#E2E8F0] p-6 hover:shadow-md hover:border-[#9CAF88] transition-all flex flex-col justify-between relative"
               >
                 <div>
                   <div className="flex items-start gap-4 mb-4">
@@ -130,6 +134,8 @@ export default async function MediaPage() {
                       <img
                         src={profile.image_url}
                         alt={profile.name}
+                        width={64}
+                        height={64}
                         className="w-16 h-16 rounded-full object-cover border border-[#E2E8F0] flex-shrink-0"
                         loading="lazy"
                       />
@@ -143,7 +149,12 @@ export default async function MediaPage() {
                         {profile.entity_type === 'company' ? 'Virksomhed' : 'Person'}
                       </span>
                       <h3 className="text-lg font-medium text-[#2D3748] group-hover:text-[#6B8E6B] transition-colors font-serif">
-                        {profile.name}
+                        <Link
+                          href={`/media/profiler/${profile.slug}`}
+                          className="after:absolute after:inset-0"
+                        >
+                          {profile.name}
+                        </Link>
                       </h3>
                       {profile.role_or_title && (
                         <p className="text-xs text-[#718096]">{profile.role_or_title}</p>
@@ -162,11 +173,11 @@ export default async function MediaPage() {
                   <span>
                     {profile.media_count} {profile.media_count === 1 ? 'tilknyttet medie' : 'tilknyttede medier'}
                   </span>
-                  <span className="font-medium text-[#2D3748] group-hover:text-[#6B8E6B] transition-colors">
+                  <span className="font-medium text-[#2D3748] group-hover:text-[#6B8E6B] transition-colors" aria-hidden="true">
                     Se biografi →
                   </span>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </section>

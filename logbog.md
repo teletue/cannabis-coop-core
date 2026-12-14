@@ -213,6 +213,35 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 ---
 
 
+**13. december 2026 - 20:49 - AKTIVERING AF `.agent/` TECHNICAL SEO GUARDIAN I PROJEKTRODEN**
+* **Opgave:** Flytning af `.agent/`-mappen fra `src/lib/agents/.agent/` til projektroden (`.agent/`) samt oprettelse af `.agent/seo-context/conflict-log.md` med initial registrering af uoverensstemmelsen mellem regelfilernes omtale af statisk HTML/`vercel.json` og repoets faktiske Next.js 16 App Router-arkitektur.
+* **Filer berørt:** logbog.md (denne fil), .agent/rules/technical-seo-guardian.md (flyttet), .agent/seo-context/soren-riisager-technical.md (flyttet), .agent/seo-context/conflict-log.md (ny).
+* **Arkitektonisk konsekvens:** Ren regelforankring uden ændringer i applikationskode, databaseskemaer, scripts, tælling eller `/notesbogen`. Invarianter bevaret.
+---
+
+
+**14. december 2026 - 14:58 - SEO- & GEO-AUDIT KONFLIKTREGISTRERING (`conflict-log.md`)**
+* **Opgave:** Gennemgang af `weeds.dk` efter `soren-riisager-technical.md` (`[SR-01]`–`[SR-11]`) og `matti-ljungberg-seo-visibility` samt registrering af opdagede regelkonflikter og forældede anbefalinger i `.agent/seo-context/conflict-log.md` (`[CONF-002]`, `[CONF-003]`, `[CONF-004]`).
+* **Filer berørt:** logbog.md (denne fil), .agent/seo-context/conflict-log.md.
+* **Arkitektonisk konsekvens:** Ren dokumentation af audit-fund og regelkonflikter; ingen applikationskode, databaseskemaer, scripts eller `/notesbogen` ændret. Invarianter bevaret.
+---
+
+
+**14. december 2026 - 15:10 - TEKNISK SEO- & GEO-OPRYDNING, DANSK ENSHED OG `/shop/[slug]`**
+* **Opgave:** Implementering af tekniske SEO-, indekserings- og GEO-forbedringer jf. beslutninger for Søren Riisager og Martin:
+  1. `sitemap.xml` (`src/app/sitemap.ts`), `robots.txt` (`src/app/robots.ts`) og `public/llms.txt`.
+  2. Permanent redirect `/products` → `/shop` og `X-Robots-Tag: noindex, nofollow` på `/notesbogen`, `/admin/*` og `/dashboard` i `next.config.ts` (uden at røre `public/notesbogen/index.html`) samt `noindex` på `/dashboard`.
+  3. Ensretning under `lang="da"`, dansk root/layout-metadata med `metadataBase`, selv-refererende canonicals og JSON-LD (`Organization`, `WebSite`, `Article`, `BlogPosting`, `Person`, `BreadcrumbList`) — uden `Product`/GTIN-schema på shoppen (afventer Søren #3).
+  4. Semantisk HTML-oprydning (`SR-01`–`SR-09`): fjernelse af indlejrede `<main>`- og `<article>`-tags i `(media)`, fjernelse af overskriftstags fra `Footer.tsx`, single-link card-mønster med beskrivende ankre, ægte SSR `<table>`-sammenligninger i `DosingTable` og `MethodComparisonMatrix`, opdaterede fallback-billedstier, Markdown-parseropgradering i `ArticleContent.tsx`, og `loading="eager"` + `fetchPriority="high"` på hero-billeder.
+  5. Dansk sprog på `/`, `/shop`, `Footer`, `CookieConsent`, `ArticleHeader`, `ArticleFooter`, `ProductCard` og `not-found.tsx`, spørgsmåls-/entitetsfokuseret `<h1>` + 40-ords direkte svar + Information Gain-boks + `vogteren.md`-compliant bridge-CTA på `/guides/brug` og `/guides/indtag`, samt nye Level-2 produktsider på `/shop/[slug]`.
+* **Filer berørt:** logbog.md (denne fil), next.config.ts, src/app/sitemap.ts (ny), src/app/robots.ts (ny), public/llms.txt (ny), src/lib/seo.ts (ny), src/lib/shopProducts.ts (ny), src/app/layout.tsx, src/app/(media)/layout.tsx, src/app/(shop)/layout.tsx, src/app/page.tsx, src/app/dashboard/page.tsx, src/app/not-found.tsx, src/components/layout/Footer.tsx, src/components/CookieConsent.tsx, src/app/(shop)/shop/page.tsx, src/app/(shop)/shop/[slug]/page.tsx (ny), src/components/shop/ProductCard.tsx, src/components/shop/ProductPurchaseButton.tsx (ny), src/app/(shop)/privatlivspolitik/page.tsx, src/app/(media)/guides/page.tsx, src/app/(media)/guides/brug/page.tsx, src/app/(media)/guides/indtag/page.tsx, src/components/guides/DosingTable.tsx, src/components/guides/MethodComparisonMatrix.tsx, src/app/(media)/journal/page.tsx, src/app/(media)/journal/[slug]/page.tsx, src/components/journal/JournalDesk.tsx, src/components/media/ArticleHeader.tsx, src/components/media/ArticleContent.tsx, src/components/media/ArticleFooter.tsx, src/app/(media)/media/page.tsx, src/components/media/MediaFeed.tsx, src/app/(media)/media/profiler/page.tsx, src/components/profiler/ProfilerDirectory.tsx, src/app/(media)/media/profiler/[slug]/page.tsx, src/app/(media)/redaktoeren/page.tsx, src/app/(media)/redaktoeren/[slug]/page.tsx, src/app/(media)/blog/page.tsx, src/app/(media)/blog/[slug]/page.tsx, src/app/(media)/historie/kriminalisering-1930-1961/page.tsx.
+* **Arkitektonisk konsekvens:** Ingen ændringer i databaseskema, ingest/discovery-scripts (`scripts/*`), tællersystem eller `public/notesbogen/index.html` (`lov.md`). Alle medicinske og juridiske compliance-regler (`vogteren.md`) overholdt fuldt ud. Invarianter bevaret.
+---
+
+
+
+
+
 
 
 

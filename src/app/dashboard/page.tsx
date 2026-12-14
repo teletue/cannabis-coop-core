@@ -1,5 +1,15 @@
+import type { Metadata } from 'next';
 import { query } from '@/lib/db';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Medlemsdashboard — weeds.dk',
+  description: 'Internt medlemsdashboard for andelskooperativet på weeds.dk.',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 // Server-side helper to apply the same anti-whale formula in TypeScript for visual validation.
 function calculateProgressiveShares(points: number): number {

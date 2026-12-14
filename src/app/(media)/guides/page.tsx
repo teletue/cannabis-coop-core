@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { query } from '@/lib/db';
+import { canonicalUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Guides — weeds.dk',
+  title: 'Guides til brug, dosering og indtagelse af hamp — weeds.dk',
   description:
     'Praktiske guides til brug og indtagelse af lovlige hampeprodukter: opbevaring, decarboxylering, vaporizer, røgfri alternativer og mere.',
+  alternates: {
+    canonical: canonicalUrl('/guides'),
+  },
 };
 
 interface GuideArticle {
@@ -90,16 +94,15 @@ export default async function GuidesPage() {
       {/* Featured Core Pillars Banner */}
       <section className="max-w-6xl mx-auto px-6 pt-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Link
-            href="/guides/brug"
-            className="group bg-white rounded-2xl border border-[#E2E8F0] p-6 hover:shadow-md transition flex flex-col justify-between"
-          >
+          <article className="group bg-white rounded-2xl border border-[#E2E8F0] p-6 hover:shadow-md transition flex flex-col justify-between relative">
             <div>
               <span className="text-[10px] uppercase tracking-widest text-[#6B8E6B] font-semibold bg-[#E8EFE8] px-2.5 py-0.5 rounded-full inline-block mb-3">
                 Hovedguide — brug
               </span>
               <h2 className="text-2xl font-light text-[#2D3748] font-serif mb-2 group-hover:text-[#6B8E6B] transition-colors">
-                Ansvarlig anvendelse og titrering
+                <Link href="/guides/brug" className="after:absolute after:inset-0">
+                  Ansvarlig anvendelse, dosering og titrering
+                </Link>
               </h2>
               <p className="text-xs text-[#718096] leading-relaxed">
                 4-trins titreringsstige, interaktiv milligram-referencetabel for CBD/CBG/CBN og
@@ -107,21 +110,20 @@ export default async function GuidesPage() {
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#E2E8F0] text-xs font-medium text-[#2D3748] group-hover:text-[#6B8E6B] flex items-center justify-between">
-              <span>Læs doserings- &amp; sikkerhedsprotokollen</span>
-              <span>→</span>
+              <span>Åbn doserings- og sikkerhedsprotokollen</span>
+              <span aria-hidden="true">→</span>
             </div>
-          </Link>
+          </article>
 
-          <Link
-            href="/guides/indtag"
-            className="group bg-white rounded-2xl border border-[#E2E8F0] p-6 hover:shadow-md transition flex flex-col justify-between"
-          >
+          <article className="group bg-white rounded-2xl border border-[#E2E8F0] p-6 hover:shadow-md transition flex flex-col justify-between relative">
             <div>
               <span className="text-[10px] uppercase tracking-widest text-[#6B8E6B] font-semibold bg-[#E8EFE8] px-2.5 py-0.5 rounded-full inline-block mb-3">
                 Hovedguide — indtag
               </span>
               <h2 className="text-2xl font-light text-[#2D3748] font-serif mb-2 group-hover:text-[#6B8E6B] transition-colors">
-                Indtagelsesformer og farmakokinetik
+                <Link href="/guides/indtag" className="after:absolute after:inset-0">
+                  Indtagelsesformer, biotilgængelighed og farmakokinetik
+                </Link>
               </h2>
               <p className="text-xs text-[#718096] leading-relaxed">
                 Sammenligningsmatrix over sublingual, oral, topikal og inhaleret indtagelse samt den
@@ -129,10 +131,10 @@ export default async function GuidesPage() {
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#E2E8F0] text-xs font-medium text-[#2D3748] group-hover:text-[#6B8E6B] flex items-center justify-between">
-              <span>Udforsk administrationsveje</span>
-              <span>→</span>
+              <span>Åbn oversigten over indtagelsesformer</span>
+              <span aria-hidden="true">→</span>
             </div>
-          </Link>
+          </article>
         </div>
       </section>
 

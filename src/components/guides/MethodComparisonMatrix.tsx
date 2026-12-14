@@ -84,7 +84,39 @@ export default function MethodComparisonMatrix() {
         </div>
       </div>
 
-      {/* Tabs */}
+      {/* Semantic SSR Comparison Table for all 4 methods (SR-09 + Matti Phase 2.2) */}
+      <div className="overflow-x-auto mb-8 border border-[#E2E8F0] rounded-xl">
+        <table className="w-full text-left text-xs border-collapse bg-white">
+          <thead>
+            <tr className="bg-[#FAF9F6] border-b border-[#E2E8F0] text-[#718096] uppercase tracking-wider text-[10px]">
+              <th className="py-3 px-4 font-semibold">Indtagelsesform</th>
+              <th className="py-3 px-4 font-semibold">Indtræden</th>
+              <th className="py-3 px-4 font-semibold">Biotilgængelighed</th>
+              <th className="py-3 px-4 font-semibold">Varighed</th>
+              <th className="py-3 px-4 font-semibold">Førstepassage (lever)</th>
+              <th className="py-3 px-4 font-semibold">Velegnet til</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#E2E8F0]">
+            {METHODS.map((m) => (
+              <tr key={m.id} className="hover:bg-[#FAF9F6]/60 transition-colors">
+                <td className="py-3 px-4 font-semibold text-[#2D3748]">{m.name}</td>
+                <td className="py-3 px-4 text-[#2D3748] whitespace-nowrap">{m.onsetTime}</td>
+                <td className="py-3 px-4 font-medium text-[#2A3426] whitespace-nowrap">
+                  {m.bioavailability}
+                </td>
+                <td className="py-3 px-4 text-[#4A5568] whitespace-nowrap">{m.duration}</td>
+                <td className="py-3 px-4 text-[#4A5568]">
+                  {m.firstPassMetabolism ? 'Ja (metaboliseres i leveren)' : 'Nej (udenom leveren)'}
+                </td>
+                <td className="py-3 px-4 text-[#718096]">{m.idealFor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Interactive Tabs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
         {METHODS.map((m) => {
           const isSelected = selectedMethod === m.id;

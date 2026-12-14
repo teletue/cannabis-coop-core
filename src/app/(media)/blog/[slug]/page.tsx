@@ -1,8 +1,10 @@
+import type { Metadata } from 'next';
 import { blogPosts, type BlogPost } from '@/lib/blog-data';
 import { query } from '@/lib/db';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ProgressBar from '@/components/ProgressBar';
+import { buildBreadcrumbSchema, canonicalUrl, SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -106,6 +108,37 @@ function renderMarkdown(text: string) {
   });
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getBlogPost(slug);
+
+  if (!post) {
+    return {
+      title: 'Indlæg ikke fundet — weeds.dk',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const desc = post.excerpt || post.body.replace(/[#>*_\[\]]+/g, ' ').trim().slice(0, 155);
+
+  return {
+    title: `${post.title} — Blog | weeds.dk`,
+    description: desc,
+    alternates: {
+      canonical: canonicalUrl(`/blog/${post.slug}`),
+    },
+    openGraph: {
+      title: `${post.title} | weeds.dk`,
+      description: desc,
+      url: canonicalUrl(`/blog/${post.slug}`),
+      siteName: 'weeds.dk',
+      locale: 'da_DK',
+      type: 'article',
+      publishedTime: new Date(post.publishedAt).toISOString(),
+    },
+  };
+}
+
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const post = await getBlogPost(slug);
@@ -114,8 +147,35 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${canonicalUrl(`/blog/${post.slug}`)}#post`,
+        headline: post.title,
+        description: post.excerpt || post.body.replace(/[#>*_\[\]]+/g, ' ').trim().slice(0, 155),
+        inLanguage: 'da-DK',
+        url: canonicalUrl(`/blog/${post.slug}`),
+        datePublished: new Date(post.publishedAt).toISOString(),
+        author: { '@type': 'Organization', name: post.author || 'Redaktionen' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      buildBreadcrumbSchema([
+        { name: 'Hjem', path: '/' },
+        { name: 'Blog', path: '/blog' },
+        { name: post.title, path: `/blog/${post.slug}` },
+      ]),
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070b13] text-[#f1f5f9] font-serif py-20 px-6 relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ProgressBar />
 
       <div className="max-w-2xl mx-auto">
@@ -162,10 +222,10 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* Article Body */}
-        <main className="prose prose-slate dark:prose-invert max-w-none">
+        {/* Article Body (single <main> comes from (media)/layout.tsx per SR-01) */}
+        <article className="prose prose-slate dark:prose-invert max-w-none">
           {renderMarkdown(post.body)}
-        </main>
+        </article>
 
         {/* Article Footer & Bio */}
         <footer className="mt-16 pt-10 border-t border-slate-900/60 font-sans">

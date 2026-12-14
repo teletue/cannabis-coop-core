@@ -147,13 +147,17 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
 
       {/* Featured Editorial Anchor Spot (show when filter is 'alle' and no search query) */}
       {featuredArticle && activeCategory === 'alle' && !searchQuery.trim() && (
-        <section className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+        <article className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm hover:shadow-md transition-shadow relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 aspect-[16/10] bg-[#F7F5F0] overflow-hidden relative">
               {featuredArticle.hero_image_url ? (
                 <img
                   src={featuredArticle.hero_image_url}
                   alt={featuredArticle.title}
+                  width={960}
+                  height={600}
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -179,14 +183,14 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
                   </span>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mb-4 leading-snug">
+                <h2 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mb-4 leading-snug">
                   <Link
                     href={`/journal/${featuredArticle.slug}`}
-                    className="hover:text-[#6B8E6B] transition-colors"
+                    className="hover:text-[#6B8E6B] transition-colors after:absolute after:inset-0"
                   >
                     {featuredArticle.title}
                   </Link>
-                </h3>
+                </h2>
 
                 <p className="text-sm text-[#4A5568] leading-relaxed font-light mb-6">
                   {featuredArticle.excerpt ||
@@ -203,24 +207,21 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
                     day: 'numeric',
                   })}
                 </span>
-                <Link
-                  href={`/journal/${featuredArticle.slug}`}
-                  className="font-medium text-[#2D3748] hover:text-[#6B8E6B] transition flex items-center gap-1"
-                >
+                <span className="font-medium text-[#2D3748]" aria-hidden="true">
                   Læs artiklen →
-                </Link>
+                </span>
               </div>
             </div>
           </div>
-        </section>
+        </article>
       )}
 
       {/* Articles Grid */}
       <section>
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-medium text-[#2D3748] font-serif">
+          <h2 className="text-lg font-medium text-[#2D3748] font-serif">
             Artikler og kilder ({filteredArticles.length})
-          </h3>
+          </h2>
           {searchQuery && (
             <button
               type="button"
@@ -247,7 +248,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
             ).map((article) => (
               <article
                 key={article.slug}
-                className="group bg-white rounded-xl border border-[#E2E8F0] overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between"
+                className="group bg-white rounded-xl border border-[#E2E8F0] overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between relative"
               >
                 <div>
                   <div className="aspect-video bg-[#F7F5F0] overflow-hidden relative">
@@ -255,6 +256,8 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
                       <img
                         src={article.hero_image_url}
                         alt={article.title}
+                        width={640}
+                        height={360}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
@@ -287,9 +290,14 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
                       </span>
                     </div>
 
-                    <h4 className="text-base font-medium text-[#2D3748] mb-2 leading-snug group-hover:text-[#6B8E6B] transition-colors">
-                      <Link href={`/journal/${article.slug}`}>{article.title}</Link>
-                    </h4>
+                    <h3 className="text-base font-medium text-[#2D3748] mb-2 leading-snug group-hover:text-[#6B8E6B] transition-colors">
+                      <Link
+                        href={`/journal/${article.slug}`}
+                        className="after:absolute after:inset-0"
+                      >
+                        {article.title}
+                      </Link>
+                    </h3>
 
                     {article.excerpt && (
                       <p className="text-xs text-[#718096] line-clamp-2 leading-relaxed">
@@ -303,12 +311,9 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
                   <span className="truncate max-w-[160px]">
                     {article.author || 'weeds.dk desk'}
                   </span>
-                  <Link
-                    href={`/journal/${article.slug}`}
-                    className="font-medium text-[#2D3748] hover:text-[#6B8E6B] transition"
-                  >
-                    Læs →
-                  </Link>
+                  <span className="font-medium text-[#2D3748]" aria-hidden="true">
+                    Læs artikel →
+                  </span>
                 </div>
               </article>
             ))}

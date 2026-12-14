@@ -270,7 +270,8 @@ export default function HistoricalDossierPage() {
                     width={1200}
                     height={675}
                     className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
-                    loading="lazy"
+                    loading="eager"
+                    fetchPriority="high"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6">
                     <span className="text-xs text-white/90 font-mono tracking-wide">

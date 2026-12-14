@@ -10,8 +10,14 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "weeds.dk — Nordic Botanical Shop",
-  description: "Premium hemp-derived botanicals. Member-governed cooperative with transparent sourcing.",
+  title: "Shop — EU-lovlige hampeprodukter | weeds.dk",
+  description:
+    "Laboratorietestede hampeprodukter inden for gældende danske og europæiske THC-grænser. Medlemsstyret andelskooperativ med åbne analyser.",
+  openGraph: {
+    siteName: "weeds.dk",
+    locale: "da_DK",
+    type: "website",
+  },
 };
 
 export default function ShopLayout({

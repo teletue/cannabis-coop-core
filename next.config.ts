@@ -9,6 +9,37 @@ const nextConfig: NextConfig = {
       { source: "/editor/:path*", destination: "/redaktoeren/:path*" },
     ];
   },
+  // Permanent consolidation of legacy /products demo route to /shop
+  async redirects() {
+    return [
+      {
+        source: "/products",
+        destination: "/shop",
+        permanent: true,
+      },
+    ];
+  },
+  // Enforce noindex on non-public / admin / static unlinked routes without modifying lov.md assets
+  async headers() {
+    return [
+      {
+        source: "/notesbogen",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/notesbogen/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/dashboard",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

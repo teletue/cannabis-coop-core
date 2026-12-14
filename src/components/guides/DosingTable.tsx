@@ -118,63 +118,37 @@ export default function DosingTable() {
         </div>
       </div>
 
-      {/* Comparison Cards / Table */}
-      <div className="space-y-4 mb-8">
-        {filtered.map((item) => (
-          <div
-            key={item.cannabinoid}
-            className="border border-[#E2E8F0] rounded-xl p-5 hover:border-[#CBD5E0] transition bg-[#FAF9F6]/50"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-3 border-b border-[#E2E8F0]">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-[#2D3748] bg-white px-2.5 py-0.5 rounded border border-[#E2E8F0]">
-                  {item.cannabinoid}
-                </span>
-                <span className="text-xs text-[#718096]">{item.fullName}</span>
-              </div>
-              <span className="text-xs text-[#4A5568] bg-[#E8EFE8] px-2.5 py-0.5 rounded-full">
-                {item.duration} virketid
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 text-xs">
-              <div className="bg-white p-3 rounded-lg border border-[#E2E8F0]">
-                <span className="block text-[10px] uppercase font-semibold text-[#718096] mb-1">
-                  Mikrodosis
-                </span>
-                <span className="text-sm font-medium text-[#2D3748]">{item.microDose}</span>
-                <span className="block text-[10px] text-[#A0AEC0] mt-0.5">Mild intakt balance</span>
-              </div>
-
-              <div className="bg-white p-3 rounded-lg border border-[#6B8E6B]/40 ring-1 ring-[#6B8E6B]/20">
-                <span className="block text-[10px] uppercase font-semibold text-[#6B8E6B] mb-1">
-                  Standarddosis (Typisk)
-                </span>
-                <span className="text-sm font-semibold text-[#2D3748]">{item.standardDose}</span>
-                <span className="block text-[10px] text-[#718096] mt-0.5">De fleste brugere</span>
-              </div>
-
-              <div className="bg-white p-3 rounded-lg border border-[#E2E8F0]">
-                <span className="block text-[10px] uppercase font-semibold text-[#718096] mb-1">
-                  Højt Tier
-                </span>
-                <span className="text-sm font-medium text-[#2D3748]">{item.highTier}</span>
-                <span className="block text-[10px] text-[#A0AEC0] mt-0.5">Erfarne brugere</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-[#4A5568] pt-2">
-              <div>
-                <span className="font-medium text-[#2D3748]">Fysiologisk virkningsmekanisme: </span>
-                <span className="text-[#718096]">{item.receptorTarget}</span>
-              </div>
-              <div>
-                <span className="font-medium text-[#2D3748]">Brugsbemærkning: </span>
-                <span className="text-[#718096]">{item.notes}</span>
-              </div>
-            </div>
-          </div>
-        ))}
+      {/* Semantic HTML Comparison Table (Matti Phase 2.2 + SR-09 SSR Parity) */}
+      <div className="overflow-x-auto mb-8 border border-[#E2E8F0] rounded-xl">
+        <table className="w-full text-left text-xs border-collapse bg-white">
+          <thead>
+            <tr className="bg-[#FAF9F6] border-b border-[#E2E8F0] text-[#718096] uppercase tracking-wider text-[10px]">
+              <th className="py-3 px-4 font-semibold">Cannabinoid</th>
+              <th className="py-3 px-4 font-semibold">Mikrodosis</th>
+              <th className="py-3 px-4 font-semibold">Standarddosis</th>
+              <th className="py-3 px-4 font-semibold">Højt niveau</th>
+              <th className="py-3 px-4 font-semibold">Virketid</th>
+              <th className="py-3 px-4 font-semibold">Receptorprofil</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#E2E8F0]">
+            {filtered.map((item) => (
+              <tr key={item.cannabinoid} className="hover:bg-[#FAF9F6]/60 transition-colors">
+                <td className="py-3 px-4 font-semibold text-[#2D3748]">
+                  {item.cannabinoid}{' '}
+                  <span className="font-normal text-[#718096]">({item.fullName})</span>
+                </td>
+                <td className="py-3 px-4 text-[#2D3748] whitespace-nowrap">{item.microDose}</td>
+                <td className="py-3 px-4 font-semibold text-[#2A3426] whitespace-nowrap">
+                  {item.standardDose}
+                </td>
+                <td className="py-3 px-4 text-[#2D3748] whitespace-nowrap">{item.highTier}</td>
+                <td className="py-3 px-4 text-[#4A5568] whitespace-nowrap">{item.duration}</td>
+                <td className="py-3 px-4 text-[#718096]">{item.receptorTarget}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       {/* Interactive Micro-Calculator */}

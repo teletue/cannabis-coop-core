@@ -104,12 +104,23 @@ export default function MediaFeed({ initialItems }: MediaFeedProps) {
                         />
                       ) : (
                         <div
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Afspil video: ${item.title}`}
                           onClick={() => setPlayingVideoId(item.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setPlayingVideoId(item.id);
+                            }
+                          }}
                           className="w-full h-full cursor-pointer relative group/thumb"
                         >
                           <img
                             src={item.thumbnail_url || `https://img.youtube.com/vi/${item.embed_id}/hqdefault.jpg`}
                             alt={item.title}
+                            width={640}
+                            height={360}
                             className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-500"
                             loading="lazy"
                           />
@@ -135,6 +146,8 @@ export default function MediaFeed({ initialItems }: MediaFeedProps) {
                       <img
                         src={item.thumbnail_url}
                         alt={item.title}
+                        width={640}
+                        height={360}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
@@ -208,15 +221,9 @@ export default function MediaFeed({ initialItems }: MediaFeedProps) {
                     )}
                   </div>
                   {hasExternalLink ? (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 font-medium text-[#2D3748] hover:text-[#6B8E6B] transition-colors flex items-center gap-1"
-                    >
-                      Se kilde
-                      <span aria-hidden="true">↗</span>
-                    </a>
+                    <span className="shrink-0 text-[11px] uppercase tracking-wider text-[#6B8E6B]">
+                      {item.platform} ↗
+                    </span>
                   ) : (
                     <span className="shrink-0 text-[11px] uppercase tracking-wider text-[#A0AEC0]">
                       PDF-kilde

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { query } from '@/lib/db';
 import ProfilerDirectory from '@/components/profiler/ProfilerDirectory';
+import { canonicalUrl } from '@/lib/seo';
 import type { BlåBogProfile } from '@/types/profiler';
 
 export const dynamic = 'force-dynamic';
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
   title: 'Blå Bog — personer, forskere & organisationer | weeds.dk',
   description:
     'Det autoritative katalog over forskere, læger, debattører, aktivister og virksomheder, der præger den danske og nordiske cannabis-samtale.',
+  alternates: {
+    canonical: canonicalUrl('/media/profiler'),
+  },
 };
 
 async function getProfiles(): Promise<BlåBogProfile[]> {
@@ -71,10 +75,10 @@ export default async function ProfilerDirectoryPage() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      {/* Main Content (single <main> comes from (media)/layout.tsx per SR-01) */}
+      <div className="max-w-6xl mx-auto px-6 py-12">
         <ProfilerDirectory initialProfiles={profiles} />
-      </main>
+      </div>
     </div>
   );
 }

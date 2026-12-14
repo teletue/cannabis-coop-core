@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { buildBreadcrumbSchema, canonicalUrl, SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -96,9 +97,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${article.title} — ${article.category} | weeds.dk`,
     description: article.subtitle,
+    alternates: {
+      canonical: canonicalUrl(`/redaktoeren/${article.slug}`),
+    },
     openGraph: {
       title: `${article.title} | weeds.dk`,
       description: article.subtitle,
+      url: canonicalUrl(`/redaktoeren/${article.slug}`),
+      siteName: 'weeds.dk',
+      locale: 'da_DK',
+      type: 'article',
       images: [article.heroImageUrl],
     },
   };
@@ -112,8 +120,35 @@ export default async function RedaktoerenArticlePage({ params }: { params: Promi
     notFound();
   }
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${canonicalUrl(`/redaktoeren/${article.slug}`)}#article`,
+        headline: article.title,
+        description: article.subtitle,
+        inLanguage: 'da-DK',
+        url: canonicalUrl(`/redaktoeren/${article.slug}`),
+        image: `${SITE_URL}${article.heroImageUrl}`,
+        author: { '@type': 'Person', name: article.author },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      buildBreadcrumbSchema([
+        { name: 'Hjem', path: '/' },
+        { name: 'Redaktørens Side', path: '/redaktoeren' },
+        { name: article.title, path: `/redaktoeren/${article.slug}` },
+      ]),
+    ],
+  };
+
   return (
     <article className="min-h-screen pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Top Breadcrumb & Section tag */}
       <div className="max-w-3xl mx-auto px-6 pt-12 pb-6">
         <div className="flex items-center gap-2 text-xs text-[#718096] uppercase tracking-wider mb-4">
@@ -150,6 +185,10 @@ export default async function RedaktoerenArticlePage({ params }: { params: Promi
           <img
             src={article.heroImageUrl}
             alt={article.title}
+            width={1200}
+            height={675}
+            loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
         </div>

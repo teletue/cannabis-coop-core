@@ -11,8 +11,14 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "weeds.dk — Nordic Botanical Journal",
-  description: "Scientific insights and wellness perspectives on Nordic hemp cultivation and cooperative commerce.",
+  title: "weeds.dk — Nordisk botanisk journal og guides",
+  description:
+    "Evidensbaseret viden, regulatoriske analyser og praktiske guides om hamp, cannabinoider og det endocannabinoide system i Danmark og EU.",
+  openGraph: {
+    siteName: "weeds.dk",
+    locale: "da_DK",
+    type: "website",
+  },
   icons: {
     icon: [
       { url: "/favicon-32x32.png?v=bud2026static", sizes: "32x32", type: "image/png" },

@@ -138,9 +138,9 @@ export default function ProfilerDirectory({ initialProfiles }: ProfilerDirectory
       {/* Profile Cards Grid */}
       <section>
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-lg font-medium text-[#2D3748] font-serif">
+          <h2 className="text-lg font-medium text-[#2D3748] font-serif">
             Registrerede profiler ({filteredProfiles.length})
-          </h3>
+          </h2>
           {searchQuery && (
             <button
               type="button"
@@ -160,7 +160,7 @@ export default function ProfilerDirectory({ initialProfiles }: ProfilerDirectory
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProfiles.map((p) => (
-              <div
+              <article
                 key={p.id}
                 className="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between"
               >
@@ -170,6 +170,9 @@ export default function ProfilerDirectory({ initialProfiles }: ProfilerDirectory
                       <img
                         src={p.image_url}
                         alt={p.name}
+                        width={64}
+                        height={64}
+                        loading="lazy"
                         className="w-16 h-16 rounded-xl object-cover border border-[#E2E8F0] flex-shrink-0"
                       />
                     ) : (
@@ -188,14 +191,14 @@ export default function ProfilerDirectory({ initialProfiles }: ProfilerDirectory
                           </span>
                         )}
                       </div>
-                      <h4 className="text-base font-semibold text-[#2D3748] truncate">
+                      <h3 className="text-base font-semibold text-[#2D3748] truncate">
                         <Link
                           href={`/media/profiler/${p.slug}`}
-                          className="hover:text-[#6B8E6B] transition-colors"
+                          className="hover:text-[#6B8E6B] hover:underline transition-colors"
                         >
                           {p.name}
                         </Link>
-                      </h4>
+                      </h3>
                       {p.role_or_title && (
                         <p className="text-xs text-[#718096] truncate">{p.role_or_title}</p>
                       )}
@@ -266,14 +269,11 @@ export default function ProfilerDirectory({ initialProfiles }: ProfilerDirectory
                     )}
                   </div>
 
-                  <Link
-                    href={`/media/profiler/${p.slug}`}
-                    className="font-medium text-[#2D3748] hover:text-[#6B8E6B] transition"
-                  >
-                    Se profil &amp; medier →
-                  </Link>
+                  <span className="text-[11px] text-[#A0AEC0]">
+                    {p.media_count || 0} medier
+                  </span>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}

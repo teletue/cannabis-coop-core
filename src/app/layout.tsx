@@ -5,6 +5,7 @@ import "./globals.css";
 import ContentSensor from "@/components/ContentSensor";
 import CookieConsent from "@/components/CookieConsent";
 import SessionCounter from "@/components/SessionCounter";
+import { SITE_URL, buildOrganizationAndWebsiteSchema } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,8 +18,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Digital Cooperative Protocol",
-  description: "Cooperative ledger, compliance engine, and democratic supplier network.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "weeds.dk — Dansk vidensplatform om hamp, cannabinoider & regulering",
+    template: "%s",
+  },
+  description:
+    "Uafhængig dansk journal, praktiske guides og medlemsstyret andelskooperativ for EU-lovlige hampeprodukter med fuld laboratoriegennemsigtighed.",
+  openGraph: {
+    siteName: "weeds.dk",
+    locale: "da_DK",
+    type: "website",
+  },
   icons: {
     icon: [
       { url: "/favicon-32x32.png?v=bud2026static", sizes: "32x32", type: "image/png" },
@@ -34,12 +45,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const orgAndSiteSchema = buildOrganizationAndWebsiteSchema();
+
   return (
     <html
-      lang="en"
+      lang="da"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgAndSiteSchema) }}
+        />
         <Suspense fallback={null}>
           <ContentSensor />
         </Suspense>
