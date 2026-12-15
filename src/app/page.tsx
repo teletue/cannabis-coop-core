@@ -8,14 +8,14 @@ import { canonicalUrl } from '@/lib/seo';
 import { CATEGORY_LABELS_DA, getCompliantProducts } from '@/lib/shopProducts';
 
 export const metadata: Metadata = {
-  title: 'weeds.dk — Dansk online shop for EU-lovlige hampeprodukter',
+  title: 'weeds.dk — Dansk online shop for lovlig hamp fra EU',
   description:
-    'Køb laboratorietestede, EU-lovlige hampeprodukter i Danmark: olier, salver og ekstrakter inden for gældende THC-grænser — med åbne batch-analyser, nyheder og guides til ansvarlig brug.',
+    'Køb laboratorietestede hampeprodukter fra EU i Danmark: olier, salver og ekstrakter inden for gældende THC-grænser — med åbne batch-analyser, nyheder og guides til ansvarlig brug.',
   alternates: {
     canonical: canonicalUrl('/'),
   },
   openGraph: {
-    title: 'weeds.dk — Dansk online shop for EU-lovlige hampeprodukter',
+    title: 'weeds.dk — Dansk online shop for lovlig hamp fra EU',
     description:
       'Laboratorietestede olier, salver og ekstrakter inden for gældende EU-grænser for THC, suppleret af nyheder og objektive guides.',
     url: canonicalUrl('/'),
@@ -94,11 +94,11 @@ export default async function LandingPage() {
         <section className="pt-24 pb-16 md:pt-28 md:pb-20 px-6">
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-[#718096] text-xs tracking-[0.3em] uppercase mb-6">
-              Dansk online shop · EU-lovlig hamp
+              Dansk online shop · Lovlig hamp fra EU
             </p>
             <h1 className="text-4xl md:text-6xl font-light text-[#2D3748] mb-6 leading-tight tracking-tight">
               Dansk online shop for{' '}
-              <span className="italic font-normal">EU-lovlige</span> hampeprodukter
+              <span className="italic font-normal">lovlig hamp</span> fra EU
             </h1>
             <p className="text-[#718096] text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-light">
               Laboratorietestede olier, salver og ekstrakter inden for gældende danske og
@@ -145,7 +145,7 @@ export default async function LandingPage() {
                 href="/shop"
                 className="text-sm text-[#718096] hover:text-[#2D3748] transition-colors flex items-center gap-1 shrink-0"
               >
-                Udforsk EU-lovlige hampeprodukter
+                Udforsk hamp fra EU
                 <span aria-hidden="true" className="text-lg">→</span>
               </Link>
             </div>
@@ -242,7 +242,7 @@ export default async function LandingPage() {
                     >
                       <div>
                         <span className="text-[10px] tracking-widest uppercase text-[#6B8E6B] font-semibold">
-                          EU-lovlig kategori
+                          Hamp fra EU
                         </span>
                         <h3 className="text-base font-medium text-[#2D3748] mt-1 mb-2 group-hover:text-[#6B8E6B] transition-colors">
                           <Link href="/shop" className="after:absolute after:inset-0">

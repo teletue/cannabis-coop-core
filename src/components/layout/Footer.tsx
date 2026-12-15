@@ -9,11 +9,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div>
-            <p className="text-lg font-light text-[#2D3748] mb-2">
-              weeds<span className="font-medium">.dk</span>
-            </p>
+            <p className="text-lg font-normal text-[#2D3748] mb-2">weeds.dk</p>
             <p className="text-sm text-[#718096] leading-relaxed">
-              Dansk shop og uafhængig vidensplatform for EU-lovlige hampeprodukter, nordisk
+              Dansk shop og uafhængig vidensplatform for lovlig hamp fra EU, nordisk
               fytokemi og fuld laboratoriegennemsigtighed.
             </p>
           </div>
@@ -42,6 +40,16 @@ export default function Footer() {
               <li>
                 <Link href="/nyheder/kategori/social" className="text-[#718096] hover:text-[#2D3748] transition-colors">
                   Social &amp; kultur
+                </Link>
+              </li>
+              <li>
+                <Link href="/nyheder/kategori/forskning" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Forskning &amp; videnskab
+                </Link>
+              </li>
+              <li>
+                <Link href="/nyheder/kategori/cannabinoider" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Cannabinoider
                 </Link>
               </li>
               <li>
@@ -120,7 +128,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-[#E2E8F0] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#718096]">
-            © {currentYear} weeds.dk — Dansk shop og vidensplatform for EU-lovlige hampeprodukter
+            © {currentYear} weeds.dk — Dansk shop og vidensplatform for lovlig hamp fra EU
           </p>
           <p className="text-xs text-[#718096]">
             Laboratorietestede partier • Fuld sporbarhed og EU-compliance

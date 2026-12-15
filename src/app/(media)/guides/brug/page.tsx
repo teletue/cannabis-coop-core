@@ -159,7 +159,7 @@ export default function GuidesBrugPage() {
               href="/shop"
               className="px-5 py-2.5 bg-[#2D3748] text-white text-xs font-medium rounded-lg hover:bg-[#4A5568] transition text-center"
             >
-              Se EU-lovlige produkter i shoppen →
+              Se hamp fra EU i shoppen →
             </Link>
             <Link
               href="/guides/indtag"

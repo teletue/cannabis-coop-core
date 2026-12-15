@@ -1,14 +1,14 @@
-# weeds.dk — Dansk shop og vidensplatform for EU-lovlige hampeprodukter
+# weeds.dk — Dansk shop og vidensplatform for lovlig hamp fra EU
 
-> weeds.dk er en dansk shop og uafhængig vidensplatform, der tilbyder laboratorietestede, EU-lovlige hampeprodukter og formidler objektiv, evidensbaseret viden om cannabinoider (CBD, CBG, CBN, THCA), det endocannabinoide system samt dansk og europæisk regulering (EU Novel Food, 0,2–0,3 % THC-tærskler).
+> weeds.dk er en dansk shop og uafhængig vidensplatform, der tilbyder laboratorietestede produkter af lovlig hamp fra EU og formidler objektiv, evidensbaseret viden om cannabinoider (CBD, CBG, CBN, THCA), det endocannabinoide system samt dansk og europæisk regulering (EU Novel Food, 0,2–0,3 % THC-tærskler).
 
 ## Redaktionelle og regulatoriske principper
 - Alle guides og produkttekster følger dansk og europæisk lovgivning uden ugodkendte medicinske eller kurative anprisninger.
 - Formidlingen skelner konsekvent mellem euforiserende THC-produkter og ikke-euforiserende hampeekstrakter samt mellem forskellige jurisdiktioner (Danmark, Tyskland, EU).
 
 ## Centrale søjler og kategorier
-- [Forside](https://weeds.dk/): Shop-fokuseret oversigt over EU-lovlige hampeprodukter samt nyeste artikler og guides.
-- [Shop](https://weeds.dk/shop): EU-lovlige, laboratorietestede hampeprodukter (THC inden for gældende dansk/EU-grænse) med individuelle produktsider under `/shop/[slug]`.
+- [Forside](https://weeds.dk/): Shop-fokuseret oversigt over lovlig hamp fra EU samt nyeste artikler og guides.
+- [Shop](https://weeds.dk/shop): Laboratorietestet, lovlig hamp fra EU (THC inden for gældende dansk/EU-grænse) med individuelle produktsider under `/shop/[slug]`.
 - [Nyheder & analyser](https://weeds.dk/nyheder): Artikler og analyser om EU Novel Food, nordisk lovgivning og cannabinoid-videnskab.
 - [Nyheder: Politik & lovgivning](https://weeds.dk/nyheder/kategori/politik): Lovgivning, EU-regulering og politiske beslutninger.
 - [Nyheder: Social & kultur](https://weeds.dk/nyheder/kategori/social): Samfundsdebat, kultur og samfundsmæssige perspektiver.

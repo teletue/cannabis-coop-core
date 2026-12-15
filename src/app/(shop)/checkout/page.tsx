@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Kasse — Afslut din bestilling | weeds.dk',
   description:
-    'Sikker onlinebestilling af EU-lovlige, laboratorietestede hampeprodukter hos weeds.dk.',
+    'Sikker onlinebestilling af lovlig, laboratorietestet hamp fra EU hos weeds.dk.',
   robots: { index: false, follow: false },
 };
 

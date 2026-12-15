@@ -40,7 +40,7 @@ export function buildOrganizationAndWebsiteSchema() {
           height: 128,
         },
         description:
-          'Dansk shop og uafhængig vidensplatform for EU-lovlige hampeprodukter med fokus på laboratoriegennemsigtighed, regulering, fysiologi og praktiske guides.',
+          'Dansk shop og uafhængig vidensplatform for lovlig hamp fra EU med fokus på laboratoriegennemsigtighed, regulering, fysiologi og praktiske guides.',
       },
       {
         '@type': 'WebSite',

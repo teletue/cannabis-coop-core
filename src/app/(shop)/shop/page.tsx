@@ -10,9 +10,9 @@ import {
 } from '@/lib/shopProducts';
 
 export const metadata: Metadata = {
-  title: 'Shop — EU-lovlige hampeprodukter med laboratorieanalyse | weeds.dk',
+  title: 'Shop — Lovlig hamp fra EU med laboratorieanalyse | weeds.dk',
   description:
-    'Køb EU-lovlige, laboratorietestede hampeprodukter (olier, salver og ekstrakter) inden for gældende danske og europæiske THC-grænser hos weeds.dk.',
+    'Køb laboratorietestet, lovlig hamp fra EU (olier, salver og ekstrakter) inden for gældende danske og europæiske THC-grænser hos weeds.dk.',
   alternates: {
     canonical: canonicalUrl('/shop'),
   },
@@ -82,7 +82,7 @@ export default async function ShopPage() {
             weeds.dk — Shop
           </p>
           <h1 className="text-4xl md:text-5xl font-light text-[#2D3748] mb-4 tracking-tight">
-            EU-lovlige, laboratorietestede hampeprodukter
+            Lovlig, laboratorietestet hamp fra EU
           </h1>
           <p className="text-[#718096] text-lg max-w-2xl mx-auto font-light leading-relaxed">
             Etisk dyrkede hampeformuleringer med gennemsigtig oprindelse og uafhængige

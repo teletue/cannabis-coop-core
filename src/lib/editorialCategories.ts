@@ -55,16 +55,83 @@ export const NYHEDER_CATEGORIES: readonly NyhederCategoryMeta[] = [
   },
 ] as const;
 
-const NYHEDER_CATEGORY_PATTERNS: Record<NyhederCategorySlug, RegExp> = {
-  politik:
-    /lovgivning|politik|policy|regulatory|regulering|eu|tyskland|germany|novel food|forsøgsordning|retspolitik/i,
-  social:
-    /social|kultur|samfund|historie|debat|klub|anbauverein|forbrug|hverdag|røgfri|guide|kulturhistorie/i,
-  forskning:
-    /forskning|videnskab|studie|trial|meta-analysis|academic|analysis|clinical|ecs|endocannabinoid|receptor|homøostase|fysiologisk|fytokemisk|farmakokinetik|restitution|sleep|søvn/i,
-  cannabinoider:
-    /cbd|cbg|cbn|thca|thc|terpen|cannabinoid|decarboxylering|ekstrakt|fuldspektrum/i,
+const CATEGORY_ALIAS_TO_SLUG: Record<string, NyhederCategorySlug> = {
+  politik: 'politik',
+  'politik & lovgivning': 'politik',
+  'lovgivning & eu': 'politik',
+  lovgivning: 'politik',
+  social: 'social',
+  'social & kultur': 'social',
+  forskning: 'forskning',
+  'forskning & videnskab': 'forskning',
+  'det endocannabinoide system': 'forskning',
+  cannabinoider: 'cannabinoider',
+  'cannabinoid-profiler': 'cannabinoider',
 };
+
+const NYHEDER_CATEGORY_ORDER: Record<NyhederCategorySlug, number> = {
+  politik: 0,
+  social: 1,
+  forskning: 2,
+  cannabinoider: 3,
+};
+
+const SOCIAL_PATTERNS =
+  /\b(?:cannabis\s+clubs?|sociale?\s+klubber|anbauvereinigungen?|social\s*&\s*kultur|kulturhistorie|røgfri|roegfri|vaporizer|opbevarer|opbevaring|ansvarlighed|debat)\b/i;
+
+const POLITIK_PATTERNS =
+  /\b(?:lovgivning|politik|policy|regulatory|regulering|eu|tyskland|germany|nordics?|norden|schengen|novel\s*food|efsa|forsøgsordning|retspolitik|lægemiddelstyrelsen|cannabismarked|legalisering|legalization)\b|#cannabispolicy/i;
+
+const FORSKNING_PATTERNS =
+  /\b(?:forskning|videnskab|studie|trial|trials|meta-analysis|randomized|bayesian|frequentist|therapeutic\s+goods|parkinson|clinical|klinisk|ecs|endocannabinoid|endocannabinoide|receptor|receptorer|homøostase|fysiologiske?|fytokemisk|farmakokinetik|restitution|muskelvæv|sleep|søvn)\b/i;
+
+const CANNABINOIDER_PATTERNS =
+  /\b(?:decarboxylering|ordbog|syreformer|terpener|terpen|fuldspektrum|ekstrakt|ekstrakter|cbd|cbg|cbn|thca|cbda|cannabinoid|cannabinoider)\b/i;
+
+/**
+ * Resolves every article to exactly one canonical Nyheder category so categories
+ * are mutually exclusive and always match the dropdown taxonomy.
+ */
+export function resolveNyhederCategorySlug(article: {
+  slug?: string;
+  category?: string | null;
+  tags?: string[] | null;
+  title?: string | null;
+  excerpt?: string | null;
+}): NyhederCategorySlug {
+  const explicit = (article.category || '').trim().toLowerCase();
+  if (explicit && CATEGORY_ALIAS_TO_SLUG[explicit]) {
+    return CATEGORY_ALIAS_TO_SLUG[explicit];
+  }
+
+  const haystack = [
+    ...(article.tags || []),
+    article.title || '',
+    article.excerpt || '',
+  ]
+    .join(' ')
+    .trim();
+
+  if (SOCIAL_PATTERNS.test(haystack)) return 'social';
+  if (POLITIK_PATTERNS.test(haystack)) return 'politik';
+  if (FORSKNING_PATTERNS.test(haystack)) return 'forskning';
+  if (CANNABINOIDER_PATTERNS.test(haystack)) return 'cannabinoider';
+
+  return 'politik';
+}
+
+export function sortArticlesByNyhederOrder(
+  articles: JournalArticleItem[]
+): JournalArticleItem[] {
+  return [...articles].sort((a, b) => {
+    const orderA = NYHEDER_CATEGORY_ORDER[resolveNyhederCategorySlug(a)];
+    const orderB = NYHEDER_CATEGORY_ORDER[resolveNyhederCategorySlug(b)];
+    if (orderA !== orderB) {
+      return orderA - orderB;
+    }
+    return new Date(b.published_at).getTime() - new Date(a.published_at).getTime();
+  });
+}
 
 export const FALLBACK_ARTICLES: JournalArticleItem[] = [
   {
@@ -86,8 +153,8 @@ export const FALLBACK_ARTICLES: JournalArticleItem[] = [
     excerpt:
       'Gennemgang af lovkrav, THC-grænser, batch-analyser (COA) og praktiske spørgsmål om ikke-euforiserende hampeekstrakter.',
     hero_image_url: '/images/articles/ofte-stillede-spoergsmaal-om-cbd-produkter.jpg',
-    tags: ['lovgivning', 'cbd', 'faq'],
-    category: 'Politik & lovgivning',
+    tags: ['cannabinoider', 'cbd', 'faq'],
+    category: 'Cannabinoider',
     published_at: '2026-11-09T12:14:52.615Z',
     reading_time_minutes: 5,
   },
@@ -124,8 +191,8 @@ export const FALLBACK_ARTICLES: JournalArticleItem[] = [
       'Gennemgang af EFSA-sikkerhedsdata, isolater vs. fuldspektrum og tidslinjen for godkendelse i det indre marked.',
     hero_image_url:
       '/images/articles/cbd-novel-food-approval-in-the-eu-the-road-ahead-for-2025.jpg',
-    tags: ['lovgivning', 'forskning', 'eu'],
-    category: 'Forskning & videnskab',
+    tags: ['lovgivning', 'politik', 'eu'],
+    category: 'Politik & lovgivning',
     published_at: '2026-11-09T12:00:00.803Z',
     reading_time_minutes: 6,
   },
@@ -151,21 +218,7 @@ export function filterArticlesByNyhederCategory(
   articles: JournalArticleItem[],
   slug: NyhederCategorySlug
 ): JournalArticleItem[] {
-  const pattern = NYHEDER_CATEGORY_PATTERNS[slug];
-  if (!pattern) return [];
-
-  return articles.filter((article) => {
-    const textToSearch = [
-      article.category || '',
-      ...(article.tags || []),
-      article.title,
-      article.excerpt || '',
-    ]
-      .join(' ')
-      .toLowerCase();
-
-    return pattern.test(textToSearch);
-  });
+  return articles.filter((article) => resolveNyhederCategorySlug(article) === slug);
 }
 
 export async function getPublishedArticles(): Promise<JournalArticleItem[]> {
@@ -178,25 +231,45 @@ export async function getPublishedArticles(): Promise<JournalArticleItem[]> {
     );
 
     if (result.rows.length === 0) {
-      return FALLBACK_ARTICLES;
+      return sortArticlesByNyhederOrder(FALLBACK_ARTICLES);
     }
 
-    return result.rows.map((r) => ({
-      slug: String(r.slug),
-      title: String(r.title),
-      excerpt: r.excerpt ? String(r.excerpt) : null,
-      author: r.author ? String(r.author) : 'weeds.dk',
-      hero_image_url: r.hero_image_url ? String(r.hero_image_url) : null,
-      tags: Array.isArray(r.tags) ? r.tags.map(String) : [],
-      category: r.category ? String(r.category) : 'Forskning & videnskab',
-      published_at: r.published_at
-        ? new Date(r.published_at).toISOString()
-        : new Date().toISOString(),
-      reading_time_minutes: r.reading_time_minutes ? Number(r.reading_time_minutes) : 5,
-    }));
+    const normalized = result.rows.map((r) => {
+      const tags = Array.isArray(r.tags) ? r.tags.map(String) : [];
+      const rawCategory = r.category ? String(r.category) : null;
+      const slug = String(r.slug);
+      const title = String(r.title);
+      const excerpt = r.excerpt ? String(r.excerpt) : null;
+
+      const resolvedSlug = resolveNyhederCategorySlug({
+        slug,
+        category: rawCategory,
+        tags,
+        title,
+        excerpt,
+      });
+      const resolvedLabel =
+        getNyhederCategoryBySlug(resolvedSlug)?.label || 'Politik & lovgivning';
+
+      return {
+        slug,
+        title,
+        excerpt,
+        author: r.author ? String(r.author) : 'weeds.dk',
+        hero_image_url: r.hero_image_url ? String(r.hero_image_url) : null,
+        tags,
+        category: resolvedLabel,
+        published_at: r.published_at
+          ? new Date(r.published_at).toISOString()
+          : new Date().toISOString(),
+        reading_time_minutes: r.reading_time_minutes ? Number(r.reading_time_minutes) : 5,
+      };
+    });
+
+    return sortArticlesByNyhederOrder(normalized);
   } catch (error) {
     console.error('Failed to fetch published articles from database, using fallback:', error);
-    return FALLBACK_ARTICLES;
+    return sortArticlesByNyhederOrder(FALLBACK_ARTICLES);
   }
 }
 

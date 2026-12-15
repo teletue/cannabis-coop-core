@@ -113,9 +113,9 @@ export default function Navigation() {
         <Link
           href="/"
           onClick={closeAll}
-          className="text-lg font-light tracking-wide text-[#2D3748]"
+          className="text-lg font-normal tracking-wide text-[#2D3748]"
         >
-          weeds<span className="font-medium">.dk</span>
+          weeds.dk
         </Link>
 
         {/* Single Mobile Toggle Button (no duplicate menu markup per SR-04) */}

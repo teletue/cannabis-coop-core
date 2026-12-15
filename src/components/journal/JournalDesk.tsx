@@ -51,8 +51,11 @@ export default function JournalDesk({
   }, [initialArticles, activeCategory, searchQuery, categorySlugSets]);
 
   const activeCategoryMeta = categories.find((c) => c.slug === activeCategory);
-  const featuredArticle = initialArticles[0] || null;
-  const standardArticles = filteredArticles.filter((a) => a.slug !== featuredArticle?.slug);
+  const showFeaturedSpot = activeCategory === 'alle' && !searchQuery.trim();
+  const featuredArticle = showFeaturedSpot ? initialArticles[0] || null : null;
+  const visibleArticles = showFeaturedSpot
+    ? filteredArticles.filter((a) => a.slug !== featuredArticle?.slug)
+    : filteredArticles;
 
   return (
     <div className="space-y-12">
@@ -134,7 +137,7 @@ export default function JournalDesk({
       </div>
 
       {/* Featured Editorial Anchor Spot (show when filter is 'alle' and no search query) */}
-      {featuredArticle && activeCategory === 'alle' && !searchQuery.trim() && (
+      {showFeaturedSpot && featuredArticle && (
         <article className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden shadow-sm hover:shadow-md transition-shadow relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7 aspect-[16/10] bg-[#F7F5F0] overflow-hidden relative">
@@ -208,7 +211,9 @@ export default function JournalDesk({
       <section>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-medium text-[#2D3748] font-serif">
-            Artikler og baggrund ({filteredArticles.length})
+            {activeCategoryMeta
+              ? `Artikler i ${activeCategoryMeta.label} (${filteredArticles.length})`
+              : `Artikler og baggrund (${filteredArticles.length})`}
           </h2>
           {searchQuery && (
             <button
@@ -230,10 +235,7 @@ export default function JournalDesk({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(activeCategory === 'alle' && !searchQuery.trim()
-              ? standardArticles
-              : filteredArticles
-            ).map((article) => (
+            {visibleArticles.map((article) => (
               <article
                 key={article.slug}
                 className="group bg-white rounded-xl border border-[#E2E8F0] overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between relative"

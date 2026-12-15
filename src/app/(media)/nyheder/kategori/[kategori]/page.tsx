@@ -141,6 +141,12 @@ export default async function NyhederCategoryPage({ params }: NyhederCategoryPag
                 </Link>
               );
             })}
+            <Link
+              href="/historie/kriminalisering-1930-1961"
+              className="px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#718096] hover:text-[#2D3748] hover:border-[#CBD5E0] transition font-medium"
+            >
+              Historisk dossier
+            </Link>
           </nav>
         </div>
       </header>

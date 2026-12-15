@@ -188,7 +188,7 @@ export default function CheckoutForm({
       <div className="bg-white rounded-2xl border border-[#E2E8F0] p-12 text-center max-w-xl mx-auto">
         <h2 className="text-2xl font-light text-[#2D3748] mb-3">Din kurv er tom</h2>
         <p className="text-sm text-[#718096] leading-relaxed mb-8">
-          Vælg et af vores laboratorietestede, EU-lovlige hampeprodukter i shoppen for at gå
+          Vælg et af vores laboratorietestede produkter med hamp fra EU i shoppen for at gå
           til kassen.
         </p>
         <Link

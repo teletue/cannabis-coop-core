@@ -239,6 +239,15 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 ---
 
 
+**15. december 2026 - 14:25 - RETTELSER TIL NYHEDSKATEGORIER, LOGO-TYPOGRAFI OG EU-FORMULERING**
+* **Opgave:** Tre målrettede justeringer efter gennemgang:
+  1. Nyhedskategorier og filtrering: Entydig primær kategoriklassificering (`resolveNyhederCategorySlug`) uden løse delstrengsmatch (så forskningsartikler ikke havner i `politik` eller får stemplet `Forskning & videnskab` ved `null`/`""` i DB), streng filtrering så valgt kategori kun viser artikler fra den pågældende kategori, samt ensartet kategorirækkefølge svarende til dropdown-menuen (`Alle nyheder`, `Politik & lovgivning`, `Social & kultur`, `Forskning & videnskab`, `Cannabinoider`, `Historisk dossier`).
+  2. Logo-typografi: Ensret `weeds.dk`-logoet i `Navigation.tsx` og `Footer.tsx` til normal skrifttykkelse (`font-normal`), så `.dk` ikke længere vises i federe skrift end resten.
+  3. Sprogpræcisering: Erstat alle forekomster af `"EU-lovlige"` / `"EU-lovlig"` med `"lovlig hamp fra EU"` / `"hamp fra EU"` / `"lovlige hampeprodukter fra EU"`.
+* **Filer berørt:** logbog.md (denne fil), src/lib/editorialCategories.ts, src/app/(media)/nyheder/page.tsx, src/app/(media)/nyheder/kategori/[kategori]/page.tsx, src/components/journal/JournalDesk.tsx, src/components/layout/Navigation.tsx, src/components/layout/Footer.tsx, src/app/page.tsx, src/app/layout.tsx, src/app/(shop)/layout.tsx, src/app/(shop)/shop/page.tsx, src/app/(shop)/checkout/page.tsx, src/components/shop/CheckoutForm.tsx, src/app/(media)/guides/brug/page.tsx, src/components/media/ArticleFooter.tsx, src/lib/seo.ts, public/llms.txt.
+* **Arkitektonisk konsekvens:** Ren frontend- og hjælpefunktionsopdatering; ingen ændring af databaseskemaer, `scripts/*` eller `public/notesbogen/index.html` (`lov.md`). Invarianter og `vogteren.md` bevaret.
+---
+
 **15. december 2026 - 10:42 - SHOP-FIRST REDESIGN, NYHEDER & KATEGORIER, COOP ON HOLD & DIREKTE BETALING**
 * **Opgave:**
   1. Sætte andels-/kooperativdelen på pause i offentlig UI, navigation, footer, metadata og `llms.txt` (bevare historiske `/blog`-meningsindlæg og databasetabeller urørt; fjerne offentligt link til `/dashboard`).

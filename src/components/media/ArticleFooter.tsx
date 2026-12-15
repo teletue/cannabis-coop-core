@@ -83,7 +83,7 @@ export default async function ArticleFooter({
             Fra shoppen
           </p>
           <h2 className="text-xl font-light text-[#2D3748]">
-            Relaterede EU-lovlige hampeprodukter
+            Relaterede produkter med hamp fra EU
           </h2>
           <p className="text-sm text-[#718096] mt-1">
             Udvalgt efter artiklens emner: {articleTags.join(', ')}

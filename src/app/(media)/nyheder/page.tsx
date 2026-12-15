@@ -95,11 +95,18 @@ export default async function NyhederIndexPage() {
               forskning og cannabinoid-videnskab.
             </p>
 
-            {/* Crawlable Category Navigation Links */}
+            {/* Crawlable Category Navigation Links (matching Navigation dropdown order) */}
             <nav
               aria-label="Nyhedskategorier"
               className="mt-8 flex flex-wrap justify-center gap-2.5"
             >
+              <Link
+                href="/nyheder"
+                aria-current="page"
+                className="px-4 py-2 rounded-full bg-[#2D3748] text-white text-xs shadow-sm transition font-medium"
+              >
+                Alle nyheder
+              </Link>
               {NYHEDER_CATEGORIES.map((cat) => (
                 <Link
                   key={cat.slug}
@@ -109,17 +116,13 @@ export default async function NyhederIndexPage() {
                   {cat.label}
                 </Link>
               ))}
-            </nav>
-
-            <div className="mt-6">
               <Link
                 href="/historie/kriminalisering-1930-1961"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#2D3748] hover:border-[#2D3748] shadow-sm transition font-medium"
+                className="px-4 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs text-[#2D3748] hover:border-[#2D3748] shadow-sm transition font-medium"
               >
-                <span className="w-2 h-2 rounded-full bg-[#6B8E6B]" />
-                <span>Historisk dossier: Kriminaliseringen af cannabis (1930–1961) →</span>
+                Historisk dossier
               </Link>
-            </div>
+            </nav>
           </div>
         </div>
       </header>
