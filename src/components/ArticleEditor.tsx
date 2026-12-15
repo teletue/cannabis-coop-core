@@ -113,7 +113,7 @@ export default function ArticleEditor({ article }: { article: Article }) {
           <input type="text" value={form.title} onChange={set('title')} className={inputCls} />
         </Field>
 
-        <Field label="Slug" hint="Bruges i URL: /journal/[slug]">
+        <Field label="Slug" hint="Bruges i URL: /nyheder/[slug]">
           <input type="text" value={form.slug} onChange={set('slug')} className={`${inputCls} font-mono`} />
         </Field>
 

@@ -2,80 +2,41 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import type { JournalArticleItem, JournalCategorySlug, JournalCategoryPill } from '@/types/journal';
+import type { JournalArticleItem } from '@/types/journal';
+import type { NyhederCategoryMeta, NyhederCategorySlug } from '@/lib/editorialCategories';
 
-const CATEGORIES: JournalCategoryPill[] = [
-  {
-    id: 'alle',
-    label: 'Alle Artikler',
-    description: 'Samlet oversigt over publicerede videnskabs- og lovgivningsartikler.',
-  },
-  {
-    id: 'lovgivning',
-    label: 'Lovgivning & EU',
-    description: 'Regulatorisk status, EU Novel Food, dansk forsøgsordning og europæisk politik.',
-  },
-  {
-    id: 'ecs',
-    label: 'Det endocannabinoide system',
-    description: 'Fysiologi, CB1/CB2 receptorer, cellulær homøostase og cirkadisk balance.',
-  },
-  {
-    id: 'forskning',
-    label: 'Klinisk forskning',
-    description: 'Peer-reviewed studier, meta-analyser og evidensbaseret fytokemi.',
-  },
-  {
-    id: 'cannabinoider',
-    label: 'Cannabinoid-profiler',
-    description: 'Dybdegående analyser af CBD, CBG, CBN, THCA og terpener.',
-  },
-];
+type DeskFilterSlug = 'alle' | NyhederCategorySlug;
 
 interface JournalDeskProps {
   initialArticles: JournalArticleItem[];
+  categories: readonly NyhederCategoryMeta[];
+  categoryMatches: Record<NyhederCategorySlug, string[]>;
 }
 
-export default function JournalDesk({ initialArticles }: JournalDeskProps) {
-  const [activeCategory, setActiveCategory] = useState<JournalCategorySlug>('alle');
+export default function JournalDesk({
+  initialArticles,
+  categories,
+  categoryMatches,
+}: JournalDeskProps) {
+  const [activeCategory, setActiveCategory] = useState<DeskFilterSlug>('alle');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Filtered articles
+  const categorySlugSets = useMemo(() => {
+    const sets = {} as Record<NyhederCategorySlug, Set<string>>;
+    for (const cat of categories) {
+      sets[cat.slug] = new Set(categoryMatches[cat.slug] || []);
+    }
+    return sets;
+  }, [categories, categoryMatches]);
+
+  // Filtered articles using server-computed category matches + live search
   const filteredArticles = useMemo(() => {
     return initialArticles.filter((article) => {
-      // 1. Category match
       if (activeCategory !== 'alle') {
-        const textToSearch = [
-          article.category || '',
-          ...(article.tags || []),
-          article.title,
-          article.excerpt || '',
-        ]
-          .join(' ')
-          .toLowerCase();
-
-        if (activeCategory === 'lovgivning') {
-          const match = /lovgivning|politik|policy|regulatory|eu|tyskland|germany|novel food|forsøgsordning/i.test(
-            textToSearch
-          );
-          if (!match) return false;
-        } else if (activeCategory === 'ecs') {
-          const match = /ecs|endocannabinoid|receptor|homøostase|fysiologisk|fytokemisk|restitution|sleep|søvn/i.test(
-            textToSearch
-          );
-          if (!match) return false;
-        } else if (activeCategory === 'forskning') {
-          const match = /forskning|studie|trial|meta-analysis|academic|analysis|clinical/i.test(
-            textToSearch
-          );
-          if (!match) return false;
-        } else if (activeCategory === 'cannabinoider') {
-          const match = /cbd|cbg|cbn|thca|terpen|cannabinoid|decarboxylering/i.test(textToSearch);
-          if (!match) return false;
-        }
+        const matchSet = categorySlugSets[activeCategory];
+        if (!matchSet || !matchSet.has(article.slug)) return false;
       }
 
-      // 2. Search query match
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         const inTitle = article.title.toLowerCase().includes(q);
@@ -87,9 +48,9 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
 
       return true;
     });
-  }, [initialArticles, activeCategory, searchQuery]);
+  }, [initialArticles, activeCategory, searchQuery, categorySlugSets]);
 
-  // Featured anchor article (pick first item or regulatory/anchor)
+  const activeCategoryMeta = categories.find((c) => c.slug === activeCategory);
   const featuredArticle = initialArticles[0] || null;
   const standardArticles = filteredArticles.filter((a) => a.slug !== featuredArticle?.slug);
 
@@ -103,31 +64,46 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
               Redaktionel sortering
             </span>
             <h2 className="text-xl font-light text-[#2D3748] font-serif mt-0.5">
-              Udforsk efter fagområde
+              Udforsk efter emneområde
             </h2>
           </div>
 
           {/* Search Input */}
           <div className="w-full md:w-72">
+            <label htmlFor="nyheder-search" className="sr-only">
+              Søg i nyheder og analyser
+            </label>
             <input
+              id="nyheder-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Søg i artikler, forskning..."
+              placeholder="Søg i nyheder, forskning..."
               className="w-full text-xs px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#FAF9F6] text-[#2D3748] placeholder-[#A0AEC0] focus:outline-none focus:border-[#2D3748]"
             />
           </div>
         </div>
 
-        {/* Category Pills */}
+        {/* Interactive Filter Buttons (zero crawl bloat per SR-06) */}
         <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat.id;
+          <button
+            type="button"
+            onClick={() => setActiveCategory('alle')}
+            className={`text-xs px-4 py-2 rounded-full transition-all duration-200 font-medium ${
+              activeCategory === 'alle'
+                ? 'bg-[#2D3748] text-white shadow-sm'
+                : 'bg-[#FAF9F6] text-[#718096] border border-[#E2E8F0] hover:text-[#2D3748] hover:border-[#CBD5E0]'
+            }`}
+          >
+            Alle nyheder
+          </button>
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat.slug;
             return (
               <button
-                key={cat.id}
+                key={cat.slug}
                 type="button"
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => setActiveCategory(cat.slug)}
                 className={`text-xs px-4 py-2 rounded-full transition-all duration-200 font-medium ${
                   isActive
                     ? 'bg-[#2D3748] text-white shadow-sm'
@@ -140,9 +116,21 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
           })}
         </div>
 
-        <p className="text-xs text-[#718096] mt-4">
-          {CATEGORIES.find((c) => c.id === activeCategory)?.description}
-        </p>
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#718096]">
+          <p>
+            {activeCategoryMeta
+              ? activeCategoryMeta.description
+              : 'Samlet oversigt over publicerede nyheder, lovgivningsanalyser og forskningsartikler.'}
+          </p>
+          {activeCategoryMeta && (
+            <Link
+              href={`/nyheder/kategori/${activeCategoryMeta.slug}`}
+              className="text-[#6B8E6B] hover:text-[#2D3748] font-medium shrink-0 transition-colors"
+            >
+              Åbn kategorisiden: {activeCategoryMeta.label} →
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* Featured Editorial Anchor Spot (show when filter is 'alle' and no search query) */}
@@ -162,7 +150,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-[#9CAF88]">
-                  <span className="text-xs uppercase tracking-widest">weeds.dk Journal</span>
+                  <span className="text-xs uppercase tracking-widest">weeds.dk Nyheder</span>
                 </div>
               )}
               <div className="absolute top-4 left-4">
@@ -185,7 +173,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
 
                 <h2 className="text-2xl md:text-3xl font-light text-[#2D3748] tracking-tight font-serif mb-4 leading-snug">
                   <Link
-                    href={`/journal/${featuredArticle.slug}`}
+                    href={`/nyheder/${featuredArticle.slug}`}
                     className="hover:text-[#6B8E6B] transition-colors after:absolute after:inset-0"
                   >
                     {featuredArticle.title}
@@ -220,7 +208,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
       <section>
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-medium text-[#2D3748] font-serif">
-            Artikler og kilder ({filteredArticles.length})
+            Artikler og baggrund ({filteredArticles.length})
           </h2>
           {searchQuery && (
             <button
@@ -292,7 +280,7 @@ export default function JournalDesk({ initialArticles }: JournalDeskProps) {
 
                     <h3 className="text-base font-medium text-[#2D3748] mb-2 leading-snug group-hover:text-[#6B8E6B] transition-colors">
                       <Link
-                        href={`/journal/${article.slug}`}
+                        href={`/nyheder/${article.slug}`}
                         className="after:absolute after:inset-0"
                       >
                         {article.title}

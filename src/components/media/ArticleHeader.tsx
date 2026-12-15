@@ -38,7 +38,7 @@ export default function ArticleHeader({
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="text-xs uppercase tracking-[0.25em] text-[#6B8E6B]">
-              weeds.dk Journal
+              weeds.dk Nyheder
             </span>
           </div>
         )}

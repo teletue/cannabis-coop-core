@@ -13,8 +13,8 @@ export default function Footer() {
               weeds<span className="font-medium">.dk</span>
             </p>
             <p className="text-sm text-[#718096] leading-relaxed">
-              Demokratisk andelskooperativ med fokus på nordisk fytokemi, evidensbaseret viden og
-              fuld sporbarhed.
+              Dansk shop og uafhængig vidensplatform for EU-lovlige hampeprodukter, nordisk
+              fytokemi og fuld laboratoriegennemsigtighed.
             </p>
           </div>
 
@@ -25,8 +25,23 @@ export default function Footer() {
             </p>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/journal" className="text-[#718096] hover:text-[#2D3748] transition-colors">
-                  Journal
+                <Link href="/shop" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Shop
+                </Link>
+              </li>
+              <li>
+                <Link href="/nyheder" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Nyheder
+                </Link>
+              </li>
+              <li>
+                <Link href="/nyheder/kategori/politik" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Politik &amp; lovgivning
+                </Link>
+              </li>
+              <li>
+                <Link href="/nyheder/kategori/social" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Social &amp; kultur
                 </Link>
               </li>
               <li>
@@ -50,6 +65,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guides/kategori/brug" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Guides: Brug
+                </Link>
+              </li>
+              <li>
+                <Link href="/guides/kategori/indtag" className="text-[#718096] hover:text-[#2D3748] transition-colors">
+                  Guides: Indtag
+                </Link>
+              </li>
+              <li>
                 <Link href="/media" className="text-[#718096] hover:text-[#2D3748] transition-colors">
                   Media
                 </Link>
@@ -67,16 +92,6 @@ export default function Footer() {
               <li>
                 <Link href="/blog" className="text-[#718096] hover:text-[#2D3748] transition-colors">
                   Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop" className="text-[#718096] hover:text-[#2D3748] transition-colors">
-                  Shop
-                </Link>
-              </li>
-              <li>
-                <Link href="/dashboard" className="text-[#718096] hover:text-[#2D3748] transition-colors">
-                  Medlemsdashboard
                 </Link>
               </li>
             </ul>
@@ -105,10 +120,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-[#E2E8F0] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#718096]">
-            © {currentYear} weeds.dk — Et digitalt andelskooperativ
+            © {currentYear} weeds.dk — Dansk shop og vidensplatform for EU-lovlige hampeprodukter
           </p>
           <p className="text-xs text-[#718096]">
-            Demokratisk verificerede leverandører • Gennemsigtig styring
+            Laboratorietestede partier • Fuld sporbarhed og EU-compliance
           </p>
         </div>
       </div>

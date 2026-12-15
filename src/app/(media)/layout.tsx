@@ -11,7 +11,7 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "weeds.dk — Nordisk botanisk journal og guides",
+  title: "weeds.dk — Uafhængige nyheder, analyser og guides",
   description:
     "Evidensbaseret viden, regulatoriske analyser og praktiske guides om hamp, cannabinoider og det endocannabinoide system i Danmark og EU.",
   openGraph: {

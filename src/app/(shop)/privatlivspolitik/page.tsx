@@ -44,7 +44,7 @@ export default function Privatlivspolitik() {
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li>
               <strong>Ordre- og kontaktoplysninger:</strong> navn, adresse, e-mailadresse og
-              telefonnummer, når du afgiver en bestilling eller opretter dig som medlem.
+              telefonnummer, når du afgiver en bestilling eller opretter en weeds.dk-konto.
             </li>
             <li>
               <strong>Betalingsoplysninger:</strong> behandles af vores betalingsudbydere
@@ -60,8 +60,8 @@ export default function Privatlivspolitik() {
               henvisningskilder, når du har givet samtykke.
             </li>
             <li>
-              <strong>Medlemsoplysninger:</strong> oplysninger knyttet til dit medlemskab af
-              andelsforeningen/cooperativet.
+              <strong>Konto- og ordreoplysninger:</strong> oplysninger knyttet til din
+              ordrehistorik og eventuelle weeds.dk-konto.
             </li>
           </ul>
         </section>
@@ -71,7 +71,7 @@ export default function Privatlivspolitik() {
           <p>Vi behandler dine personoplysninger til følgende formål og på følgende grundlag:</p>
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li>
-              <strong>Gennemførelse af køb og medlemskab</strong> — opfyldelse af kontrakt,
+              <strong>Gennemførelse af køb og ordreadministration</strong> — opfyldelse af kontrakt,
               jf. GDPR art. 6, stk. 1, litra b.
             </li>
             <li>
@@ -165,8 +165,8 @@ export default function Privatlivspolitik() {
             <li>Førstepartsstatistik opbevares i anonymiseret form uden tidsfrist.</li>
             <li>Attributiondata opbevares i op til 30 dage.</li>
             <li>
-              Medlemsoplysninger opbevares, så længe dit medlemskab er aktivt, og derefter
-              efter gældende lovkrav.
+              Konto- og ordreoplysninger opbevares, så længe din konto eller
+              ordreadministration er aktiv, og derefter efter gældende lovkrav.
             </li>
           </ul>
         </section>

@@ -117,10 +117,10 @@ export default function BioavailabilityExplainer() {
             Se dosering og sikkerhed (/guides/brug) →
           </Link>
           <Link
-            href="/journal"
+            href="/nyheder"
             className="text-xs px-4 py-2 bg-white border border-[#E2E8F0] text-[#2D3748] rounded-lg hover:bg-[#FAF9F6] transition font-medium"
           >
-            Gå til videnskabsjournalen →
+            Gå til nyheder og videnskab →
           </Link>
         </div>
       </div>

@@ -137,7 +137,7 @@ export default function GuidesBrugPage() {
           <SafetySection />
         </section>
 
-        {/* Cooperative Transparency Bridge CTA (vogteren.md compliant) */}
+        {/* Shop Transparency Bridge CTA (vogteren.md compliant) */}
         <section
           aria-label="Dokumenterede produkter og metode"
           className="bg-white border border-[#E2E8F0] rounded-2xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6"

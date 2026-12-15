@@ -157,14 +157,15 @@ export function proxy(request: NextRequest) {
 
 /**
  * Matcher configuration
- * Only runs on specific routes: /, /journal/*, /shop/*
+ * Only runs on specific routes: /, /nyheder/*, /journal/*, /shop/*
  * Excludes: API routes (except /api/exit), static files, _next/*
  */
 export const config = {
   matcher: [
     // Home page
     '/',
-    // Journal routes
+    // Nyheder & legacy Journal routes
+    '/nyheder/:path*',
     '/journal/:path*',
     // Shop routes
     '/shop/:path*',

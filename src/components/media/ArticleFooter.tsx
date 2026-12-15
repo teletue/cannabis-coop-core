@@ -80,7 +80,7 @@ export default async function ArticleFooter({
         {/* Section Header */}
         <div className="mb-8">
           <p className="text-xs font-medium text-[#6B8E6B] uppercase tracking-wider mb-2">
-            Fra andelsshoppen
+            Fra shoppen
           </p>
           <h2 className="text-xl font-light text-[#2D3748]">
             Relaterede EU-lovlige hampeprodukter

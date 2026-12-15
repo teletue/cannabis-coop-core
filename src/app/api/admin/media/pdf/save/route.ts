@@ -130,7 +130,7 @@ export async function POST(request: Request) {
             format: 'article',
             publishMode: 'published',
             redirectUrl: `/admin/articles/${row.id}`,
-            liveUrl: `/journal/${row.slug}`,
+            liveUrl: `/nyheder/${row.slug}`,
           },
           { status: 201 }
         );

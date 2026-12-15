@@ -38,7 +38,7 @@ function estimateReadingTime(text: string): number {
 
 function buildFormatInstructions(format: PdfOutputFormat): string {
   if (format === 'article') {
-    return `FORMAT: JOURNAL-ARTIKEL (dybdegående, objektiv, redaktionel artikel til weeds.dk/journal)
+    return `FORMAT: NYHEDSARTIKEL (dybdegående, objektiv, redaktionel artikel til weeds.dk/nyheder)
 - Skriv en gennemarbejdet, velstruktureret artikel i Markdown på 600–1200 ord baseret trofast på PDF-dokumentets faktuelle indhold.
 - Brug klare underoverskrifter (## og ###), punktopstillinger hvor det øger læsbarheden, og blokcitater (>) for direkte nøglecitater fra dokumentet.
 - Afslut med en kort afrundende sektion "## Kilde og kontekst", der nævner dokumentets afsender, årstal/dato og hovedformål.

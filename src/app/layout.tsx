@@ -20,11 +20,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "weeds.dk — Dansk vidensplatform om hamp, cannabinoider & regulering",
+    default: "weeds.dk — Dansk shop og vidensplatform for EU-lovlige hampeprodukter",
     template: "%s",
   },
   description:
-    "Uafhængig dansk journal, praktiske guides og medlemsstyret andelskooperativ for EU-lovlige hampeprodukter med fuld laboratoriegennemsigtighed.",
+    "Dansk shop med laboratorietestede, EU-lovlige hampeprodukter samt uafhængige nyheder, forskningsanalyser og praktiske guides om cannabinoider og regulering.",
   openGraph: {
     siteName: "weeds.dk",
     locale: "da_DK",

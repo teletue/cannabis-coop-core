@@ -104,7 +104,7 @@ export async function PATCH(request: Request) {
 
     const draft = res.rows[0];
 
-    // When publishing, copy into journal_articles so /journal can display it
+    // When publishing, copy into journal_articles so /nyheder can display it
     if (draft.review_status === 'published') {
       // Generate slug from title if missing
       const finalSlug = draft.slug ?? draft.title

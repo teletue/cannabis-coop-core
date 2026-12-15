@@ -57,7 +57,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = article.seo_title || `${article.title} — weeds.dk Journal`;
+  const title = article.seo_title || `${article.title} — weeds.dk Nyheder`;
   const description =
     article.meta_description ||
     article.excerpt ||
@@ -68,12 +68,12 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: canonicalUrl(`/journal/${article.slug}`),
+      canonical: canonicalUrl(`/nyheder/${article.slug}`),
     },
     openGraph: {
       title: article.title,
       description,
-      url: canonicalUrl(`/journal/${article.slug}`),
+      url: canonicalUrl(`/nyheder/${article.slug}`),
       siteName: 'weeds.dk',
       locale: 'da_DK',
       type: 'article',
@@ -83,7 +83,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArticlePage({ params }: ArticlePageProps) {
+export default async function NyhedArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = await getArticle(slug);
 
@@ -100,14 +100,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     '@graph': [
       {
         '@type': 'Article',
-        '@id': `${canonicalUrl(`/journal/${article.slug}`)}#article`,
+        '@id': `${canonicalUrl(`/nyheder/${article.slug}`)}#article`,
         headline: article.title,
         description:
           article.meta_description ||
           article.excerpt ||
           article.body.replace(/[#>*_\[\]]+/g, ' ').trim().slice(0, 155),
         inLanguage: 'da-DK',
-        url: canonicalUrl(`/journal/${article.slug}`),
+        url: canonicalUrl(`/nyheder/${article.slug}`),
         datePublished: article.published_at,
         dateModified: article.updated_at || article.published_at,
         author: {
@@ -120,8 +120,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       },
       buildBreadcrumbSchema([
         { name: 'Hjem', path: '/' },
-        { name: 'Journal', path: '/journal' },
-        { name: article.title, path: `/journal/${article.slug}` },
+        { name: 'Nyheder', path: '/nyheder' },
+        { name: article.title, path: `/nyheder/${article.slug}` },
       ]),
     ],
   };
@@ -142,8 +142,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             Hjem
           </Link>
           <span>/</span>
-          <Link href="/journal" className="hover:text-[#2D3748] transition-colors">
-            Journal
+          <Link href="/nyheder" className="hover:text-[#2D3748] transition-colors">
+            Nyheder
           </Link>
           <span>/</span>
           <span className="text-[#6B8E6B] font-medium line-clamp-1">{article.title}</span>

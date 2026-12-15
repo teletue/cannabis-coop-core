@@ -44,7 +44,7 @@ const jsonLd = {
       author: {
         '@type': 'Organization',
         name: 'weeds.dk historisk og juridisk redaktion',
-        url: 'https://weeds.dk/journal',
+        url: 'https://weeds.dk/nyheder',
       },
       publisher: {
         '@type': 'Organization',
@@ -73,8 +73,8 @@ const jsonLd = {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Journal og historie',
-          item: 'https://weeds.dk/journal',
+          name: 'Nyheder og historie',
+          item: 'https://weeds.dk/nyheder',
         },
         {
           '@type': 'ListItem',
@@ -117,8 +117,8 @@ export default function HistoricalDossierPage() {
               weeds.dk
             </Link>
             <span>/</span>
-            <Link href="/journal" className="hover:text-[#2D3748] transition">
-              Journal
+            <Link href="/nyheder" className="hover:text-[#2D3748] transition">
+              Nyheder
             </Link>
             <span>/</span>
             <span className="text-[#6B8E6B] font-medium">Historisk dossier</span>
@@ -179,10 +179,10 @@ export default function HistoricalDossierPage() {
                 historiske arkivalier.
               </p>
               <Link
-                href="/journal"
+                href="/nyheder"
                 className="inline-block text-[#6B8E6B] hover:text-[#2D3748] font-medium"
               >
-                ← Tilbage til videnskabsjournalen
+                ← Tilbage til nyhedsoversigten
               </Link>
             </div>
           </aside>

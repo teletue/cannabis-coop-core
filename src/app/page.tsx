@@ -8,16 +8,16 @@ import { canonicalUrl } from '@/lib/seo';
 import { CATEGORY_LABELS_DA, getCompliantProducts } from '@/lib/shopProducts';
 
 export const metadata: Metadata = {
-  title: 'weeds.dk — Dansk vidensplatform om hamp, cannabinoider & regulering',
+  title: 'weeds.dk — Dansk online shop for EU-lovlige hampeprodukter',
   description:
-    'Evidensbaseret viden om CBD, CBG, CBN, dansk og europæisk cannabisregulering, doseringsguides samt laboratorietestede hampeprodukter i et andelskooperativ.',
+    'Køb laboratorietestede, EU-lovlige hampeprodukter i Danmark: olier, salver og ekstrakter inden for gældende THC-grænser — med åbne batch-analyser, nyheder og guides til ansvarlig brug.',
   alternates: {
     canonical: canonicalUrl('/'),
   },
   openGraph: {
-    title: 'weeds.dk — Nordisk fytokemi, guides & andelsshop',
+    title: 'weeds.dk — Dansk online shop for EU-lovlige hampeprodukter',
     description:
-      'Uafhængig dansk forskningsjournal, praktiske guides til dosering og indtag samt EU-lovlige hampeprodukter.',
+      'Laboratorietestede olier, salver og ekstrakter inden for gældende EU-grænser for THC, suppleret af nyheder og objektive guides.',
     url: canonicalUrl('/'),
     siteName: 'weeds.dk',
     locale: 'da_DK',
@@ -33,6 +33,29 @@ interface Article {
   tags: string[];
   published_at: string;
 }
+
+const SHOP_CATEGORY_SHOWCASE = [
+  {
+    key: 'oils',
+    title: CATEGORY_LABELS_DA.oils,
+    description: 'Sublinguale planteolier og hampeekstrakter med dokumenteret cannabinoidprofil.',
+  },
+  {
+    key: 'topicals',
+    title: CATEGORY_LABELS_DA.topicals,
+    description: 'Topikale formuleringer til udvortes brug med batch-testet indhold.',
+  },
+  {
+    key: 'teas',
+    title: CATEGORY_LABELS_DA.teas,
+    description: 'Botaniske blade og udtræk inden for gældende danske og europæiske grænseværdier.',
+  },
+  {
+    key: 'wellness',
+    title: CATEGORY_LABELS_DA.wellness,
+    description: 'Udvalgte hampeprodukter med uafhængig laboratorieanalyse og fuld sporbarhed.',
+  },
+];
 
 async function getLatestArticles(): Promise<Article[]> {
   try {
@@ -54,69 +77,222 @@ export default async function LandingPage() {
   const headersList = await headers();
   const countryCode = headersList.get('x-country-code') || 'DK';
 
-  const [articles, { products }] = await Promise.all([
+  const [articles, { products, thcThreshold }] = await Promise.all([
     getLatestArticles(),
     getCompliantProducts(countryCode),
   ]);
 
-  const featuredProducts = products.slice(0, 2);
+  const featuredProducts = products.slice(0, 3);
+  const showCategoryShowcase = featuredProducts.length < 3;
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] font-sans flex flex-col">
       <Navigation />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="pt-28 pb-20 px-6">
+        {/* Hero Section (Shop-first) */}
+        <section className="pt-24 pb-16 md:pt-28 md:pb-20 px-6">
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-[#718096] text-xs tracking-[0.3em] uppercase mb-6">
-              Nordisk fytokemi &amp; andelskooperativ
+              Dansk online shop · EU-lovlig hamp
             </p>
             <h1 className="text-4xl md:text-6xl font-light text-[#2D3748] mb-6 leading-tight tracking-tight">
-              Evidensbaseret viden om <span className="italic font-normal">hamp</span>, cannabinoider og regulering
+              Dansk online shop for{' '}
+              <span className="italic font-normal">EU-lovlige</span> hampeprodukter
             </h1>
             <p className="text-[#718096] text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-light">
-              Faglige guides om dosering og biotilgængelighed, journalistik om dansk og europæisk
-              lovgivning samt laboratorietestede hampeprodukter fra et medlemsstyret kooperativ.
+              Laboratorietestede olier, salver og ekstrakter inden for gældende danske og
+              europæiske THC-grænser (≤ {thcThreshold} %). Uden medicinske anprisninger — med
+              dokumenterede batch-analyser og objektive guides.
             </p>
 
-            {/* CTA Links */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-12">
-              <Link
-                href="/guides/brug"
-                className="px-8 py-3 bg-[#2D3748] text-white text-sm tracking-wide hover:bg-[#1a202c] transition-colors"
-              >
-                Læs guide om dosering og sikkerhed
-              </Link>
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10">
               <Link
                 href="/shop"
+                className="px-8 py-3 bg-[#2D3748] text-white text-sm tracking-wide hover:bg-[#1a202c] transition-colors"
+              >
+                Se hele shoppen
+              </Link>
+              <Link
+                href="/guides/brug"
                 className="px-8 py-3 border border-[#2D3748] text-[#2D3748] text-sm tracking-wide hover:bg-[#2D3748] hover:text-white transition-colors"
               >
-                Udforsk EU-lovlige hampeprodukter
+                Læs guide til ansvarlig brug
               </Link>
+            </div>
+
+            <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#E2E8F0] rounded-full text-xs text-[#718096]">
+              <span className="w-2 h-2 rounded-full bg-[#9CAF88]" />
+              Regulatorisk filter aktivt for {countryCode} (THC ≤ {thcThreshold} %)
             </div>
           </div>
         </section>
 
-        {/* Featured Articles */}
-        <section className="py-20 px-6 border-t border-[#E2E8F0]">
+        {/* Featured Shop Products */}
+        <section className="py-20 px-6 bg-white border-t border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between mb-12 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
               <div>
-                <p className="text-[#718096] text-xs tracking-[0.2em] uppercase mb-2">Fra journalen</p>
-                <h2 className="text-2xl md:text-3xl font-light text-[#2D3748]">Seneste forskning og lovgivning</h2>
+                <p className="text-[#718096] text-xs tracking-[0.2em] uppercase mb-2">
+                  Shop · EU-compliant sortiment
+                </p>
+                <h2 className="text-2xl md:text-3xl font-light text-[#2D3748]">
+                  Udvalgte produkter fra shoppen
+                </h2>
               </div>
               <Link
-                href="/journal"
+                href="/shop"
                 className="text-sm text-[#718096] hover:text-[#2D3748] transition-colors flex items-center gap-1 shrink-0"
               >
-                Se alle artikler i journalen
+                Udforsk EU-lovlige hampeprodukter
+                <span aria-hidden="true" className="text-lg">→</span>
+              </Link>
+            </div>
+
+            {featuredProducts.length > 0 ? (
+              <div
+                className={
+                  featuredProducts.length <= 2
+                    ? 'grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto'
+                    : 'grid grid-cols-1 md:grid-cols-3 gap-8'
+                }
+              >
+                {featuredProducts.map((product, idx) => (
+                  <article
+                    key={product.id}
+                    className="group relative bg-[#FAF9F6] border border-[#E2E8F0] p-5 hover:border-[#2D3748] transition-colors flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="aspect-square bg-[#F7F5F0] overflow-hidden mb-4">
+                        {product.image_url ? (
+                          <img
+                            src={product.image_url}
+                            alt={product.name}
+                            width={600}
+                            height={600}
+                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            fetchPriority={idx === 0 ? 'high' : undefined}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <span className="text-xs text-[#6B8E6B] uppercase tracking-widest">
+                              {CATEGORY_LABELS_DA[product.category] || product.category}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="text-[10px] tracking-wide uppercase text-[#718096]">
+                          {CATEGORY_LABELS_DA[product.category] || product.category}
+                        </span>
+                        <span className="text-[10px] tracking-wide uppercase text-[#6B8E6B]">
+                          THC {product.thc_percentage}%
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg font-medium text-[#2D3748] mb-2 group-hover:text-[#6B8E6B] transition-colors">
+                        <Link
+                          href={`/shop/${product.slug}`}
+                          className="after:absolute after:inset-0"
+                        >
+                          {product.name}
+                        </Link>
+                      </h3>
+
+                      <p className="text-sm text-[#718096] leading-relaxed line-clamp-2 mb-4">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
+                      <span className="text-lg font-light text-[#2D3748]">
+                        {product.price.toLocaleString('da-DK')} kr.
+                      </span>
+                      <span className="text-xs font-medium text-[#2D3748]" aria-hidden="true">
+                        Se produkt →
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[#718096] text-sm mb-8">
+                Udvalget tilpasses løbende gældende regler for {countryCode} (THC ≤ {thcThreshold} %).
+                Se aktuelle kategorier i shoppen nedenfor.
+              </p>
+            )}
+
+            {showCategoryShowcase && (
+              <div
+                className={
+                  featuredProducts.length > 0 ? 'mt-12 pt-10 border-t border-[#E2E8F0]' : ''
+                }
+              >
+                <p className="text-[#718096] text-xs tracking-[0.2em] uppercase mb-6">
+                  Kategorier i shoppen
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {SHOP_CATEGORY_SHOWCASE.map((cat) => (
+                    <article
+                      key={cat.key}
+                      className="group relative bg-[#FAF9F6] border border-[#E2E8F0] p-6 hover:border-[#2D3748] transition-colors flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="text-[10px] tracking-widest uppercase text-[#6B8E6B] font-semibold">
+                          EU-lovlig kategori
+                        </span>
+                        <h3 className="text-base font-medium text-[#2D3748] mt-1 mb-2 group-hover:text-[#6B8E6B] transition-colors">
+                          <Link href="/shop" className="after:absolute after:inset-0">
+                            {cat.title}
+                          </Link>
+                        </h3>
+                        <p className="text-xs text-[#718096] leading-relaxed">
+                          {cat.description}
+                        </p>
+                      </div>
+                      <span className="text-xs font-medium text-[#2D3748] mt-4" aria-hidden="true">
+                        Gå til shoppen →
+                      </span>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Latest News */}
+        <section className="py-20 px-6 bg-[#FAF9F6] border-t border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+              <div>
+                <p className="text-[#718096] text-xs tracking-[0.2em] uppercase mb-2">
+                  Nyheder &amp; regulering
+                </p>
+                <h2 className="text-2xl md:text-3xl font-light text-[#2D3748]">Seneste nyheder</h2>
+              </div>
+              <Link
+                href="/nyheder"
+                className="text-sm text-[#718096] hover:text-[#2D3748] transition-colors flex items-center gap-1 shrink-0"
+              >
+                Se alle nyheder
                 <span aria-hidden="true" className="text-lg">→</span>
               </Link>
             </div>
 
             {articles.length === 0 ? (
-              <p className="text-[#718096] text-center py-12">Ingen artikler tilgængelige endnu.</p>
+              <div className="text-center py-12">
+                <p className="text-[#718096] mb-4">Ingen nyheder tilgængelige endnu.</p>
+                <Link
+                  href="/nyheder"
+                  className="text-sm text-[#2D3748] underline underline-offset-4 hover:text-[#6B8E6B]"
+                >
+                  Besøg nyhedsoversigten →
+                </Link>
+              </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {articles.map((article) => (
@@ -134,7 +310,9 @@ export default async function LandingPage() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <span className="text-xs uppercase tracking-widest text-[#6B8E6B]">weeds.dk</span>
+                          <span className="text-xs uppercase tracking-widest text-[#6B8E6B]">
+                            weeds.dk
+                          </span>
                         </div>
                       )}
                     </div>
@@ -153,7 +331,7 @@ export default async function LandingPage() {
 
                     <h3 className="text-lg font-medium text-[#2D3748] mb-2 group-hover:text-[#6B8E6B] transition-colors leading-snug">
                       <Link
-                        href={`/journal/${article.slug}`}
+                        href={`/nyheder/${article.slug}`}
                         className="after:absolute after:inset-0"
                       >
                         {article.title}
@@ -174,89 +352,68 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* Featured Products */}
-        <section className="py-20 px-6 bg-white">
+        {/* Guides Strip */}
+        <section className="py-16 px-6 bg-white border-t border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between mb-12 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
               <div>
-                <p className="text-[#718096] text-xs tracking-[0.2em] uppercase mb-2">Fra shoppen</p>
-                <h2 className="text-2xl md:text-3xl font-light text-[#2D3748]">Udvalgte hampeprodukter</h2>
+                <p className="text-[#718096] text-xs tracking-[0.2em] uppercase mb-2">
+                  Viden før brug
+                </p>
+                <h2 className="text-2xl md:text-3xl font-light text-[#2D3748]">
+                  Guides til ansvarlig brug
+                </h2>
               </div>
               <Link
-                href="/shop"
+                href="/guides"
                 className="text-sm text-[#718096] hover:text-[#2D3748] transition-colors flex items-center gap-1 shrink-0"
               >
-                Se hele sortimentet i shoppen
+                Se alle guides
                 <span aria-hidden="true" className="text-lg">→</span>
               </Link>
             </div>
 
-            {featuredProducts.length === 0 ? (
-              <p className="text-[#718096] text-center py-12">Ingen produkter tilgængelige i din region.</p>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                {featuredProducts.map((product) => (
-                  <article key={product.id} className="group relative">
-                    <div className="aspect-square bg-[#F7F5F0] overflow-hidden mb-4">
-                      {product.image_url ? (
-                        <img
-                          src={product.image_url}
-                          alt={product.name}
-                          width={600}
-                          height={600}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <span className="text-xs text-[#6B8E6B] uppercase tracking-wide">
-                            {CATEGORY_LABELS_DA[product.category] || product.category}
-                          </span>
-                        </div>
-                      )}
-                    </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <article className="group relative bg-[#FAF9F6] border border-[#E2E8F0] p-6 hover:border-[#2D3748] transition-colors flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] tracking-widest uppercase text-[#6B8E6B] font-semibold">
+                    Dosering &amp; sikkerhed
+                  </span>
+                  <h3 className="text-lg font-medium text-[#2D3748] mt-1 mb-2 group-hover:text-[#6B8E6B] transition-colors">
+                    <Link href="/guides/brug" className="after:absolute after:inset-0">
+                      Dosering, titrering og CYP450-hensyn
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-[#718096] leading-relaxed">
+                    Objektiv gennemgang af protokollen &ldquo;start lavt, gå langsomt&rdquo;,
+                    milligram-intervaller for CBD, CBG og CBN samt lægemiddelinteraktioner.
+                  </p>
+                </div>
+                <span className="text-xs font-medium text-[#2D3748] mt-4" aria-hidden="true">
+                  Læs guide om brug →
+                </span>
+              </article>
 
-                    <div className="flex items-center justify-between gap-4">
-                      <div>
-                        <span className="text-[10px] tracking-wide uppercase text-[#718096]">
-                          {CATEGORY_LABELS_DA[product.category] || product.category}
-                        </span>
-                        <h3 className="text-lg font-medium text-[#2D3748] mt-1 group-hover:text-[#6B8E6B] transition-colors">
-                          <Link
-                            href={`/shop/${product.slug}`}
-                            className="after:absolute after:inset-0"
-                          >
-                            {product.name}
-                          </Link>
-                        </h3>
-                      </div>
-                      <span className="text-lg font-light text-[#2D3748] shrink-0">
-                        {product.price.toLocaleString('da-DK')} kr.
-                      </span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Footer CTA */}
-        <section className="py-20 px-6 border-t border-[#E2E8F0]">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-light text-[#2D3748] mb-4">
-              Medlemsstyret dansk andelskooperativ
-            </h2>
-            <p className="text-[#718096] max-w-xl mx-auto mb-8 leading-relaxed">
-              Et fællesskab bygget på forskningsbaseret oplysning, åbne laboratorierapporter og
-              demokratisk medindflydelse for medlemmer og leverandører.
-            </p>
-            <Link
-              href="/historie/kriminalisering-1930-1961"
-              className="inline-block px-8 py-3 bg-[#9CAF88] text-white text-sm tracking-wide hover:bg-[#8BA078] transition-colors"
-            >
-              Læs vores historiske og juridiske dossier (1930–1961)
-            </Link>
+              <article className="group relative bg-[#FAF9F6] border border-[#E2E8F0] p-6 hover:border-[#2D3748] transition-colors flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] tracking-widest uppercase text-[#6B8E6B] font-semibold">
+                    Indtag &amp; optagelse
+                  </span>
+                  <h3 className="text-lg font-medium text-[#2D3748] mt-1 mb-2 group-hover:text-[#6B8E6B] transition-colors">
+                    <Link href="/guides/indtag" className="after:absolute after:inset-0">
+                      Indtagelsesformer og biotilgængelighed
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-[#718096] leading-relaxed">
+                    Sammenligning af sublingual olie, kapsler, topikale salver og bærerolier uden
+                    forbrænding — så du kan vælge den rette form.
+                  </p>
+                </div>
+                <span className="text-xs font-medium text-[#2D3748] mt-4" aria-hidden="true">
+                  Læs guide om indtag →
+                </span>
+              </article>
+            </div>
           </div>
         </section>
       </main>

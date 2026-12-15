@@ -25,8 +25,8 @@ const FORMAT_OPTIONS: {
 }[] = [
   {
     id: 'article',
-    label: 'Artikel (Journal)',
-    desc: 'Langform-artikel til kladder eller direkte til /journal',
+    label: 'Artikel (Nyheder)',
+    desc: 'Langform-artikel til kladder eller direkte til /nyheder',
   },
   {
     id: 'blog',
@@ -176,7 +176,7 @@ export default function PdfContentGenerator({
       if (draft.format === 'article') {
         message =
           publishMode === 'published'
-            ? 'Artiklen er publiceret direkte på weeds.dk/journal!'
+            ? 'Artiklen er publiceret direkte på weeds.dk/nyheder!'
             : 'Artiklen er gemt som kladde i /admin/drafts!';
       } else if (draft.format === 'blog') {
         message =
@@ -638,7 +638,7 @@ export default function PdfContentGenerator({
                 >
                   {savingKey === 'published'
                     ? 'Publicerer…'
-                    : 'Publicér direkte til /journal'}
+                    : 'Publicér direkte til /nyheder'}
                 </button>
               </>
             )}

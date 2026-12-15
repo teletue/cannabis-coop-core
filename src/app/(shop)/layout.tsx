@@ -12,7 +12,7 @@ const geist = Geist({
 export const metadata: Metadata = {
   title: "Shop — EU-lovlige hampeprodukter | weeds.dk",
   description:
-    "Laboratorietestede hampeprodukter inden for gældende danske og europæiske THC-grænser. Medlemsstyret andelskooperativ med åbne analyser.",
+    "Laboratorietestede, EU-lovlige hampeprodukter inden for gældende danske og europæiske THC-grænser. Dansk shop med fuld sporbarhed og åbne analyser.",
   openGraph: {
     siteName: "weeds.dk",
     locale: "da_DK",

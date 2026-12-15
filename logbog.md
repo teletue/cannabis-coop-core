@@ -239,6 +239,18 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 ---
 
 
+**15. december 2026 - 10:42 - SHOP-FIRST REDESIGN, NYHEDER & KATEGORIER, COOP ON HOLD & DIREKTE BETALING**
+* **Opgave:**
+  1. Sætte andels-/kooperativdelen på pause i offentlig UI, navigation, footer, metadata og `llms.txt` (bevare historiske `/blog`-meningsindlæg og databasetabeller urørt; fjerne offentligt link til `/dashboard`).
+  2. Omdøbe `Journal` til `Nyheder`: nye ruter `/nyheder`, `/nyheder/[slug]` samt dedikerede kategorisider `/nyheder/kategori/[kategori]` (`politik`, `social`, `forskning`, `cannabinoider`) og `/guides/kategori/[kategori]` (`brug`, `indtag`), med permanent redirect `/journal` og `/journal/:slug` → `/nyheder` / `/nyheder/:slug`, opdaterede dropdown-menuer i én responsiv `<nav>` samt opdateret `sitemap.ts`, `proxy.ts`, interne links og admin-henvisninger.
+  3. Shop-first forside (`src/app/page.tsx`) med skandinavisk minimalistisk design (`#FAF9F6`/`#2D3748`/`#9CAF88`), brødkrummer bevaret øverst på undersider, fremhævede shop-produkter øverst og Nyheder/Guides længere nede.
+  4. Direkte B2C-betaling og kurv/checkout på `weeds.dk`: `/checkout`, `/checkout/success`, `/checkout/cancel`, server-side prisverifikation og `pending` transaktionsoprettelse i `/api/checkout` før QuickPay/Mollie gateway-viderestilling, samt opdateret webhook-håndtering i `/api/webhooks/payment`.
+* **Filer berørt:** logbog.md (denne fil), src/components/layout/Navigation.tsx, src/components/layout/Footer.tsx, src/app/layout.tsx, src/app/(media)/layout.tsx, src/app/(shop)/layout.tsx, src/lib/seo.ts, next.config.ts, src/proxy.ts, src/app/sitemap.ts, public/llms.txt, src/lib/editorialCategories.ts (ny), src/app/(media)/nyheder/page.tsx (ny), src/app/(media)/nyheder/[slug]/page.tsx (ny), src/app/(media)/nyheder/kategori/[kategori]/page.tsx (ny), src/app/(media)/guides/page.tsx, src/app/(media)/guides/kategori/[kategori]/page.tsx (ny), src/app/(media)/journal/* (slettet til fordel for permanent redirect + /nyheder), src/components/journal/JournalDesk.tsx, src/components/media/ArticleHeader.tsx, src/app/(media)/historie/kriminalisering-1930-1961/page.tsx, src/components/guides/BioavailabilityExplainer.tsx, src/app/api/admin/extractor/save/route.ts, src/app/api/admin/media/pdf/save/route.ts, src/app/api/drafts/route.ts, src/components/ArticleEditor.tsx, src/components/admin/PdfContentGenerator.tsx, src/lib/pdfContentGenerator.ts, src/app/page.tsx, src/app/(shop)/shop/page.tsx, src/app/(shop)/shop/[slug]/page.tsx, src/app/(shop)/privatlivspolitik/page.tsx, src/components/media/ArticleFooter.tsx, src/app/(media)/guides/brug/page.tsx, src/components/shop/CartContext.tsx (ny), src/components/shop/ProductPurchaseButton.tsx, src/components/shop/CheckoutForm.tsx (ny), src/app/(shop)/checkout/page.tsx (ny), src/app/(shop)/checkout/success/page.tsx (ny), src/app/(shop)/checkout/cancel/page.tsx (ny), src/app/api/checkout/route.ts, src/app/api/webhooks/payment/route.ts.
+* **Arkitektonisk konsekvens:** Ingen ændringer i PostgreSQL-tabelskema, `scripts/*`, tællersystem eller `public/notesbogen/index.html` (`lov.md`). Følger `.agent/rules/technical-seo-guardian.md`, `soren-riisager-technical.md`, `matti-ljungberg-seo-visibility.md` og `vogteren.md`. Invarianter bevaret.
+---
+
+
+
 
 
 

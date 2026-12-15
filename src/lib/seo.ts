@@ -40,7 +40,7 @@ export function buildOrganizationAndWebsiteSchema() {
           height: 128,
         },
         description:
-          'Dansk vidensplatform, forskningsjournal og andelskooperativ for lovlige hampe- og cannabinoidprodukter med fokus på EU-regulering, fysiologi og laboratorietestet gennemsigtighed.',
+          'Dansk shop og uafhængig vidensplatform for EU-lovlige hampeprodukter med fokus på laboratoriegennemsigtighed, regulering, fysiologi og praktiske guides.',
       },
       {
         '@type': 'WebSite',

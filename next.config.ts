@@ -9,12 +9,22 @@ const nextConfig: NextConfig = {
       { source: "/editor/:path*", destination: "/redaktoeren/:path*" },
     ];
   },
-  // Permanent consolidation of legacy /products demo route to /shop
+  // Permanent consolidation of legacy /products demo route to /shop and /journal to /nyheder
   async redirects() {
     return [
       {
         source: "/products",
         destination: "/shop",
+        permanent: true,
+      },
+      {
+        source: "/journal",
+        destination: "/nyheder",
+        permanent: true,
+      },
+      {
+        source: "/journal/:slug",
+        destination: "/nyheder/:slug",
         permanent: true,
       },
     ];

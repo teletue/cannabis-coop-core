@@ -21,14 +21,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${SITE_URL}/journal`,
+      url: `${SITE_URL}/nyheder`,
       changeFrequency: 'daily',
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/nyheder/kategori/politik`,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/nyheder/kategori/social`,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/nyheder/kategori/forskning`,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/nyheder/kategori/cannabinoider`,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: `${SITE_URL}/guides`,
       changeFrequency: 'weekly',
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/guides/kategori/brug`,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/guides/kategori/indtag`,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: `${SITE_URL}/guides/brug`,
@@ -121,7 +151,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const row of articlesRes.rows) {
       if (!row.slug) continue;
       dynamicEntries.push({
-        url: `${SITE_URL}/journal/${row.slug}`,
+        url: `${SITE_URL}/nyheder/${row.slug}`,
         lastModified: toValidDate(row.lastmod),
         changeFrequency: 'monthly',
         priority: 0.8,

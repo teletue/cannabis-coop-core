@@ -218,14 +218,14 @@ export default async function ShopProductDetailPage({ params }: ProductPageProps
               {related.map((item) => (
                 <article
                   key={item.id}
-                  className="bg-white rounded-xl border border-[#E2E8F0] p-5 flex flex-col justify-between"
+                  className="group relative bg-white rounded-xl border border-[#E2E8F0] p-5 flex flex-col justify-between hover:border-[#2D3748] transition-colors"
                 >
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-[#6B8E6B] font-semibold">
                       {CATEGORY_LABELS_DA[item.category] || item.category}
                     </span>
-                    <h3 className="text-base font-medium text-[#2D3748] mt-1 mb-2">
-                      <Link href={`/shop/${item.slug}`} className="hover:text-[#6B8E6B] hover:underline">
+                    <h3 className="text-base font-medium text-[#2D3748] mt-1 mb-2 group-hover:text-[#6B8E6B] transition-colors">
+                      <Link href={`/shop/${item.slug}`} className="after:absolute after:inset-0">
                         {item.name}
                       </Link>
                     </h3>
