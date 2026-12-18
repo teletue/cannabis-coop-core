@@ -53,6 +53,24 @@
 - **Applies To:** High-traffic hub-to-article navigation
 - **Rule:** When using `<script type="speculationrules">`, set `eagerness` to `moderate` or `conservative` (hover/pointerdown) and explicitly exclude any stateful or external redirect routes.
 
+### [SR-12] Internal Link Equity, Deep Pagination Lifting & Anti-Orphan Hub-and-Spoke Architecture
+- **Applies To:** Global (site architecture, `/shop`, `/guides`, `/nyheder`, category hubs, articles & product pages)
+- **Context & Principle:** There is no literal "magic 3-click rule" in Google—pages at depth 4–5 can still rank well if supported by strong, relevant internal links. In practice, however, pages starved of links from primary hubs suffer low internal PageRank, infrequent crawling, higher risk of *"Crawled – currently not indexed"*, and poor reachability for AI crawlers.
+- **Rule (Three Mandatory Audit Checks):**
+  1. **Surface Deep Commercial Pages Without Bloating `<nav>`:** Never bury important categories, brand/pillar pages, or top products on pagination pages 5–8 (or only inside `sitemap.xml`). Elevate them through category hubs, featured/related modules, and breadcrumbs—never by stuffing hundreds of links into the top megamenu (preserve `[SR-04]` DOM/nav limits).
+  2. **Hunt Orphan & Near-Orphan Pages:** An XML sitemap aids URL discovery (`[SR-05]`), **never** contextual relevance or priority. Identify and eliminate indexable pages with 0 internal links (orphans) or only a single weak link from an old post (near-orphans), giving them meaningful internal links and descriptive anchor text (`[SR-03]`).
+  3. **Contextual Hub-and-Spoke Cross-Linking:** Connect guides (`/guides/*`), editorial/advisory articles (`/nyheder/*`, `/historie/*`), category hubs (`/nyheder/kategori/*`, `/guides/kategori/*`), and top shop products (`/shop/*`) bidirectionally using descriptive, contextual anchor texts instead of leaving pages as isolated islands.
+- **Implementation on `weeds.dk`:** Ensure every product in `/shop/[slug]` is surfaced from `/shop` and relevant guide/article hubs (`ArticleFooter`, category blocks), every guide/article links to its category hub and relevant commercial/educational spokes with descriptive Danish anchors, and high-priority commercial/editorial pages are reachable via clean hubs rather than deep pagination alone.
+
+### [SR-13] HTTP Conditional Caching, ETag / Last-Modified & 304 Not Modified Efficiency
+- **Applies To:** Global (server HTTP responses & Vercel CDN headers for public product pages, categories, guides, and articles)
+- **Context & Principle:** When Googlebot or an AI crawler revisits an unchanged URL, rebuilding full HTML from the database and sending ~300 KB with `HTTP 200 OK` every time wastes server CPU and crawl budget. Returning valid `ETag` / `Last-Modified` validators allows bots sending conditional requests to receive an empty `HTTP 304 Not Modified` in milliseconds (`0` body bytes transferred), letting crawlers move quickly to deeper or newly updated pages.
+- **Rule (Three Mandatory Audit Checks):**
+  1. **Presence of `ETag` / `Last-Modified`:** Verify that public product pages (`/shop`, `/shop/[slug]`), category hubs (`/nyheder/kategori/*`, `/guides/kategori/*`), and editorial/guide pages emit valid validation headers (`ETag` and/or `Last-Modified`) in their HTTP responses.
+  2. **Conditional Request Test (`If-None-Match` / `If-Modified-Since`):** Send a follow-up request with `If-None-Match: <ETag>` (and verify header inspection when auditing) to confirm the server/edge actually returns `HTTP 304 Not Modified` rather than ignoring the header and returning `200 OK` every time.
+  3. **Edge CDN & `Cache-Control` Policy:** Verify that static and semi-static public pages serve sensible edge caching rules (e.g., `s-maxage` / `stale-while-revalidate`) instead of defaulting the entire site to `no-store, no-cache` (reserve `no-store` / `private` strictly for `/admin/*`, `/api/*`, and `/checkout*`).
+- **Implementation on `weeds.dk`:** Audit live response headers on `/`, `/shop`, `/shop/[slug]`, `/nyheder`, and `/guides/*` (noting where `force-dynamic` or `headers()` / cookies override Vercel edge caching) and test `If-None-Match` parity before shipping caching or proxy changes.
+
 ---
 
 ## Conditional Rules (Apply Only If `weeds.dk` Hosts Native Product/Variant Pages)

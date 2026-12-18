@@ -239,6 +239,27 @@ Her deklareres alle systemiske ændringer før de eksekveres. Koden rører ikke 
 ---
 
 
+**18. december 2026 - 11:24 - SØREN RIISAGER SEO-KONTEKST UDVIDET MED HTTP CONDITIONAL CACHING (`SR-13`)**
+* **Opgave:** Tilføje retningslinjer for `ETag`, `Last-Modified`, conditional requests (`If-None-Match` → `HTTP 304 Not Modified`) og CDN `Cache-Control` (`s-maxage` / `stale-while-revalidate`) i `.agent/seo-context/soren-riisager-technical.md`.
+* **Filer berørt:** logbog.md (denne fil), .agent/seo-context/soren-riisager-technical.md.
+* **Arkitektonisk konsekvens:** Ren dokumentationsopdatering i `.agent/seo-context/`; ingen ændring i applikationskode eller database. Invarianter bevaret.
+---
+
+**18. december 2026 - 11:16 - AFKOBLING AF PRODUKTKORT PÅ `/nyheder/[slug]` & FLYTNING AF DEMO-ARTIKLER TIL KLADDE**
+* **Opgave:**
+  1. Verificeret kilde: `soevnens-fysiologiske-arkitektur` (`Dr. Elena Rostova`, tag `sleep`) og `fytokemisk-restitution-og-vaevspleje` (`Prof. Marcus Thorne`, tag `recovery`) er bekræftede demo-/seed-artikler fra `migration_v1.3.sql` i `journal_articles`, som automatisk fik koblet shop-produktkort (`Aura Sleep Drops` og `Aura Recovery Balm`) via den fælles `<ArticleFooter>`-komponent i `src/app/(media)/nyheder/[slug]/page.tsx`.
+  2. Kodeændring: Fjern `<ArticleFooter />` (automatiske kommercielle produktkort) fra `src/app/(media)/nyheder/[slug]/page.tsx`, så offentlige nyheds- og forskningsartikler vises uden kommercielle produktkort (`vogteren.md`).
+  3. Kladdeflow: Flyt begge bekræftede demo-artikler til `status = 'draft'` i `journal_articles` via det eksisterende `/api/admin/articles/[id]`-flow med fuld bevarelse af indhold, slug, forfatter og billeder (ingen sletning).
+* **Filer berørt:** logbog.md (denne fil), src/app/(media)/nyheder/[slug]/page.tsx.
+* **Arkitektonisk konsekvens:** Shoppens produktsider, eksisterende offentlige artikler og databaseskemaet ændres ikke. Kladder ekskluderes automatisk af alle offentlige `status = 'published'`-forespørgsler (`/nyheder/[slug]`, `/nyheder`, `/nyheder/kategori/forskning`, `/`, `/sitemap.xml`).
+---
+
+**16. december 2026 - 10:46 - SØREN RIISAGER SEO-KONTEKST UDVIDET MED INTERN LINKSTRUKTUR (`SR-12`)**
+* **Opgave:** Tilføje retningslinjer for intern linkequity, dyb paginering uden megamenu-bloat, identifikation af orphan/near-orphan-sider samt kontekstuel hub-and-spoke krydslinkning i `.agent/seo-context/soren-riisager-technical.md`.
+* **Filer berørt:** logbog.md (denne fil), .agent/seo-context/soren-riisager-technical.md.
+* **Arkitektonisk konsekvens:** Ren dokumentations- og kontekstopdatering i `.agent/seo-context/`; ingen ændring af applikationskode, databaseskemaer eller `scripts/*`. Invarianter bevaret.
+---
+
 **15. december 2026 - 14:25 - RETTELSER TIL NYHEDSKATEGORIER, LOGO-TYPOGRAFI OG EU-FORMULERING**
 * **Opgave:** Tre målrettede justeringer efter gennemgang:
   1. Nyhedskategorier og filtrering: Entydig primær kategoriklassificering (`resolveNyhederCategorySlug`) uden løse delstrengsmatch (så forskningsartikler ikke havner i `politik` eller får stemplet `Forskning & videnskab` ved `null`/`""` i DB), streng filtrering så valgt kategori kun viser artikler fra den pågældende kategori, samt ensartet kategorirækkefølge svarende til dropdown-menuen (`Alle nyheder`, `Politik & lovgivning`, `Social & kultur`, `Forskning & videnskab`, `Cannabinoider`, `Historisk dossier`).

@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { headers } from 'next/headers';
 import Link from 'next/link';
 import { query } from '@/lib/db';
 import ArticleHeader from '@/components/media/ArticleHeader';
 import ArticleContent from '@/components/media/ArticleContent';
-import ArticleFooter from '@/components/media/ArticleFooter';
 import { buildBreadcrumbSchema, canonicalUrl, SITE_URL } from '@/lib/seo';
 import { resolveImageUrl } from '@/lib/storage';
 
@@ -91,8 +89,6 @@ export default async function NyhedArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const headersList = await headers();
-  const countryCode = headersList.get('x-country-code') || 'DK';
   const resolvedHero = resolveImageUrl(article.hero_image_url);
 
   const jsonLd = {
@@ -157,9 +153,6 @@ export default async function NyhedArticlePage({ params }: ArticlePageProps) {
         />
 
         <ArticleContent body={article.body} />
-
-        {/* Dynamic product recommendations based on article tags */}
-        <ArticleFooter articleTags={article.tags} countryCode={countryCode} />
       </div>
     </div>
   );
